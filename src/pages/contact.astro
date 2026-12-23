@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// À brancher après validation d’Ennaamex : e-mail public, LinkedIn et CV à jour.
+// Ne pas reprendre l’e-mail de l’ancien CV sans son accord.
+const emailPublic = '';
+const lienCv = '';
+---
+
+<Layout titre="Contact" description="Contacter Marie-Emilie Champion, Ennaamex, Brand Content Manager et graphiste. Annecy, bientôt Lyon.">
+  <section class="page">
+    <div class="page-intro">
+      <p class="eyebrow">Contact</p>
+      <h1>Travaillons ensemble.</h1>
+      <p>Stage, alternance, projet créatif : je cherche une équipe en agence créative et branding, à Lyon.</p>
+    </div>
+    <div class="contact-grid">
+      <article class="contact-carte">
+        <h2>Me contacter</h2>
+        {emailPublic ? (
+          <p><a class="btn btn-bordeaux" href={`mailto:${emailPublic}`}>{emailPublic}</a></p>
+        ) : (
+          <p class="note-attente">Adresse e-mail publique à ajouter après validation. Emplacement prêt, aucun envoi automatique depuis cette page.</p>
+        )}
+        <p>Annecy, bientôt Lyon.</p>
+      </article>
+      <article class="contact-carte">
+        <h2>Mon CV</h2>
+        {lienCv ? (
+          <p><a class="btn btn-outline" href={lienCv} download>Télécharger mon CV</a></p>
+        ) : (
+          <p class="note-attente">CV à jour à ajouter avant publication. L’ancien CV n’est pas branché ici.</p>
+        )}
+        <p>Brand Content Manager et graphiste, bachelor création numérique à MyDigitalSchool.</p>
+      </article>
+    </div>
+  </section>
+</Layout>

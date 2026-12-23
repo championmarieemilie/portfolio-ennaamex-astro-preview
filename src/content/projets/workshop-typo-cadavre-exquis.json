@@ -1,0 +1,34 @@
+{
+  "titre": "Workshop typo — cadavre exquis",
+  "slug": "workshop-typo-cadavre-exquis",
+  "categories": [
+    "print"
+  ],
+  "contexte": "Cours",
+  "description": "Édition réalisée en atelier typographie, cadavre exquis : « À vos risques et périls », lettres expérimentales S et J scannées.",
+  "couverture": "../../assets/images/workshopScan1.webp",
+  "featured": false,
+  "ordre": 102,
+  "visuels": [
+    {
+      "image": "../../assets/images/workshopScan1.webp",
+      "pleinEcran": "../../assets/images-hd/workshopScan1.webp",
+      "legende": "Couverture scannée, À vos risques et périls"
+    },
+    {
+      "image": "../../assets/images/workshopScan2.webp",
+      "pleinEcran": "../../assets/images-hd/workshopScan2.webp",
+      "legende": "Pages intérieures scannées, lettres S et J"
+    },
+    {
+      "image": "../../assets/images/workshopS.webp",
+      "pleinEcran": "../../assets/images-hd/workshopS.webp",
+      "legende": "Lettre S"
+    },
+    {
+      "image": "../../assets/images/workshopJ.webp",
+      "pleinEcran": "../../assets/images-hd/workshopJ.webp",
+      "legende": "Lettre J"
+    }
+  ]
+}

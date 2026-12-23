@@ -1,0 +1,20 @@
+{
+  "titre": "SCH",
+  "slug": "sch",
+  "categories": [
+    "web",
+    "photographie"
+  ],
+  "contexte": "Personnel",
+  "description": "Photographie retravaillée, portrait en rouge et noir, lettrage SCH.",
+  "couverture": "../../assets/images/sch.webp",
+  "featured": false,
+  "ordre": 113,
+  "visuels": [
+    {
+      "image": "../../assets/images/sch.webp",
+      "pleinEcran": "../../assets/images-hd/sch.webp",
+      "legende": "SCH, photo retravaillée"
+    }
+  ]
+}

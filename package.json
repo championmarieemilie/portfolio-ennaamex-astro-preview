@@ -1,0 +1,22 @@
+{
+  "dependencies": {
+    "astro": "^5.16.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.6",
+    "typescript": "^5.9.3"
+  },
+  "name": "portfolio-ennaamex-astro",
+  "private": true,
+  "scripts": {
+    "build": "astro build",
+    "check": "astro check",
+    "dev": "astro dev",
+    "migrer": "node scripts/migrer-depuis-site-actuel.mjs",
+    "preview": "astro preview",
+    "assets:encode": "node scripts/assets-base64.mjs encode",
+    "assets:decode": "node scripts/assets-base64.mjs decode"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}
