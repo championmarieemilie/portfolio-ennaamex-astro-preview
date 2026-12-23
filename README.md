@@ -1,7 +1,9 @@
 # Portfolio Ennaamex, version Astro
 
-Version locale de travail du portfolio de Marie-Emilie Champion, Ennaamex.
-Elle ne remplace pas le site en ligne avant validation visuelle.
+Version Astro du portfolio de Marie-Emilie Champion, Ennaamex.
+Elle reprend l’accueil de l’ancien site : dossiers à gauche, salamandre au
+centre, présentation à droite. Elle ne remplace pas le site en ligne avant
+validation visuelle.
 
 ## Lancer en local
 
@@ -41,7 +43,7 @@ Tu peux modifier :
 - `categories` : `print`, `web`, `photographie`, `playground`, `preferes` ;
 - `contexte` : `Cours`, `Personnel` ou `Entreprise` ;
 - `description` : texte de la page projet ;
-- `featured` : `true` pour l’afficher dans les projets phares de l’accueil ;
+- `featured` : champ gardé dans les données, sans section dédiée sur l’accueil ;
 - `ordre` : ordre d’affichage, les petits nombres d’abord ;
 - `visuels` : images et légendes de la galerie, dans l’ordre voulu.
 
@@ -80,8 +82,8 @@ Dans `src/pages/contact.astro`, deux constantes sont prévues en haut du fichier
 - `lienCv` : chemin du CV à jour, par exemple `/cv-ennaamex.pdf` après avoir
   placé le PDF dans `public/`.
 
-Tant qu’elles sont vides, la page affiche un emplacement propre et aucun
-ancien e-mail ni ancien CV n’est publié.
+Tant qu’elles sont vides, la page le dit simplement et aucun ancien e-mail
+ni ancien CV n’est publié.
 
 ## Déployer l’aperçu séparé
 

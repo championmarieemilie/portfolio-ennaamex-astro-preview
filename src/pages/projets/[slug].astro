@@ -23,13 +23,9 @@ const pleinsEcrans = await Promise.all(
 <Layout titre={titre} description={description} image={couvertureOg.src}>
   <article>
     <header class="projet-hero">
-      <p class="eyebrow">{categoriesLisible(projet)} · {contexte}</p>
+      <a class="retour" href={`${import.meta.env.BASE_URL}/projets/`}>← Réalisations</a>
       <h1 class="projet-titre">{titre}</h1>
-      <div class="projet-meta" aria-label="Informations du projet">
-        <span>{contexte}</span>
-        {projet.data.categories.map((categorie) => <span>{categorie}</span>)}
-        <span>{visuels.length} visuel{visuels.length > 1 ? 's' : ''}</span>
-      </div>
+      <p class="projet-meta">{categoriesLisible(projet)} · {contexte}</p>
       <p class="projet-description">{description}</p>
       <div class="projet-couverture">
         <Image
@@ -44,7 +40,7 @@ const pleinsEcrans = await Promise.all(
       </div>
     </header>
 
-    <section class="section" aria-label={`Galerie ${titre}`}>
+    <section class="projet-galerie-wrap" aria-label={`Galerie ${titre}`}>
       <div class="galerie" data-galerie>
         {visuels.map((visuel, index) => (
           <figure>
@@ -72,10 +68,9 @@ const pleinsEcrans = await Promise.all(
         ))}
       </div>
 
-      <a class="projet-suivant" href={`${import.meta.env.BASE_URL}/projets/${suivant.data.slug}/`}>
-        <small>Projet suivant</small>
-        <strong>{suivant.data.titre} →</strong>
-      </a>
+      <p class="projet-suivant">
+        <a href={`${import.meta.env.BASE_URL}/projets/${suivant.data.slug}/`}>Projet suivant : {suivant.data.titre} →</a>
+      </p>
     </section>
   </article>
 

@@ -1,29 +1,39 @@
 ---
+const base = import.meta.env.BASE_URL;
 const chemin = Astro.url.pathname;
-const actif = (href: string) => chemin.includes(href);
+const actif = (partie: string) => partie === '/' ? chemin === `${base}/` || chemin === base : chemin.includes(partie);
 ---
-
 <header class="site-header">
-  <a class="logo" href={`${import.meta.env.BASE_URL}/`} aria-label="Ennaamex, accueil">
-    <span class="logo-aa" aria-hidden="true">aa</span>
-    <span>Ennaamex</span>
+  <a class="logo" href={`${base}/`} aria-label="Ennaamex, accueil">
+    <img src={`${base}/favicon.svg`} alt="" width="48" height="68" draggable="false" />
   </a>
   <nav class="nav-centre" aria-label="Navigation principale">
-    <a href={`${import.meta.env.BASE_URL}/projets/`} aria-current={actif('/projets') ? 'page' : undefined}>Projets</a>
-    <a href={`${import.meta.env.BASE_URL}/#methode`}>Méthode</a>
-    <a href={`${import.meta.env.BASE_URL}/a-propos/`} aria-current={actif('/a-propos') ? 'page' : undefined}>À propos</a>
+    <a href={`${base}/`} aria-current={actif('/') ? 'page' : undefined}>Accueil</a>
+    <a href={`${base}/projets/`} aria-current={actif('/projets') ? 'page' : undefined}>Réalisations</a>
+    <a href={`${base}/a-propos/`} aria-current={actif('/a-propos') ? 'page' : undefined}>À propos</a>
+    <a href={`${base}/contact/`} aria-current={actif('/contact') ? 'page' : undefined}>Contact</a>
   </nav>
   <div class="header-actions">
-    <button class="theme-btn" type="button" data-theme-toggle aria-label="Passer en mode sombre">
-      <span aria-hidden="true">◐</span>
+    <button class="theme-btn" type="button" data-theme-toggle aria-label="Passer en mode sombre" aria-pressed="false" title="Mode sombre ou clair">
+      <svg class="icone-lune" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8Z" fill="currentColor"/></svg>
+      <svg class="icone-soleil" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.4" fill="currentColor"/><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></g></svg>
     </button>
-    <a class="btn btn-bordeaux btn-header" href={`${import.meta.env.BASE_URL}/contact/`}>Contact</a>
-    <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu-mobile">MENU</button>
+    <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu-plein">Menu</button>
   </div>
-  <nav class="menu-mobile" id="menu-mobile" data-menu hidden aria-label="Menu mobile">
-    <a href={`${import.meta.env.BASE_URL}/projets/`}>Projets</a>
-    <a href={`${import.meta.env.BASE_URL}/#methode`}>Méthode</a>
-    <a href={`${import.meta.env.BASE_URL}/a-propos/`}>À propos</a>
-    <a href={`${import.meta.env.BASE_URL}/contact/`}>Contact</a>
-  </nav>
 </header>
+<div class="menu-plein" id="menu-plein" data-menu hidden>
+  <nav aria-label="Menu">
+    <a href={`${base}/`}>Accueil</a>
+    <a href={`${base}/projets/`}>Réalisations</a>
+    <a href={`${base}/a-propos/`}>À propos</a>
+    <a href={`${base}/contact/`}>Contact</a>
+  </nav>
+  <nav class="menu-categories" aria-label="Catégories">
+    <a href={`${base}/projets/?categorie=print`}>Print</a>
+    <a href={`${base}/projets/?categorie=web`}>Web</a>
+    <a href={`${base}/projets/?categorie=video`}>Vidéo</a>
+    <a href={`${base}/projets/?categorie=photographie`}>Photographie</a>
+    <a href={`${base}/projets/?categorie=playground`}>Playground</a>
+    <a href={`${base}/projets/?categorie=preferes`}>Préférés</a>
+  </nav>
+</div>

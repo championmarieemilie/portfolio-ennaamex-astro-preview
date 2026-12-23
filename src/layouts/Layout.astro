@@ -10,7 +10,8 @@ interface Props {
   image?: string;
 }
 const { titre, description, image } = Astro.props;
-const titreComplet = titre === 'Accueil' ? 'Ennaamex · Brand Content Manager et graphiste' : `${titre} · Ennaamex`;
+const titreComplet = titre === 'Accueil' ? 'Ennaamex, Brand Content Manager et graphiste' : `${titre}, Ennaamex`;
+const base = import.meta.env.BASE_URL;
 ---
 
 <!doctype html>
@@ -18,58 +19,121 @@ const titreComplet = titre === 'Accueil' ? 'Ennaamex · Brand Content Manager et
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
     <title>{titreComplet}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#FFFDFA" />
-    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}/favicon.svg`} />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={titreComplet} />
     <meta property="og:description" content={description} />
     {image && <meta property="og:image" content={image} />}
     <script is:inline>
-      (() => {
-        try {
-          const choix = localStorage.getItem('ennaamex-theme');
-          const sombre = choix ? choix === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-          if (sombre) document.documentElement.dataset.theme = 'dark';
-        } catch {}
-      })();
+      try {
+        var consentement = localStorage.getItem('ennaamex-consentement');
+        var theme = consentement === 'accepte' ? localStorage.getItem('ennaamex-theme') : null;
+        if (theme !== 'dark' && theme !== 'light') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
     </script>
   </head>
   <body>
     <a class="skip" href="#contenu">Aller au contenu</a>
     <Header />
-    <main id="contenu">
+    <main id="contenu" tabindex="-1">
       <slot />
     </main>
     <Footer />
+
+    <section class="bandeau-consentement" data-consentement hidden aria-labelledby="consentement-titre" tabindex="-1">
+      <h2 id="consentement-titre">Cookies, en petit</h2>
+      <p>
+        Aucun suivi, aucune publicité. J’aimerais juste retenir ton choix de mode clair ou sombre
+        sur cet appareil. <a href={`${base}/mentions-legales/`}>Mentions légales et confidentialité</a>
+      </p>
+      <div class="consentement-actions">
+        <button type="button" data-consentement-choix="refuse">Refuser</button>
+        <button type="button" data-consentement-choix="accepte">Accepter</button>
+      </div>
+    </section>
+
     <script>
       const header = document.querySelector('.site-header');
-      const onScroll = () => header?.classList.toggle('scrolled', scrollY > 24);
-      onScroll();
-      addEventListener('scroll', onScroll, { passive: true });
+      const auScroll = () => header?.classList.toggle('header-scroll', scrollY > 24);
+      auScroll();
+      addEventListener('scroll', auScroll, { passive: true });
 
-      const boutonTheme = document.querySelector('[data-theme-toggle]');
+      const lireConsentement = () => {
+        try { return localStorage.getItem('ennaamex-consentement'); } catch { return null; }
+      };
+      const boutonTheme = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+      const majBoutonTheme = () => {
+        const sombre = document.documentElement.dataset.theme === 'dark';
+        boutonTheme?.setAttribute('aria-label', sombre ? 'Passer en mode clair' : 'Passer en mode sombre');
+        boutonTheme?.setAttribute('aria-pressed', String(sombre));
+      };
+      majBoutonTheme();
       boutonTheme?.addEventListener('click', () => {
         const sombre = document.documentElement.dataset.theme !== 'dark';
-        if (sombre) document.documentElement.dataset.theme = 'dark';
-        else delete document.documentElement.dataset.theme;
-        try { localStorage.setItem('ennaamex-theme', sombre ? 'dark' : 'light'); } catch {}
-        boutonTheme.setAttribute('aria-label', sombre ? 'Passer en mode clair' : 'Passer en mode sombre');
+        document.documentElement.dataset.theme = sombre ? 'dark' : 'light';
+        if (lireConsentement() === 'accepte') {
+          try { localStorage.setItem('ennaamex-theme', sombre ? 'dark' : 'light'); } catch {}
+        }
+        majBoutonTheme();
       });
 
-      const boutonMenu = document.querySelector('[data-menu-toggle]');
-      const menu = document.querySelector('[data-menu]');
+      const boutonMenu = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+      const menu = document.querySelector<HTMLElement>('[data-menu]');
+      const fermerMenu = () => {
+        menu?.setAttribute('hidden', '');
+        boutonMenu?.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('menu-ouvert');
+      };
       boutonMenu?.addEventListener('click', () => {
         const ouvert = menu?.toggleAttribute('hidden') === false;
         boutonMenu.setAttribute('aria-expanded', String(ouvert));
         document.body.classList.toggle('menu-ouvert', ouvert);
       });
-      menu?.querySelectorAll('a').forEach((lien) => lien.addEventListener('click', () => {
-        menu.setAttribute('hidden', '');
-        boutonMenu?.setAttribute('aria-expanded', 'false');
-        document.body.classList.remove('menu-ouvert');
-      }));
+      menu?.querySelectorAll('a').forEach((lien) => lien.addEventListener('click', fermerMenu));
+      addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menu && !menu.hidden) {
+          fermerMenu();
+          boutonMenu?.focus();
+        }
+      });
+
+      const bandeau = document.querySelector<HTMLElement>('[data-consentement]');
+      const ouvrirBandeau = () => {
+        bandeau?.removeAttribute('hidden');
+        bandeau?.focus();
+      };
+      if (!lireConsentement()) bandeau?.removeAttribute('hidden');
+      document.querySelector('[data-cookies-ouvrir]')?.addEventListener('click', ouvrirBandeau);
+      bandeau?.querySelectorAll<HTMLButtonElement>('[data-consentement-choix]').forEach((bouton) => {
+        bouton.addEventListener('click', () => {
+          const choix = bouton.dataset.consentementChoix;
+          try {
+            if (choix) localStorage.setItem('ennaamex-consentement', choix);
+            if (choix === 'accepte') {
+              localStorage.setItem('ennaamex-theme', document.documentElement.dataset.theme || 'light');
+            } else {
+              localStorage.removeItem('ennaamex-theme');
+            }
+          } catch {}
+          bandeau.setAttribute('hidden', '');
+        });
+      });
+
+      document.addEventListener('contextmenu', (event) => {
+        if ((event.target as HTMLElement).closest('img')) event.preventDefault();
+      });
+      document.addEventListener('dragstart', (event) => {
+        if ((event.target as HTMLElement).closest('img')) event.preventDefault();
+      });
     </script>
   </body>
 </html>

@@ -2,32 +2,34 @@
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import portrait from '../assets/images/portrait.webp';
+const base = import.meta.env.BASE_URL;
 ---
 
 <Layout titre="À propos" description="Marie-Emilie Champion, Ennaamex, Brand Content Manager et graphiste en bachelor création numérique à MyDigitalSchool. Annecy, bientôt Lyon.">
-  <section class="page">
-    <div class="apropos-grid">
-      <Image class="apropos-photo" src={portrait} alt="Portrait de Marie-Emilie Champion" width={560} format="webp" quality={86} loading="eager" />
+  <section class="page page-texte">
+    <div class="apropos-entete">
+      <Image class="photo-cercle grande" src={portrait} alt="Portrait de Marie-Emilie Champion" width={420} format="webp" quality={86} loading="eager" draggable="false" />
       <div>
-        <p class="eyebrow">À propos</p>
-        <h1>Brand Content Manager et graphiste, collectionneuse d’univers.</h1>
-        <p class="texte-large">
-          Je m’appelle Marie-Emilie Champion, Ennaamex comme nom de créatrice. En bachelor
-          création numérique à MyDigitalSchool, je crée des univers print, web et photographie,
-          ainsi que des vidéos courtes pensées pour les réseaux sociaux. Mon terrain, ce sont les
-          contenus qui vivent sur les plateformes.
-        </p>
-        <p class="texte-large">
-          Basée à Annecy, bientôt à Lyon, je cherche une alternance où mettre cette polyvalence
-          au service d’une équipe. Ma salamandre en pointillisme est ma signature : un animal qui
-          traverse le feu sans brûler.
-        </p>
-        <div class="competences">
-          <article class="competence"><h3>Personnel</h3><p>Expérimentations, séries photo et objets faits main, pour garder la main libre.</p></article>
-          <article class="competence"><h3>Cours</h3><p>Projets de bachelor menés jusqu’à l’impression et la présentation orale.</p></article>
-          <article class="competence"><h3>Entreprise</h3><p>Communication et graphisme en contexte réel, avec de vraies contraintes.</p></article>
-        </div>
+        <h1>Marie-Emilie Champion</h1>
+        <p class="role-page">Ennaamex, Brand Content Manager et graphiste</p>
       </div>
+    </div>
+    <div class="texte">
+      <p>
+        Je suis en bachelor création numérique à MyDigitalSchool. Je travaille le print, le web,
+        la photographie et les vidéos courtes pensées pour les réseaux sociaux.
+      </p>
+      <p>
+        Sur ce site, je range mes projets par dossier. Certains viennent de cours, d’autres sont
+        personnels, d’autres encore ont été faits en entreprise. Chaque dossier regroupe ses visuels
+        au même endroit.
+      </p>
+      <p>
+        Ma salamandre en pointillisme me suit depuis le début. C’est elle que tu vois sur l’accueil,
+        entre les dossiers et ma présentation.
+      </p>
+      <p>Annecy, bientôt Lyon.</p>
+      <p><a class="lien-texte" href={`${base}/projets/`}>Voir les réalisations →</a></p>
     </div>
   </section>
 </Layout>

@@ -1,14 +1,14 @@
 ---
 import Layout from '../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL;
 ---
 
 <Layout titre="Page introuvable" description="Cette page du portfolio d’Ennaamex est introuvable.">
-  <section class="page">
-    <div class="page-intro">
-      <p class="eyebrow">404</p>
-      <h1>Cette page s’est perdue.</h1>
-      <p>La salamandre a traversé ailleurs. Reviens aux projets pour retrouver le fil.</p>
-      <a class="btn btn-bordeaux" href={`${import.meta.env.BASE_URL}/projets/`}>Voir les projets</a>
+  <section class="page page-texte">
+    <h1>Cette page n’existe pas.</h1>
+    <div class="texte">
+      <p>Le lien a peut-être bougé. Les projets, eux, sont toujours là.</p>
+      <p><a class="lien-texte" href={`${base}/projets/`}>Voir les réalisations →</a></p>
     </div>
   </section>
 </Layout>
