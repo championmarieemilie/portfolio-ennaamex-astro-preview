@@ -1,0 +1,20 @@
+{
+  "titre": "XT-4",
+  "slug": "xt4",
+  "categories": [
+    "web",
+    "photographie"
+  ],
+  "contexte": "Personnel",
+  "description": "Photographie retravaillée, chaussure en mouvement et lettrage XT-4 en volume.",
+  "couverture": "../../assets/images/xt4.webp",
+  "featured": false,
+  "ordre": 114,
+  "visuels": [
+    {
+      "image": "../../assets/images/xt4.webp",
+      "pleinEcran": "../../assets/images-hd/xt4.webp",
+      "legende": "XT-4, photo retravaillée"
+    }
+  ]
+}

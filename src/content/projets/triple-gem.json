@@ -1,0 +1,29 @@
+{
+  "titre": "Triple Gem",
+  "slug": "triple-gem",
+  "categories": [
+    "web"
+  ],
+  "contexte": "Cours",
+  "description": "Site pour une association, présenté en mockups ordinateur et téléphone : page d'accueil et pages de contenu.",
+  "couverture": "../../assets/images/tripleGem1.webp",
+  "featured": false,
+  "ordre": 105,
+  "visuels": [
+    {
+      "image": "../../assets/images/tripleGem1.webp",
+      "pleinEcran": "../../assets/images-hd/tripleGem1.webp",
+      "legende": "Mockup ordinateur, page d'accueil"
+    },
+    {
+      "image": "../../assets/images/tripleGem2.webp",
+      "pleinEcran": "../../assets/images-hd/tripleGem2.webp",
+      "legende": "Mockup ordinateur, page de contenu"
+    },
+    {
+      "image": "../../assets/images/tripleGemTel.webp",
+      "pleinEcran": "../../assets/images-hd/tripleGemTel.webp",
+      "legende": "Mockup téléphone"
+    }
+  ]
+}

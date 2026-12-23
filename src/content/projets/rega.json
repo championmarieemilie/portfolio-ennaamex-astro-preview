@@ -1,0 +1,40 @@
+{
+  "titre": "Rega",
+  "slug": "rega",
+  "categories": [
+    "web"
+  ],
+  "contexte": "Cours",
+  "description": "Projet fil rouge : Rega, exposition visuelle immersive et saisonnière réunissant photographes, vidéastes et graphistes autour d'un thème unique. Identité, charte graphique, page d'accueil et affiche de la première édition, pensée pour ceux qui créent dans l'ombre et méritent d'être vus.",
+  "couverture": "../../assets/images/regaAffiche.webp",
+  "featured": true,
+  "ordre": 4,
+  "visuels": [
+    {
+      "image": "../../assets/images/regaAffiche.webp",
+      "pleinEcran": "../../assets/images-hd/regaAffiche.webp",
+      "legende": "Affiche Exposition Artistique Vol. 1"
+    },
+    {
+      "image": "../../assets/images/regaAccueil.webp",
+      "pleinEcran": "../../assets/images-hd/regaAccueil.webp",
+      "legende": "Page d'accueil du site Rega",
+      "cadrage": "center top"
+    },
+    {
+      "image": "../../assets/images/regaRue.webp",
+      "pleinEcran": "../../assets/images-hd/regaRue.webp",
+      "legende": "Affiche en situation dans la rue"
+    },
+    {
+      "image": "../../assets/images/regaCharte.webp",
+      "pleinEcran": "../../assets/images-hd/regaCharte.webp",
+      "legende": "Charte graphique, couverture"
+    },
+    {
+      "image": "../../assets/images/regaLogo.webp",
+      "pleinEcran": "../../assets/images-hd/regaLogo.webp",
+      "legende": "Charte graphique, logo Rega"
+    }
+  ]
+}

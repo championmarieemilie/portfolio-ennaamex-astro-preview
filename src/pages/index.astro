@@ -1,0 +1,137 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Archive from '../components/Archive.astro';
+import { tousLesProjets } from '../lib/projets';
+import salamandre from '../assets/images/salamandre.webp';
+import portrait from '../assets/images/portrait.webp';
+
+const projets = await tousLesProjets();
+const phares = projets.filter((p) => p.data.featured).slice(0, 6);
+const eventail = phares.slice(0, 5);
+const compte = (categorie: string) => projets.filter((p) => p.data.categories.includes(categorie as never)).length;
+const dossier = (slug: string) => projets.find((p) => p.data.categories.includes(slug as never)) ?? projets[0];
+---
+
+<Layout
+  titre="Accueil"
+  description="Marie-Emilie Champion, Ennaamex, Brand Content Manager et graphiste. Univers print, web et photographie, Annecy, bientôt Lyon."
+>
+  <section class="hero">
+    <Image class="hero-salamandre" src={salamandre} alt="" width={900} loading="eager" aria-hidden="true" />
+    <div class="hero-grid">
+      <div>
+        <div class="hero-identite">
+          <Image class="hero-photo" src={portrait} alt="Portrait de Marie-Emilie Champion" width={280} format="webp" quality={86} loading="eager" />
+          <div>
+            <p class="hero-nom">Marie-Emilie Champion <span>Ennaamex</span></p>
+            <p class="hero-role">Brand Content Manager et graphiste</p>
+          </div>
+        </div>
+        <h1>Des univers qui se <em>retiennent</em>, du print au web.</h1>
+        <p class="hero-presentation">
+          Je crée des univers print, web et photographie, ainsi que des vidéos courtes pensées
+          pour les réseaux sociaux. Mon terrain, ce sont les contenus qui vivent sur les
+          plateformes, à travers des projets personnels, de cours et en entreprise.
+        </p>
+        <p class="hero-lieu">Annecy, bientôt Lyon · Agences créatives et branding</p>
+        <div class="hero-actions">
+          <a class="btn btn-bordeaux" href="#projets-phares">Voir mes projets</a>
+          <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}/contact/`}>CV et contact</a>
+        </div>
+      </div>
+      <div class="hero-eventail" aria-label="Sélection de projets">
+        {eventail.map((projet, index) => (
+          <a class="hero-carte" href={`${import.meta.env.BASE_URL}/projets/${projet.data.slug}/`} aria-label={`Ouvrir ${projet.data.titre}`}>
+            <Image
+              src={projet.data.couverture}
+              alt={`${projet.data.titre}, couverture du projet`}
+              width={560}
+              format="webp"
+              quality={84}
+              loading={index < 2 ? 'eager' : 'lazy'}
+              style={`object-position:${projet.data.couvertureCadrage ?? 'center'}`}
+            />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="dossiers-titre">
+    <div class="section-head">
+      <p class="eyebrow">Entrer par terrain</p>
+      <h2 id="dossiers-titre">Trois dossiers, un même univers.</h2>
+    </div>
+    <div class="dossiers">
+      <a class="dossier" href={`${import.meta.env.BASE_URL}/projets/?categorie=web`}>
+        <span class="dossier-forme"><Image src={dossier('web').data.couverture} alt="" width={280} format="webp" loading="lazy" /></span>
+        <span class="dossier-compte">{compte('web')} projets</span>
+        <h3>Web</h3><p>Sites, interfaces et identités pensées pour l’écran.</p>
+      </a>
+      <a class="dossier" href={`${import.meta.env.BASE_URL}/projets/?categorie=print`}>
+        <span class="dossier-forme"><Image src={dossier('print').data.couverture} alt="" width={280} format="webp" loading="lazy" /></span>
+        <span class="dossier-compte">{compte('print')} projets</span>
+        <h3>Print</h3><p>Pochettes, flyers, packaging et objets imprimés.</p>
+      </a>
+      <a class="dossier" href={`${import.meta.env.BASE_URL}/projets/?categorie=preferes`}>
+        <span class="dossier-forme"><Image src={dossier('preferes').data.couverture} alt="" width={280} format="webp" loading="lazy" /></span>
+        <span class="dossier-compte">{compte('preferes')} projets</span>
+        <h3>Identité visuelle</h3><p>La sélection dont je suis la plus fière, tous terrains confondus.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="projets-phares" aria-labelledby="phares-titre">
+    <div class="section-head">
+      <p class="eyebrow">Sélection</p>
+      <h2 id="phares-titre">Projets phares</h2>
+      <p>Six projets pour comprendre vite mon terrain : identité, packaging, print, web et photographie.</p>
+    </div>
+    <div class="project-grid">
+      {phares.map((projet, index) => <ProjectCard projet={projet} prioritaire={index < 3} />)}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="archive-titre">
+    <div class="section-head">
+      <p class="eyebrow">Archive complète</p>
+      <h2 id="archive-titre">Tous les projets</h2>
+      <p>Filtre par terrain ou par contexte. Chaque projet regroupe tous ses visuels au même endroit.</p>
+    </div>
+    <Archive projets={projets} id="accueil" />
+  </section>
+
+  <section class="section" id="methode" aria-labelledby="methode-titre">
+    <div class="section-head">
+      <p class="eyebrow">Méthode</p>
+      <h2 id="methode-titre">Comprendre, imaginer, décliner, produire.</h2>
+    </div>
+    <div class="methode-grid">
+      <article class="methode-carte"><p class="methode-numero">01</p><h3>Comprendre</h3><p>Brief, univers, contraintes et références, avant de dessiner.</p></article>
+      <article class="methode-carte"><p class="methode-numero">02</p><h3>Imaginer</h3><p>Concept, sonorité et direction visuelle, sans premier degré.</p></article>
+      <article class="methode-carte"><p class="methode-numero">03</p><h3>Décliner</h3><p>Print, web, réseaux et objets, avec des mockups fidèles aux gabarits.</p></article>
+      <article class="methode-carte"><p class="methode-numero">04</p><h3>Produire</h3><p>Fichiers propres, print CMJN, web responsive et finitions vérifiées.</p></article>
+    </div>
+    <div class="principes" aria-label="Principes">
+      <span>Identité mémorable</span><span>Déclinaisons cohérentes</span><span>Objets pensés pour être gardés</span>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="apropos-titre">
+    <div class="apropos-grid">
+      <Image class="apropos-photo" src={portrait} alt="Portrait de Marie-Emilie Champion" width={560} format="webp" quality={86} loading="lazy" />
+      <div>
+        <p class="eyebrow">À propos</p>
+        <h2 id="apropos-titre">Marie-Emilie Champion, Ennaamex.</h2>
+        <p class="texte-large">
+          En bachelor création numérique à MyDigitalSchool, je crée des univers print, web et
+          photographie, ainsi que des vidéos courtes pensées pour les réseaux sociaux.
+          <strong>Annecy, bientôt Lyon.</strong>
+        </p>
+        <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}/a-propos/`}>Lire la suite</a>
+      </div>
+    </div>
+  </section>
+</Layout>
