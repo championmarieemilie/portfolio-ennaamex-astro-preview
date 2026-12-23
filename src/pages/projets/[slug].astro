@@ -1,0 +1,123 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import { categoriesLisible, tousLesProjets, type Projet } from '../../lib/projets';
+
+export async function getStaticPaths() {
+  const projets = await tousLesProjets();
+  return projets.map((projet, index) => ({
+    params: { slug: projet.data.slug },
+    props: { projet, suivant: projets[(index + 1) % projets.length] },
+  }));
+}
+
+interface Props { projet: Projet; suivant: Projet }
+const { projet, suivant } = Astro.props;
+const { titre, description, contexte, couverture, couvertureCadrage, visuels } = projet.data;
+const couvertureOg = await getImage({ src: couverture, width: 1200, format: 'webp' });
+const pleinsEcrans = await Promise.all(
+  visuels.map((visuel) => getImage({ src: visuel.pleinEcran, width: 1600, format: 'webp', quality: 84 })),
+);
+---
+
+<Layout titre={titre} description={description} image={couvertureOg.src}>
+  <article>
+    <header class="projet-hero">
+      <p class="eyebrow">{categoriesLisible(projet)} · {contexte}</p>
+      <h1 class="projet-titre">{titre}</h1>
+      <div class="projet-meta" aria-label="Informations du projet">
+        <span>{contexte}</span>
+        {projet.data.categories.map((categorie) => <span>{categorie}</span>)}
+        <span>{visuels.length} visuel{visuels.length > 1 ? 's' : ''}</span>
+      </div>
+      <p class="projet-description">{description}</p>
+      <div class="projet-couverture">
+        <Image
+          src={couverture}
+          alt={`${titre}, couverture du projet`}
+          width={1400}
+          format="webp"
+          quality={86}
+          loading="eager"
+          style={`object-position:${couvertureCadrage ?? 'center'}`}
+        />
+      </div>
+    </header>
+
+    <section class="section" aria-label={`Galerie ${titre}`}>
+      <div class="galerie" data-galerie>
+        {visuels.map((visuel, index) => (
+          <figure>
+            <button
+              class="galerie-bouton"
+              type="button"
+              data-visionneuse={index}
+              data-plein={pleinsEcrans[index].src}
+              data-legende={visuel.legende}
+              aria-label={`Agrandir l’image : ${visuel.legende}`}
+            >
+              <Image
+                src={visuel.image}
+                alt={`${titre} : ${visuel.legende}`}
+                width={900}
+                height={1200}
+                format="webp"
+                quality={84}
+                loading="lazy"
+                style={`object-position:${visuel.cadrage ?? 'center'}`}
+              />
+            </button>
+            <figcaption>{visuel.legende}</figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <a class="projet-suivant" href={`${import.meta.env.BASE_URL}/projets/${suivant.data.slug}/`}>
+        <small>Projet suivant</small>
+        <strong>{suivant.data.titre} →</strong>
+      </a>
+    </section>
+  </article>
+
+  <dialog class="visionneuse" data-dialog aria-label="Visionneuse plein écran">
+    <figure>
+      <img data-dialog-image alt="" />
+      <figcaption data-dialog-legende></figcaption>
+    </figure>
+    <div class="visionneuse-actions">
+      <button type="button" data-prec aria-label="Image précédente">←</button>
+      <button type="button" data-fermer>Fermer</button>
+      <button type="button" data-suiv aria-label="Image suivante">→</button>
+    </div>
+  </dialog>
+
+  <script>
+    const boutons = [...document.querySelectorAll<HTMLButtonElement>('[data-visionneuse]')];
+    const dialog = document.querySelector<HTMLDialogElement>('[data-dialog]');
+    const image = document.querySelector<HTMLImageElement>('[data-dialog-image]');
+    const legende = document.querySelector<HTMLElement>('[data-dialog-legende]');
+    let index = 0;
+    const afficher = (nouvelIndex: number) => {
+      index = (nouvelIndex + boutons.length) % boutons.length;
+      const bouton = boutons[index];
+      if (image) image.src = bouton.dataset.plein ?? '';
+      if (image) image.alt = bouton.dataset.legende ?? '';
+      if (legende) legende.textContent = `${index + 1} / ${boutons.length} · ${bouton.dataset.legende}`;
+    };
+    boutons.forEach((bouton, i) => bouton.addEventListener('click', () => {
+      afficher(i);
+      dialog?.showModal();
+    }));
+    document.querySelector('[data-fermer]')?.addEventListener('click', () => dialog?.close());
+    document.querySelector('[data-prec]')?.addEventListener('click', () => afficher(index - 1));
+    document.querySelector('[data-suiv]')?.addEventListener('click', () => afficher(index + 1));
+    dialog?.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog?.close();
+    });
+    addEventListener('keydown', (event) => {
+      if (!dialog?.open) return;
+      if (event.key === 'ArrowLeft') afficher(index - 1);
+      if (event.key === 'ArrowRight') afficher(index + 1);
+    });
+  </script>
+</Layout>

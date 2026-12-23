@@ -1,0 +1,20 @@
+{
+  "titre": "Laylow — Trinity",
+  "slug": "laylow-trinity",
+  "categories": [
+    "web",
+    "playground"
+  ],
+  "contexte": "Personnel",
+  "description": "Expérimentation personnelle autour de Trinity de Laylow, formes ondulées blanches et vertes sur fond noir.",
+  "couverture": "../../assets/images/laylow.webp",
+  "featured": false,
+  "ordre": 112,
+  "visuels": [
+    {
+      "image": "../../assets/images/laylow.webp",
+      "pleinEcran": "../../assets/images-hd/laylow.webp",
+      "legende": "Laylow Trinity, expérimentation"
+    }
+  ]
+}
