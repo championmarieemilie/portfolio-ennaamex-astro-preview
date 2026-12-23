@@ -1,0 +1,32 @@
+{
+  "titre": "Ombruk Studio",
+  "slug": "ombruk-studio",
+  "categories": [
+    "web"
+  ],
+  "contexte": "Cours",
+  "description": "Stratégie éditoriale et identité visuelle pour Ombruk Studio, « Redonner vie à l'essentiel » : meubles anciens restaurés à la main dans un esprit scandinave, plateforme de marque, logo au k dessiné comme une chaise et univers visuel naturel et épuré. Travail de groupe.",
+  "couverture": "../../assets/images/ombrukCover.webp",
+  "couvertureCadrage": "left center",
+  "featured": true,
+  "ordre": 6,
+  "visuels": [
+    {
+      "image": "../../assets/images/ombrukCover.webp",
+      "pleinEcran": "../../assets/images-hd/ombrukCover.webp",
+      "legende": "Dossier stratégie éditoriale, couverture",
+      "cadrage": "left center"
+    },
+    {
+      "image": "../../assets/images/ombrukLogo.webp",
+      "pleinEcran": "../../assets/images-hd/ombrukLogo.webp",
+      "legende": "Nom et logo Ombruk Studio"
+    },
+    {
+      "image": "../../assets/images/ombrukUnivers.webp",
+      "pleinEcran": "../../assets/images-hd/ombrukUnivers.webp",
+      "legende": "Univers visuel, couleurs et typographies",
+      "cadrage": "left center"
+    }
+  ]
+}

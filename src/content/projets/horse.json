@@ -1,0 +1,19 @@
+{
+  "titre": "Horse",
+  "slug": "horse",
+  "categories": [
+    "web"
+  ],
+  "contexte": "Personnel",
+  "description": "Visuel personnel, cadre ornemental et lettrage Horse autour d'une forme en trame.",
+  "couverture": "../../assets/images/horse.webp",
+  "featured": false,
+  "ordre": 109,
+  "visuels": [
+    {
+      "image": "../../assets/images/horse.webp",
+      "pleinEcran": "../../assets/images-hd/horse.webp",
+      "legende": "Horse, visuel personnel"
+    }
+  ]
+}

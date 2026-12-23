@@ -1,0 +1,46 @@
+{
+  "titre": "Ethereal",
+  "slug": "ethereal",
+  "categories": [
+    "web",
+    "photographie"
+  ],
+  "contexte": "Personnel",
+  "description": "Série personnelle née d'une randonnée au col du Pré Vernet, quand la première neige transforme la montagne : photographies de lac et de forêt enneigés, déclinées en édition et en identité, explorer quand la nature s'impose sans bruit.",
+  "couverture": "../../assets/images/ethereal1.webp",
+  "featured": true,
+  "ordre": 5,
+  "visuels": [
+    {
+      "image": "../../assets/images/ethereal1.webp",
+      "pleinEcran": "../../assets/images-hd/ethereal1.webp",
+      "legende": "Ethereal, lac et montagne sous la brume"
+    },
+    {
+      "image": "../../assets/images/ethereal5.webp",
+      "pleinEcran": "../../assets/images-hd/ethereal5.webp",
+      "legende": "Édition Ethereal, couverture et pages"
+    },
+    {
+      "image": "../../assets/images/ethereal6.webp",
+      "pleinEcran": "../../assets/images-hd/ethereal6.webp",
+      "legende": "Palette et déclinaisons du logo",
+      "cadrage": "right center"
+    },
+    {
+      "image": "../../assets/images/ethereal2.webp",
+      "pleinEcran": "../../assets/images-hd/ethereal2.webp",
+      "legende": "Forêt enneigée"
+    },
+    {
+      "image": "../../assets/images/ethereal3.webp",
+      "pleinEcran": "../../assets/images-hd/ethereal3.webp",
+      "legende": "Sentier dans la neige"
+    },
+    {
+      "image": "../../assets/images/ethereal4.webp",
+      "pleinEcran": "../../assets/images-hd/ethereal4.webp",
+      "legende": "Sous-bois enneigé"
+    }
+  ]
+}

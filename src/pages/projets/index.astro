@@ -1,0 +1,18 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Archive from '../../components/Archive.astro';
+import { tousLesProjets } from '../../lib/projets';
+
+const projets = await tousLesProjets();
+---
+
+<Layout titre="Projets" description="Archive des projets d’Ennaamex : print, web, photographie et playground, projets de cours, personnels et en entreprise.">
+  <section class="page">
+    <div class="page-intro">
+      <p class="eyebrow">Archive</p>
+      <h1>Projets</h1>
+      <p>Un dossier par projet, tous les visuels regroupés au même endroit. Filtre par terrain ou par contexte.</p>
+    </div>
+    <Archive projets={projets} id="projets" />
+  </section>
+</Layout>
