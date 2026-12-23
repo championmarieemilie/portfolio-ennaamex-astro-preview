@@ -1,0 +1,19 @@
+{
+  "titre": "Passion de l'âme",
+  "slug": "passion-de-lame",
+  "categories": [
+    "web"
+  ],
+  "contexte": "Personnel",
+  "description": "Affiche personnelle « Passion de l'âme, l'amour c'est toi et moi », bouches en trame rouge et bleue.",
+  "couverture": "../../assets/images/passionDame.webp",
+  "featured": false,
+  "ordre": 110,
+  "visuels": [
+    {
+      "image": "../../assets/images/passionDame.webp",
+      "pleinEcran": "../../assets/images-hd/passionDame.webp",
+      "legende": "Passion de l'âme, affiche"
+    }
+  ]
+}

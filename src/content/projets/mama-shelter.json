@@ -1,0 +1,34 @@
+{
+  "titre": "Mama Shelter",
+  "slug": "mama-shelter",
+  "categories": [
+    "print"
+  ],
+  "contexte": "Cours",
+  "description": "Blason fictif Mama Shelter Annecy, Pont des Amours, maisons colorées et cygne, décliné en affiche encadrée, carte-clé de chambre et porte-clé souvenir.",
+  "couverture": "../../assets/images/mamaAffiche.webp",
+  "featured": true,
+  "ordre": 3,
+  "visuels": [
+    {
+      "image": "../../assets/images/mamaAffiche.webp",
+      "pleinEcran": "../../assets/images-hd/mamaAffiche.webp",
+      "legende": "Affiche encadrée, blason Annecy"
+    },
+    {
+      "image": "../../assets/images/mamaCarteCle.webp",
+      "pleinEcran": "../../assets/images-hd/mamaCarteCle.webp",
+      "legende": "Carte-clé de chambre"
+    },
+    {
+      "image": "../../assets/images/mamaPorteCle.webp",
+      "pleinEcran": "../../assets/images-hd/mamaPorteCle.webp",
+      "legende": "Porte-clé souvenir"
+    },
+    {
+      "image": "../../assets/images/mamaShelter.svg",
+      "pleinEcran": "../../assets/images/mamaShelter.svg",
+      "legende": "Blason vectoriel"
+    }
+  ]
+}
