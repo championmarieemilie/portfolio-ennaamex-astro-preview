@@ -1,0 +1,73 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import { libellesCategories, type Projet } from '../lib/projets';
+
+interface Props { projets: Projet[]; id: string }
+const { projets, id } = Astro.props;
+const categories = ['tous', 'print', 'web', 'photographie', 'playground', 'preferes'];
+const contextes = ['tous', 'Cours', 'Personnel', 'Entreprise'];
+---
+
+<div class="archive" data-archive={id}>
+  <div class="filtres" role="group" aria-label="Filtrer par catégorie">
+    {categories.map((categorie) => (
+      <button type="button" data-filtre-categorie={categorie} aria-pressed={categorie === 'tous' ? 'true' : 'false'}>
+        {categorie === 'tous' ? 'Tous' : libellesCategories[categorie]}
+      </button>
+    ))}
+  </div>
+  <div class="filtres filtres-contextes" role="group" aria-label="Filtrer par contexte">
+    {contextes.map((contexte) => (
+      <button type="button" data-filtre-contexte={contexte} aria-pressed={contexte === 'tous' ? 'true' : 'false'}>
+        {contexte === 'tous' ? 'Tous contextes' : contexte}
+      </button>
+    ))}
+  </div>
+  <p class="archive-compte" data-compte aria-live="polite">{projets.length} projets</p>
+  <div class="project-grid">
+    {projets.map((projet) => <ProjectCard projet={projet} />)}
+  </div>
+  <p class="archive-vide" data-vide hidden>Aucun projet dans cette sélection pour le moment.</p>
+</div>
+
+<script>
+  document.querySelectorAll('[data-archive]').forEach((archive) => {
+    let categorie = 'tous';
+    let contexte = 'tous';
+    const cartes = [...archive.querySelectorAll<HTMLElement>('[data-projet]')];
+    const compte = archive.querySelector('[data-compte]');
+    const vide = archive.querySelector('[data-vide]');
+    const appliquer = () => {
+      let visibles = 0;
+      cartes.forEach((carte) => {
+        const okCategorie = categorie === 'tous' || carte.dataset.categories?.split(' ').includes(categorie);
+        const okContexte = contexte === 'tous' || carte.dataset.contexte === contexte;
+        const visible = Boolean(okCategorie && okContexte);
+        carte.toggleAttribute('hidden', !visible);
+        if (visible) visibles++;
+      });
+      if (compte) compte.textContent = `${visibles} projet${visibles > 1 ? 's' : ''}`;
+      vide?.toggleAttribute('hidden', visibles !== 0);
+    };
+    archive.querySelectorAll<HTMLButtonElement>('[data-filtre-categorie]').forEach((bouton) => {
+      bouton.addEventListener('click', () => {
+        categorie = bouton.dataset.filtreCategorie ?? 'tous';
+        archive.querySelectorAll<HTMLButtonElement>('[data-filtre-categorie]').forEach((b) =>
+          b.setAttribute('aria-pressed', String(b === bouton)));
+        appliquer();
+      });
+    });
+    archive.querySelectorAll<HTMLButtonElement>('[data-filtre-contexte]').forEach((bouton) => {
+      bouton.addEventListener('click', () => {
+        contexte = bouton.dataset.filtreContexte ?? 'tous';
+        archive.querySelectorAll<HTMLButtonElement>('[data-filtre-contexte]').forEach((b) =>
+          b.setAttribute('aria-pressed', String(b === bouton)));
+        appliquer();
+      });
+    });
+    const parametre = new URLSearchParams(location.search).get('categorie');
+    if (parametre) {
+      archive.querySelector<HTMLButtonElement>(`[data-filtre-categorie="${parametre}"]`)?.click();
+    }
+  });
+</script>

@@ -1,0 +1,41 @@
+{
+  "titre": "ÉPINE — LYRA",
+  "slug": "epine-lyra",
+  "categories": [
+    "print",
+    "playground",
+    "preferes"
+  ],
+  "contexte": "Cours",
+  "description": "Direction artistique complète pour une artiste fictive : pochette vinyle, flyer fleur découpée, papier code promo et stickers. Un nom qui brille, une image qui pique.",
+  "couverture": "../../assets/images/epineGatefold.webp",
+  "featured": true,
+  "ordre": 1,
+  "visuels": [
+    {
+      "image": "../../assets/images/epineGatefold.webp",
+      "pleinEcran": "../../assets/images-hd/epineGatefold.webp",
+      "legende": "Pochette vinyle ouverte, verso et couverture"
+    },
+    {
+      "image": "../../assets/images/epineVinyle.webp",
+      "pleinEcran": "../../assets/images-hd/epineVinyle.webp",
+      "legende": "Vinyle blanc translucide"
+    },
+    {
+      "image": "../../assets/images/epineFlyerMockup.webp",
+      "pleinEcran": "../../assets/images-hd/epineFlyerMockup.webp",
+      "legende": "Flyer fleur découpée, papier texturé type Canson, trou pour l'accrocher"
+    },
+    {
+      "image": "../../assets/images/promo.webp",
+      "pleinEcran": "../../assets/images-hd/promo.webp",
+      "legende": "Papier rond recto verso, code promo"
+    },
+    {
+      "image": "../../assets/images/epineStickers.webp",
+      "pleinEcran": "../../assets/images-hd/epineStickers.webp",
+      "legende": "Stickers découpés à la forme, posés sur un ordinateur"
+    }
+  ]
+}

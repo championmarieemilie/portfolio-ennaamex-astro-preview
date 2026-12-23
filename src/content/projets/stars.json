@@ -1,0 +1,19 @@
+{
+  "titre": "Journey into the world of Stars",
+  "slug": "stars",
+  "categories": [
+    "web"
+  ],
+  "contexte": "Personnel",
+  "description": "Affiche personnelle, étoile en contour et typographie rouge et rose sur fond sombre.",
+  "couverture": "../../assets/images/stars.webp",
+  "featured": false,
+  "ordre": 111,
+  "visuels": [
+    {
+      "image": "../../assets/images/stars.webp",
+      "pleinEcran": "../../assets/images-hd/stars.webp",
+      "legende": "Journey into the world of Stars"
+    }
+  ]
+}
