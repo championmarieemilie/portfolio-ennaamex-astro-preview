@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout titre="Page introuvable" description="Cette page du portfolio d’Ennaamex est introuvable.">
+  <section class="page">
+    <div class="page-intro">
+      <p class="eyebrow">404</p>
+      <h1>Cette page s’est perdue.</h1>
+      <p>La salamandre a traversé ailleurs. Reviens aux projets pour retrouver le fil.</p>
+      <a class="btn btn-bordeaux" href={`${import.meta.env.BASE_URL}/projets/`}>Voir les projets</a>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,35 @@
+{
+  "titre": "Splash & Slurp",
+  "slug": "splash-slurp",
+  "categories": [
+    "web",
+    "playground"
+  ],
+  "contexte": "Cours",
+  "description": "Game jam, jeu de plateforme et de puzzle 2D en pixel art : deux grenouilles aux pouvoirs opposés traversent des biomes déréglés par le climat, coopèrent et rétablissent l'équilibre pour retrouver leur maison. Assets pixel art des mondes glace, jungle et sable.",
+  "couverture": "../../assets/images/splashCover.webp",
+  "featured": false,
+  "ordre": 106,
+  "visuels": [
+    {
+      "image": "../../assets/images/splashCover.webp",
+      "pleinEcran": "../../assets/images-hd/splashCover.webp",
+      "legende": "Écran titre Splash & Slurp"
+    },
+    {
+      "image": "../../assets/images/splashPerso.webp",
+      "pleinEcran": "../../assets/images-hd/splashPerso.webp",
+      "legende": "Personnages, Splash et Slurp"
+    },
+    {
+      "image": "../../assets/images/splashBiomes.webp",
+      "pleinEcran": "../../assets/images-hd/splashBiomes.webp",
+      "legende": "Biomes, glace, désert et jungle"
+    },
+    {
+      "image": "../../assets/images/splashGameplay.webp",
+      "pleinEcran": "../../assets/images-hd/splashGameplay.webp",
+      "legende": "Gameplay et mécaniques"
+    }
+  ]
+}
