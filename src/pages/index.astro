@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import { tousLesProjets } from '../lib/projets';
 import salamandre from '../assets/images/salamandre.webp';
@@ -15,17 +15,10 @@ const apercuCategorie = (categorie: string) =>
 const parSlug = (slug: string) => projets.find((projet) => projet.data.slug === slug);
 const epine = parSlug('epine-lyra');
 const saintGervais = parSlug('saint-gervais-mont-blanc');
+const salamandreOptimisee = await getImage({ src: salamandre, width: 1200, format: 'webp', quality: 88 });
 const dossiers = [
-  {
-    label: 'Web',
-    href: `${base}/projets/?categorie=web`,
-    apercu: apercuCategorie('web'),
-  },
-  {
-    label: 'Print',
-    href: `${base}/projets/?categorie=print`,
-    apercu: apercuCategorie('print'),
-  },
+  { label: 'Web', href: `${base}/projets/?categorie=web`, apercu: apercuCategorie('web') },
+  { label: 'Print', href: `${base}/projets/?categorie=print`, apercu: apercuCategorie('print') },
   {
     label: 'Identité visuelle',
     href: `${base}/a-propos/`,
@@ -37,88 +30,42 @@ const dossiers = [
   },
 ];
 ---
-
-<Layout
-  titre="Accueil"
-  description="Portfolio d’Ennaamex, Marie-Emilie Champion, Brand Content Manager et graphiste. Univers print, web et photographie, vidéos courtes pensées pour les réseaux sociaux. Projets personnels, de cours et en entreprise."
->
+<Layout titre="Accueil" description="Portfolio d'Ennaamex (Marie-Emilie Champion), Brand Content Manager et graphiste. Univers print, web et photographie, vidéos courtes pensées pour les réseaux sociaux. Projets personnels, de cours et en entreprise.">
   <section class="ouverture croquis apparait" aria-label="Accueil Ennaamex">
     <nav class="dossiers-gauche" aria-label="Dossiers projets">
       {dossiers.map((dossier) => (
         <span class="dossier-wrap" data-dossier>
-          <a
-            class="dossier-apple"
-            href={dossier.href}
-            aria-label={`Ouvrir ${dossier.label} : ${dossier.apercu.map((item) => item.titre).join(', ')}`}
-            aria-haspopup="true"
-          >
-            <span class="folder-icon" aria-hidden="true">
-              <span class="folder-tab"></span>
-              <span class="folder-body"></span>
-            </span>
+          <a class="dossier-apple" href={dossier.href} aria-label={`Ouvrir ${dossier.label} : ${dossier.apercu.map((item) => item.titre).join(', ')}`} aria-haspopup="true">
+            <span class="folder-icon" aria-hidden="true"><span class="folder-tab"></span><span class="folder-body"></span></span>
             <span class="folder-label">{dossier.label}</span>
           </a>
           <span class="apercu-projets" aria-hidden="true">
             <span class="apercu-miniatures">
               {dossier.apercu.map((item, index) => (
-                <Image
-                  src={item.image}
-                  alt=""
-                  width={280}
-                  format="webp"
-                  quality={84}
-                  loading="lazy"
-                  draggable="false"
-                  style={`--i:${index};object-position:${item.cadrage ?? 'center'}`}
-                />
+                <Image src={item.image} alt="" width={280} format="webp" quality={84} loading="lazy" draggable="false" style={`--i:${index};object-position:${item.cadrage ?? 'center'}`} />
               ))}
             </span>
           </span>
         </span>
       ))}
     </nav>
-
-    <div class="salamandre-centre" role="img" aria-label="Salamandre en pointillisme, symbole d’Ennaamex">
-      <Image src={salamandre} alt="" width={900} format="webp" quality={88} loading="eager" draggable="false" />
-    </div>
-
+    <div class="salamandre-centre" role="img" aria-label="Salamandre en pointillisme, symbole d'Ennaamex" style={`--salamandre:url('${salamandreOptimisee.src}')`}></div>
     <aside class="qui-je-suis">
       <div class="profil-entete">
-        <Image
-          class="photo-cercle"
-          src={portrait}
-          alt="Portrait de Marie-Emilie Champion"
-          width={280}
-          format="webp"
-          quality={86}
-          loading="eager"
-          draggable="false"
-        />
+        <Image class="photo-cercle" src={portrait} alt="Portrait de Marie-Emilie Champion" width={280} format="webp" quality={86} loading="eager" draggable="false" />
         <div>
           <p class="nom">Marie-Emilie Champion</p>
           <p class="role">Brand Content Manager et graphiste</p>
         </div>
       </div>
-      <p class="presentation">
-        Je suis Brand Content Manager et graphiste. Je crée des univers print, web et photographie,
-        ainsi que des vidéos courtes pensées pour les réseaux sociaux. Mon terrain, ce sont les
-        contenus qui vivent sur les plateformes, à travers des projets personnels, de cours et en entreprise.
-      </p>
-      <p class="presentation">
-        J’apporte aussi un regard stratégique sur la création et la diffusion de contenus.<br />
-        Annecy, bientôt Lyon.
-      </p>
+      <p class="presentation">Je suis Brand Content Manager et graphiste. Je crée des univers print, web et photographie, ainsi que des vidéos courtes pensées pour les réseaux sociaux. Mon terrain, ce sont les contenus qui vivent sur les plateformes, à travers des projets personnels, de cours et en entreprise.</p>
+      <p class="presentation">J’apporte aussi un regard stratégique sur la création et la diffusion de contenus.<br />Annecy, bientôt Lyon.</p>
     </aside>
-
-    <a class="phrase" href={`${base}/projets/`}>
-      Sublimer vos idées à travers des univers uniques
-      <span class="fleche" aria-hidden="true">→</span>
-    </a>
+    <a class="phrase" href={`${base}/projets/`}>Sublimer vos idées à travers des univers uniques <span class="fleche" aria-hidden="true">→</span></a>
   </section>
-
   <script>
     if (matchMedia('(hover: none)').matches) {
-      const dossiers = [...document.querySelectorAll<HTMLElement>('[data-dossier]')];
+      const dossiers = [...document.querySelectorAll('[data-dossier]')];
       dossiers.forEach((dossier) => {
         dossier.querySelector('a')?.addEventListener('click', (event) => {
           if (!dossier.classList.contains('apercu-ouvert')) {

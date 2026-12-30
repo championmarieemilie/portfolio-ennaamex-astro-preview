@@ -1,0 +1,21 @@
+---
+interface Props { actif?: string }
+const { actif } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const categories = [
+  ['print', 'Print'],
+  ['web', 'Web'],
+  ['video', 'Vidéo'],
+  ['photographie', 'Photographie'],
+  ['playground', 'Playground'],
+  ['preferes', 'Préférés'],
+];
+---
+<aside class="rail" aria-label="Présentation et catégories">
+  <p class="intro">Brand Content Manager et graphiste. Print, web, photographie et vidéos courtes pour les réseaux sociaux. Projets personnels, de cours et en entreprise.</p>
+  <nav class="pills" aria-label="Catégories">
+    {categories.map(([slug, titre]) => (
+      <a href={`${base}/projets/?categorie=${slug}`} data-slug={slug} class={actif === slug ? 'actif' : undefined}>{titre}</a>
+    ))}
+  </nav>
+</aside>

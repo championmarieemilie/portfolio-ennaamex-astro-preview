@@ -4,136 +4,119 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
-interface Props {
-  titre: string;
-  description: string;
-  image?: string;
-}
+interface Props { titre: string; description: string; image?: string }
 const { titre, description, image } = Astro.props;
 const titreComplet = titre === 'Accueil' ? 'Ennaamex, Brand Content Manager et graphiste' : `${titre}, Ennaamex`;
 const base = import.meta.env.BASE_URL;
 ---
-
 <!doctype html>
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
+    <script is:inline>try{var t=localStorage.getItem("ennaamex-consentement")==="accepte"?localStorage.getItem("ennaamex-theme"):null;if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}</script>
     <title>{titreComplet}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#FFFDFA" />
-    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
-    <meta property="og:type" content="website" />
     <meta property="og:title" content={titreComplet} />
     <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
     {image && <meta property="og:image" content={image} />}
-    <script is:inline>
-      try {
-        var consentement = localStorage.getItem('ennaamex-consentement');
-        var theme = consentement === 'accepte' ? localStorage.getItem('ennaamex-theme') : null;
-        if (theme !== 'dark' && theme !== 'light') {
-          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        }
-        document.documentElement.dataset.theme = theme;
-      } catch (e) {
-        document.documentElement.dataset.theme = 'light';
-      }
-    </script>
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
   </head>
   <body>
     <a class="skip" href="#contenu">Aller au contenu</a>
     <Header />
-    <main id="contenu" tabindex="-1">
+    <main class="main" id="contenu" tabindex="-1">
       <slot />
     </main>
     <Footer />
-
-    <section class="bandeau-consentement" data-consentement hidden aria-labelledby="consentement-titre" tabindex="-1">
-      <h2 id="consentement-titre">Cookies, en petit</h2>
-      <p>
-        Aucun suivi, aucune publicité. J’aimerais juste retenir ton choix de mode clair ou sombre
-        sur cet appareil. <a href={`${base}/mentions-legales/`}>Mentions légales et confidentialité</a>
-      </p>
-      <div class="consentement-actions">
-        <button type="button" data-consentement-choix="refuse">Refuser</button>
-        <button type="button" data-consentement-choix="accepte">Accepter</button>
-      </div>
-    </section>
-
     <script>
-      const header = document.querySelector('.site-header');
-      const auScroll = () => header?.classList.toggle('header-scroll', scrollY > 24);
-      auScroll();
-      addEventListener('scroll', auScroll, { passive: true });
+      const headerEl = document.querySelector('.header');
+      let headerTick = false;
+      const majHeader = () => { headerEl?.classList.toggle('header-scroll', window.scrollY > 8); headerTick = false; };
+      addEventListener('scroll', () => { if (!headerTick) { headerTick = true; requestAnimationFrame(majHeader); } }, { passive: true });
+      majHeader();
 
-      const lireConsentement = () => {
-        try { return localStorage.getItem('ennaamex-consentement'); } catch { return null; }
-      };
-      const boutonTheme = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
-      const majBoutonTheme = () => {
-        const sombre = document.documentElement.dataset.theme === 'dark';
-        boutonTheme?.setAttribute('aria-label', sombre ? 'Passer en mode clair' : 'Passer en mode sombre');
-        boutonTheme?.setAttribute('aria-pressed', String(sombre));
-      };
-      majBoutonTheme();
-      boutonTheme?.addEventListener('click', () => {
-        const sombre = document.documentElement.dataset.theme !== 'dark';
-        document.documentElement.dataset.theme = sombre ? 'dark' : 'light';
-        if (lireConsentement() === 'accepte') {
-          try { localStorage.setItem('ennaamex-theme', sombre ? 'dark' : 'light'); } catch {}
-        }
-        majBoutonTheme();
-      });
-
-      const boutonMenu = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
-      const menu = document.querySelector<HTMLElement>('[data-menu]');
+      const menuBtn = document.getElementById('menu-btn');
+      const menuPlein = document.getElementById('menu-plein');
       const fermerMenu = () => {
-        menu?.setAttribute('hidden', '');
-        boutonMenu?.setAttribute('aria-expanded', 'false');
+        if (menuPlein) menuPlein.hidden = true;
+        if (menuBtn) { menuBtn.textContent = 'Menu'; menuBtn.setAttribute('aria-expanded', 'false'); }
         document.body.classList.remove('menu-ouvert');
       };
-      boutonMenu?.addEventListener('click', () => {
-        const ouvert = menu?.toggleAttribute('hidden') === false;
-        boutonMenu.setAttribute('aria-expanded', String(ouvert));
-        document.body.classList.toggle('menu-ouvert', ouvert);
+      menuBtn?.addEventListener('click', () => {
+        const ouvrir = menuPlein?.hidden;
+        if (menuPlein) menuPlein.hidden = !ouvrir;
+        menuBtn.textContent = ouvrir ? 'Fermer' : 'Menu';
+        menuBtn.setAttribute('aria-expanded', String(Boolean(ouvrir)));
+        document.body.classList.toggle('menu-ouvert', Boolean(ouvrir));
       });
-      menu?.querySelectorAll('a').forEach((lien) => lien.addEventListener('click', fermerMenu));
-      addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && menu && !menu.hidden) {
-          fermerMenu();
-          boutonMenu?.focus();
-        }
-      });
+      menuPlein?.querySelectorAll('a').forEach((a) => a.addEventListener('click', fermerMenu));
+      addEventListener('keydown', (e) => { if (e.key === 'Escape' && menuPlein && !menuPlein.hidden) { fermerMenu(); menuBtn?.focus(); } });
 
-      const bandeau = document.querySelector<HTMLElement>('[data-consentement]');
-      const ouvrirBandeau = () => {
-        bandeau?.removeAttribute('hidden');
-        bandeau?.focus();
+      const themeBtn = document.getElementById('theme-btn');
+      const appliquerTheme = (t: string) => {
+        document.documentElement.dataset.theme = t;
+        const sombre = t === 'dark';
+        themeBtn?.setAttribute('aria-label', sombre ? 'Passer en mode clair' : 'Passer en mode sombre');
+        themeBtn?.setAttribute('aria-pressed', String(sombre));
       };
-      if (!lireConsentement()) bandeau?.removeAttribute('hidden');
-      document.querySelector('[data-cookies-ouvrir]')?.addEventListener('click', ouvrirBandeau);
-      bandeau?.querySelectorAll<HTMLButtonElement>('[data-consentement-choix]').forEach((bouton) => {
-        bouton.addEventListener('click', () => {
-          const choix = bouton.dataset.consentementChoix;
-          try {
-            if (choix) localStorage.setItem('ennaamex-consentement', choix);
-            if (choix === 'accepte') {
-              localStorage.setItem('ennaamex-theme', document.documentElement.dataset.theme || 'light');
-            } else {
-              localStorage.removeItem('ennaamex-theme');
-            }
-          } catch {}
-          bandeau.setAttribute('hidden', '');
-        });
+      appliquerTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+      themeBtn?.addEventListener('click', () => {
+        const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        appliquerTheme(t);
+        try { if (localStorage.getItem('ennaamex-consentement') === 'accepte') localStorage.setItem('ennaamex-theme', t); } catch (e) {}
       });
 
-      document.addEventListener('contextmenu', (event) => {
-        if ((event.target as HTMLElement).closest('img')) event.preventDefault();
-      });
-      document.addEventListener('dragstart', (event) => {
-        if ((event.target as HTMLElement).closest('img')) event.preventDefault();
-      });
+      const CLE_CONSENTEMENT = 'ennaamex-consentement';
+      const choixConsentement = () => {
+        try { const choix = localStorage.getItem(CLE_CONSENTEMENT); return choix === 'accepte' || choix === 'refuse' ? choix : null; } catch (e) { return null; }
+      };
+      const enregistrerConsentement = (choix: string | undefined) => {
+        try {
+          if (choix) localStorage.setItem(CLE_CONSENTEMENT, choix);
+          if (choix === 'accepte') {
+            const theme = localStorage.getItem('ennaamex-theme');
+            if (theme === 'dark' || theme === 'light') appliquerTheme(theme);
+            else localStorage.setItem('ennaamex-theme', document.documentElement.dataset.theme ?? 'light');
+          } else {
+            localStorage.removeItem('ennaamex-theme');
+          }
+        } catch (e) {}
+        document.getElementById('bandeau-consentement')?.remove();
+      };
+      const afficherBandeauConsentement = (force = false) => {
+        document.getElementById('bandeau-consentement')?.remove();
+        if (!force && choixConsentement()) return;
+        const bandeau = document.createElement('section');
+        bandeau.id = 'bandeau-consentement';
+        bandeau.className = 'bandeau-consentement';
+        bandeau.setAttribute('role', 'region');
+        bandeau.setAttribute('aria-label', 'Cookies et confidentialité');
+        bandeau.setAttribute('aria-describedby', 'texte-consentement');
+        bandeau.tabIndex = -1;
+        bandeau.innerHTML = `
+          <h2>Cookies et confidentialité</h2>
+          <p id="texte-consentement">Ce site n’utilise aucun cookie de suivi ou de publicité. Avec ton accord, il mémorise seulement ton choix de thème clair ou sombre dans ton navigateur. Ton choix d’accepter ou de refuser est lui aussi mémorisé pour ne pas te le redemander. Le formulaire de contact ne collecte ni n’envoie de données depuis ce site : il prépare un e-mail dans ton application de messagerie. <a href="${import.meta.env.BASE_URL}/mentions-legales/">Mentions légales et confidentialité</a></p>
+          <div class="consentement-actions">
+            <button type="button" data-consentement="refuse">Refuser</button>
+            <button type="button" data-consentement="accepte">Accepter</button>
+          </div>`;
+        bandeau.querySelectorAll<HTMLElement>('[data-consentement]').forEach((bouton) => {
+          bouton.addEventListener('click', () => enregistrerConsentement(bouton.dataset.consentement));
+        });
+        document.body.appendChild(bandeau);
+        if (force) bandeau.focus({ preventScroll: true });
+      };
+      (window as any).afficherBandeauConsentement = afficherBandeauConsentement;
+      document.getElementById('footer-cookies')?.addEventListener('click', () => afficherBandeauConsentement(true));
+      afficherBandeauConsentement();
+
+      const estVisuelProtege = (t: EventTarget | null) => t instanceof Element && Boolean(t.closest('img,.salamandre-centre,.visionneuse-image'));
+      document.addEventListener('contextmenu', (e) => { if (estVisuelProtege(e.target)) e.preventDefault(); });
+      document.addEventListener('dragstart', (e) => { if (estVisuelProtege(e.target)) e.preventDefault(); });
+      document.addEventListener('selectstart', (e) => { if (estVisuelProtege(e.target)) e.preventDefault(); });
     </script>
   </body>
 </html>

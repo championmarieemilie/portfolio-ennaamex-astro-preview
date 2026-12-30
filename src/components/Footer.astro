@@ -1,15 +1,15 @@
 ---
 const base = import.meta.env.BASE_URL;
 ---
-<div class="footer-site">
+<div class="footer-site" id="footer-site">
   <footer class="footer-simple">
     <span><strong>aa</strong> Ennaamex</span>
-    <nav aria-label="Pied de page">
+    <nav>
       <a href={`${base}/projets/`}>Réalisations</a>
       <a href={`${base}/a-propos/`}>À propos</a>
       <a href={`${base}/contact/`}>Contact</a>
       <a href={`${base}/mentions-legales/`}>Mentions légales</a>
-      <button class="footer-cookies" type="button" data-cookies-ouvrir>Cookies</button>
+      <button class="footer-cookies" id="footer-cookies" type="button" data-cookies-ouvrir>Cookies</button>
     </nav>
   </footer>
 </div>

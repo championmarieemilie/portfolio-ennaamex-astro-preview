@@ -5,6 +5,7 @@ export type Projet = CollectionEntry<'projets'>;
 export const libellesCategories: Record<string, string> = {
   print: 'Print',
   web: 'Web',
+  video: 'Vidéo',
   photographie: 'Photographie',
   playground: 'Playground',
   preferes: 'Préférés',
@@ -16,5 +17,8 @@ export async function tousLesProjets(): Promise<Projet[]> {
 }
 
 export function categoriesLisible(projet: Projet): string {
-  return projet.data.categories.map((c) => libellesCategories[c]).join(' · ');
+  return projet.data.categories
+    .filter((c) => c !== 'preferes')
+    .map((c) => libellesCategories[c])
+    .join(' · ');
 }

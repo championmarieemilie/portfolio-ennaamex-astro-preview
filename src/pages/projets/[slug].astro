@@ -1,118 +1,150 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
-import { categoriesLisible, tousLesProjets, type Projet } from '../../lib/projets';
+import Rail from '../../components/Rail.astro';
+import { libellesCategories, tousLesProjets, type Projet } from '../../lib/projets';
 
 export async function getStaticPaths() {
   const projets = await tousLesProjets();
-  return projets.map((projet, index) => ({
+  return projets.map((projet) => ({
     params: { slug: projet.data.slug },
-    props: { projet, suivant: projets[(index + 1) % projets.length] },
+    props: { projet },
   }));
 }
 
-interface Props { projet: Projet; suivant: Projet }
-const { projet, suivant } = Astro.props;
-const { titre, description, contexte, couverture, couvertureCadrage, visuels } = projet.data;
+interface Props { projet: Projet }
+const { projet } = Astro.props;
+const { titre, description, contexte, couverture, visuels, categories } = projet.data;
+const categorieRetour = categories.find((c) => c !== 'preferes') ?? categories[0];
 const couvertureOg = await getImage({ src: couverture, width: 1200, format: 'webp' });
 const pleinsEcrans = await Promise.all(
-  visuels.map((visuel) => getImage({ src: visuel.pleinEcran, width: 1600, format: 'webp', quality: 84 })),
+  visuels.map((visuel) => getImage({ src: visuel.pleinEcran, width: 1800, format: 'webp', quality: 88 })),
 );
+const base = import.meta.env.BASE_URL;
 ---
-
 <Layout titre={titre} description={description} image={couvertureOg.src}>
-  <article>
-    <header class="projet-hero">
-      <a class="retour" href={`${import.meta.env.BASE_URL}/projets/`}>← Réalisations</a>
-      <h1 class="projet-titre">{titre}</h1>
-      <p class="projet-meta">{categoriesLisible(projet)} · {contexte}</p>
-      <p class="projet-description">{description}</p>
-      <div class="projet-couverture">
-        <Image
-          src={couverture}
-          alt={`${titre}, couverture du projet`}
-          width={1400}
-          format="webp"
-          quality={86}
-          loading="eager"
-          style={`object-position:${couvertureCadrage ?? 'center'}`}
-        />
+  <div class="layout">
+    <Rail actif={categorieRetour} />
+    <div class="main-inner">
+      <div class="wrap">
+        <a class="retour" href={`${base}/projets/?categorie=${categorieRetour}`}>← {libellesCategories[categorieRetour]}</a>
+        <section class="projet-entete">
+          <span class="tag apparait">Dossier projet</span>
+          <h1 class="apparait" style="animation-delay:.1s">{titre}</h1>
+          <p class="soustitre apparait" style="animation-delay:.2s">{description}</p>
+          <p class="projet-meta">
+            <span class="contexte">{contexte}</span>
+            <span class="apercu">Prévisualisation</span>
+          </p>
+        </section>
+        <div class="galerie-projet">
+          {visuels.map((visuel, index) => (
+            <figure class="apparait" style={`animation-delay:${index * 0.08}s`}>
+              <button
+                class="galerie-ouvrir"
+                type="button"
+                data-visionneuse={index}
+                data-plein={pleinsEcrans[index].src}
+                data-legende={visuel.legende}
+                aria-label={`Agrandir l’image : ${visuel.legende}`}
+              >
+                <Image
+                  src={visuel.image}
+                  alt={`${titre} : ${visuel.legende}`}
+                  width={900}
+                  format="webp"
+                  quality={84}
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                  style={`object-position:${visuel.cadrage ?? 'center'}`}
+                />
+              </button>
+              <figcaption>{visuel.legende}</figcaption>
+            </figure>
+          ))}
+        </div>
       </div>
-    </header>
-
-    <section class="projet-galerie-wrap" aria-label={`Galerie ${titre}`}>
-      <div class="galerie" data-galerie>
-        {visuels.map((visuel, index) => (
-          <figure>
-            <button
-              class="galerie-bouton"
-              type="button"
-              data-visionneuse={index}
-              data-plein={pleinsEcrans[index].src}
-              data-legende={visuel.legende}
-              aria-label={`Agrandir l’image : ${visuel.legende}`}
-            >
-              <Image
-                src={visuel.image}
-                alt={`${titre} : ${visuel.legende}`}
-                width={900}
-                height={1200}
-                format="webp"
-                quality={84}
-                loading="lazy"
-                style={`object-position:${visuel.cadrage ?? 'center'}`}
-              />
-            </button>
-            <figcaption>{visuel.legende}</figcaption>
-          </figure>
-        ))}
-      </div>
-
-      <p class="projet-suivant">
-        <a href={`${import.meta.env.BASE_URL}/projets/${suivant.data.slug}/`}>Projet suivant : {suivant.data.titre} →</a>
-      </p>
-    </section>
-  </article>
-
-  <dialog class="visionneuse" data-dialog aria-label="Visionneuse plein écran">
-    <figure>
-      <img data-dialog-image alt="" />
-      <figcaption data-dialog-legende></figcaption>
-    </figure>
-    <div class="visionneuse-actions">
-      <button type="button" data-prec aria-label="Image précédente">←</button>
-      <button type="button" data-fermer>Fermer</button>
-      <button type="button" data-suiv aria-label="Image suivante">→</button>
     </div>
-  </dialog>
+  </div>
 
-  <script>
-    const boutons = [...document.querySelectorAll<HTMLButtonElement>('[data-visionneuse]')];
-    const dialog = document.querySelector<HTMLDialogElement>('[data-dialog]');
-    const image = document.querySelector<HTMLImageElement>('[data-dialog-image]');
-    const legende = document.querySelector<HTMLElement>('[data-dialog-legende]');
+  <div class="visionneuse" data-visionneuse-boite hidden role="dialog" aria-modal="true" aria-label="Visionneuse image en grand">
+    <button class="visionneuse-fermer" type="button" data-fermer aria-label="Fermer la visionneuse">×</button>
+    <button class="visionneuse-nav visionneuse-prec" type="button" data-prec aria-label="Image précédente">‹</button>
+    <figure class="visionneuse-figure">
+      <img class="visionneuse-image" data-image draggable="false" alt="" />
+      <figcaption class="visionneuse-legende" data-legende></figcaption>
+    </figure>
+    <button class="visionneuse-nav visionneuse-suiv" type="button" data-suiv aria-label="Image suivante">›</button>
+  </div>
+
+  <script define:vars={{ titreProjet: titre }}>
+    const boutons = [...document.querySelectorAll('[data-visionneuse]')];
+    const boite = document.querySelector('[data-visionneuse-boite]');
+    const image = document.querySelector('[data-image]');
+    const legende = document.querySelector('[data-legende]');
+    const prec = document.querySelector('[data-prec]');
+    const suiv = document.querySelector('[data-suiv]');
+    const fermerBtn = document.querySelector('[data-fermer]');
     let index = 0;
-    const afficher = (nouvelIndex: number) => {
-      index = (nouvelIndex + boutons.length) % boutons.length;
+    let declencheur = null;
+    const maj = () => {
       const bouton = boutons[index];
-      if (image) image.src = bouton.dataset.plein ?? '';
-      if (image) image.alt = bouton.dataset.legende ?? '';
-      if (legende) legende.textContent = `${index + 1} / ${boutons.length} · ${bouton.dataset.legende}`;
+      if (!bouton || !image || !legende) return;
+      image.src = bouton.dataset.plein ?? '';
+      image.alt = titreProjet + ' : ' + (bouton.dataset.legende ?? '');
+      legende.textContent = titreProjet + ' : ' + bouton.dataset.legende + (boutons.length > 1 ? '  ·  ' + (index + 1) + ' / ' + boutons.length : '');
+      if (prec) prec.hidden = boutons.length < 2;
+      if (suiv) suiv.hidden = boutons.length < 2;
     };
-    boutons.forEach((bouton, i) => bouton.addEventListener('click', () => {
-      afficher(i);
-      dialog?.showModal();
-    }));
-    document.querySelector('[data-fermer]')?.addEventListener('click', () => dialog?.close());
-    document.querySelector('[data-prec]')?.addEventListener('click', () => afficher(index - 1));
-    document.querySelector('[data-suiv]')?.addEventListener('click', () => afficher(index + 1));
-    dialog?.addEventListener('click', (event) => {
-      if (event.target === dialog) dialog?.close();
+    const ouvrir = (i, bouton) => {
+      index = i;
+      declencheur = bouton;
+      maj();
+      if (boite) boite.hidden = false;
+      document.body.classList.add('visionneuse-ouverte');
+      requestAnimationFrame(() => boite?.classList.add('visible'));
+      fermerBtn?.focus();
+    };
+    const fermer = () => {
+      if (!boite || boite.hidden) return;
+      boite.classList.remove('visible');
+      boite.hidden = true;
+      document.body.classList.remove('visionneuse-ouverte');
+      declencheur?.focus();
+    };
+    const naviguer = (sens) => {
+      index = (index + sens + boutons.length) % boutons.length;
+      maj();
+    };
+    boutons.forEach((bouton, i) => bouton.addEventListener('click', () => ouvrir(i, bouton)));
+    fermerBtn?.addEventListener('click', fermer);
+    prec?.addEventListener('click', () => naviguer(-1));
+    suiv?.addEventListener('click', () => naviguer(1));
+    boite?.addEventListener('click', (e) => {
+      if (e.target === boite || e.target.classList.contains('visionneuse-figure')) fermer();
     });
-    addEventListener('keydown', (event) => {
-      if (!dialog?.open) return;
-      if (event.key === 'ArrowLeft') afficher(index - 1);
-      if (event.key === 'ArrowRight') afficher(index + 1);
+    let toucheX = null;
+    boite?.addEventListener('touchstart', (e) => { toucheX = e.changedTouches[0].clientX; }, { passive: true });
+    boite?.addEventListener('touchend', (e) => {
+      if (toucheX === null) return;
+      const dx = e.changedTouches[0].clientX - toucheX;
+      if (Math.abs(dx) > 48) naviguer(dx < 0 ? 1 : -1);
+      toucheX = null;
+    }, { passive: true });
+    addEventListener('keydown', (e) => {
+      if (!boite || boite.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); fermer(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); naviguer(-1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); naviguer(1); }
+      else if (e.key === 'Tab') {
+        const visibles = [...boite.querySelectorAll('button:not([hidden])')];
+        if (!visibles.length) return;
+        const premier = visibles[0];
+        const dernier = visibles[visibles.length - 1];
+        if (e.shiftKey && document.activeElement === premier) { e.preventDefault(); dernier.focus(); }
+        else if (!e.shiftKey && document.activeElement === dernier) { e.preventDefault(); premier.focus(); }
+      }
     });
   </script>
 </Layout>

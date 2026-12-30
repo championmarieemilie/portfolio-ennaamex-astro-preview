@@ -2,32 +2,23 @@
 import { Image } from 'astro:assets';
 import { categoriesLisible, type Projet } from '../lib/projets';
 
-interface Props { projet: Projet; prioritaire?: boolean }
-const { projet, prioritaire = false } = Astro.props;
+interface Props { projet: Projet; index?: number }
+const { projet, index = 0 } = Astro.props;
 const { titre, slug, contexte, couverture, couvertureCadrage, categories } = projet.data;
+const meta = [categoriesLisible(projet), contexte].filter(Boolean).join(' · ');
 ---
-
-<article
-  class="project-card"
+<a
+  class="rea-carte apparait"
+  style={`animation-delay:${index * 0.07}s`}
+  href={`${import.meta.env.BASE_URL}/projets/${slug}/`}
+  aria-label={`Ouvrir le projet ${titre}`}
   data-projet
   data-categories={categories.join(' ')}
   data-contexte={contexte}
 >
-  <a href={`${import.meta.env.BASE_URL}/projets/${slug}/`} aria-label={`Ouvrir le projet ${titre}`}>
-    <span class="project-card-image">
-      <Image
-        src={couverture}
-        alt={`${titre}, couverture du projet`}
-        width={800}
-        format="webp"
-        quality={84}
-        loading={prioritaire ? 'eager' : 'lazy'}
-        style={`object-position:${couvertureCadrage ?? 'center'}`}
-      />
-    </span>
-    <span class="project-card-meta">
-      <span class="project-card-title">{titre}</span>
-      <span class="project-card-sub">{categoriesLisible(projet)} · {contexte}</span>
-    </span>
-  </a>
-</article>
+  <span class="rea-image">
+    <Image src={couverture} alt={titre} width={800} format="webp" quality={84} loading="lazy" draggable="false" style={`object-position:${couvertureCadrage ?? 'center'}`} />
+  </span>
+  <span class="rea-titre">{titre}</span>
+  {meta && <span class="rea-meta">{meta}</span>}
+</a>

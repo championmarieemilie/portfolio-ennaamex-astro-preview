@@ -1,32 +1,33 @@
 ---
 import Layout from '../layouts/Layout.astro';
-
-// À brancher après validation d’Ennaamex : adresse publique et CV à jour.
-// Ne pas reprendre l’adresse de l’ancien CV sans son accord.
-const emailPublic = '';
-const lienCv = '';
+import Rail from '../components/Rail.astro';
 ---
-
 <Layout titre="Contact" description="Contacter Marie-Emilie Champion, Ennaamex, Brand Content Manager et graphiste. Annecy, bientôt Lyon.">
-  <section class="page page-texte">
-    <h1>Me contacter</h1>
-    <div class="texte">
-      <p>
-        Je cherche une équipe en agence créative et branding, à Lyon, pour un stage puis une
-        alternance. Print, web, photographie, vidéos courtes pour les réseaux sociaux : c’est
-        mon terrain.
-      </p>
-      {emailPublic ? (
-        <p><a class="lien-texte" href={`mailto:${emailPublic}`}>{emailPublic}</a></p>
-      ) : (
-        <p>Mon adresse publique arrive ici dès que je l’ai validée.</p>
-      )}
-      {lienCv ? (
-        <p><a class="lien-texte" href={lienCv} download>Télécharger mon CV</a></p>
-      ) : (
-        <p>Mon CV à jour arrive aussi ici, avant l’envoi des candidatures.</p>
-      )}
-      <p>Annecy, bientôt Lyon.</p>
+  <div class="layout">
+    <Rail />
+    <div class="main-inner">
+      <div class="wrap">
+        <span class="tag apparait">Travaillons ensemble</span>
+        <h1 class="apparait" style="animation-delay:.1s">Parle-moi de ton projet.</h1>
+        <form id="form-contact" class="apparait" style="animation-delay:.2s">
+          <label>Ton nom<input name="nom" required autocomplete="name" /></label>
+          <label>E-mail<input name="email" type="email" required autocomplete="email" /></label>
+          <label>Service recherché<select name="service"><option>Print</option><option>Web</option><option>Vidéo</option><option>Photographie</option><option>Alternance</option><option>Autre</option></select></label>
+          <label>Budget<select name="budget"><option>À définir</option><option>Moins de 500 €</option><option>500 à 1 500 €</option><option>Plus de 1 500 €</option></select></label>
+          <label>Détails du projet<textarea name="details" required></textarea></label>
+          <button class="envoyer" type="submit">Envoyer le message ↗</button>
+          <p style="color:var(--gray);font-size:15px">Réponse sous 2 jours ouvrés en général. Ce formulaire ne collecte ni n’envoie de données depuis le site : il prépare un e-mail dans ton application de messagerie, et rien n’est transmis tant que tu ne l’envoies pas toi-même.</p>
+        </form>
+      </div>
     </div>
-  </section>
+  </div>
+  <script>
+    document.getElementById('form-contact')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = new FormData(e.target as HTMLFormElement);
+      const sujet = encodeURIComponent('Projet ' + f.get('service') + ' : ' + f.get('nom'));
+      const corps = encodeURIComponent(f.get('details') + '\n\nBudget : ' + f.get('budget') + '\nE-mail : ' + f.get('email'));
+      location.href = 'mailto:?subject=' + sujet + '&body=' + corps;
+    });
+  </script>
 </Layout>

@@ -1,19 +1,28 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Rail from '../components/Rail.astro';
 ---
-
-<Layout titre="Mentions légales" description="Mentions légales et confidentialité du portfolio d’Ennaamex.">
-  <section class="page">
-    <div class="page-intro">
-      <h1>Mentions légales</h1>
+<Layout titre="Mentions légales" description="Mentions légales et confidentialité du portfolio d'Ennaamex.">
+  <div class="layout">
+    <Rail />
+    <div class="main-inner">
+      <div class="wrap">
+        <span class="tag">Légal</span>
+        <h1>Mentions légales</h1>
+        <div class="texte">
+          <p><strong>Éditrice du site :</strong> Marie-Emilie Champion (Ennaamex), Brand Content Manager et graphiste.</p>
+          <p><strong>Hébergement :</strong> GitHub Pages, GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+          <p><strong>Propriété intellectuelle :</strong> l'ensemble des visuels, textes et créations présentés sur ce site sont la propriété d'Ennaamex, sauf mention contraire. Toute reproduction sans autorisation est interdite.</p>
+          <p><strong>Cookies et confidentialité :</strong> ce site n’utilise aucun cookie de suivi, de publicité ou de mesure d’audience, et aucun outil de suivi tiers. Il utilise seulement le stockage local de votre navigateur pour mémoriser votre choix d’accepter ou de refuser, afin de ne pas vous le redemander. Si vous acceptez, il mémorise aussi votre préférence de thème clair ou sombre ; si vous refusez, ce thème n’est pas mémorisé. Ces informations restent dans votre navigateur jusqu’à ce que vous modifiiez votre choix ou effaciez les données du site.</p>
+          <p><button class="btn-consentement" id="modifier-consentement" type="button">Modifier mon choix cookies</button></p>
+          <p><strong>Formulaire de contact :</strong> les informations saisies (nom, e-mail, service recherché, budget et détails du projet) servent uniquement à préparer un e-mail dans votre application de messagerie. Le site ne les reçoit pas, ne les stocke pas et ne les transmet pas. Elles ne sont envoyées que si vous envoyez vous-même cet e-mail depuis votre application.</p>
+          <p><strong>Données techniques :</strong> l’hébergeur GitHub Pages peut traiter les données techniques nécessaires à l’affichage et à la sécurité du site, selon sa propre politique de confidentialité.</p>
+          <p><em>À compléter : adresse e-mail de contact et, le cas échéant, numéro SIRET.</em></p>
+        </div>
+      </div>
     </div>
-    <div class="mentions">
-      <p><strong>Éditrice du site :</strong> Marie-Emilie Champion (Ennaamex), Brand Content Manager et graphiste.</p>
-      <p><strong>Hébergement :</strong> GitHub Pages, pour cette version d’aperçu.</p>
-      <p><strong>Propriété intellectuelle :</strong> l’ensemble des visuels, textes et créations présentés sur ce site sont la propriété d’Ennaamex, sauf mention contraire. Toute reproduction sans autorisation est interdite.</p>
-      <p><strong>Cookies et confidentialité :</strong> ce site n’utilise aucun cookie de suivi, de publicité ou de mesure d’audience, et aucun outil de suivi tiers. Si tu acceptes, la préférence de thème clair ou sombre est mémorisée dans le stockage local du navigateur. Si tu refuses, elle est supprimée.</p>
-      <p><strong>Contact :</strong> aucun formulaire ne collecte ni ne transmet de données depuis cette version. Les coordonnées publiques seront ajoutées après validation par Ennaamex.</p>
-      <p><strong>Données techniques :</strong> GitHub Pages peut traiter les données techniques nécessaires à l’affichage et à la sécurité du site, selon sa propre politique de confidentialité.</p>
-    </div>
-  </section>
+  </div>
+  <script>
+    document.getElementById('modifier-consentement')?.addEventListener('click', () => (window as any).afficherBandeauConsentement?.(true));
+  </script>
 </Layout>
