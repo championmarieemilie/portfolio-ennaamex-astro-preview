@@ -964,3 +964,8 @@ body.modale-ouverte{overflow:hidden}
  .creatie-home .salamandre-centre{height:24svh;min-height:168px}
  .creatie-home .dossiers-gauche{margin-top:0}
 }
+
+/* Rôle accueil sur une ligne, étoile du bandeau et du curseur. */
+.creatie-home .role{max-width:none;white-space:nowrap;font-size:clamp(13px,1.15vw,15.5px)}
+.creatie-home .role-etoile{color:var(--accent2);font-size:.82em;vertical-align:.08em}
+@media(max-width:900px){.creatie-home .role{font-size:clamp(12.5px,3.7vw,15px)}}

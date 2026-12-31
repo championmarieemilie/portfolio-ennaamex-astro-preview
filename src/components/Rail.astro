@@ -11,7 +11,7 @@ const categories = [
 ];
 ---
 <aside class="rail" aria-label="Présentation et catégories">
-  <p class="intro">Brand Content Manager et graphiste. Print, web, photographie et vidéos courtes pour les réseaux sociaux. Projets personnels, de cours et en entreprise.</p>
+  <p class="intro">Brand Content ✦ Graphiste. Print, web, photographie et vidéos courtes pour les réseaux sociaux. Projets personnels, de cours et en entreprise.</p>
   <nav class="pills" aria-label="Catégories">
     {categories.map(([slug, titre]) => (
       <a href={`${base}/projets/?categorie=${slug}`} data-slug={slug} class={actif === slug ? 'actif' : undefined}>{titre}</a>
