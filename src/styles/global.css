@@ -1508,3 +1508,34 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
 @media(prefers-reduced-motion:reduce){
  .curseur-yeux{transition:opacity .12s ease}
 }
+
+/* Header : ligne noire dessous enlevee definitivement, tous etats. */
+.header,.header.header-scroll,body.menu-ouvert .header{border-bottom:0;box-shadow:none}
+
+/* Gros boutons descendus sur l'axe centre, padding regulier,
+   desordre sticker assume, plus cote droit. */
+@media(min-width:901px){
+ .creatie-hero.sans-phrase .gros-boutons-droite{top:calc(50% + 14px);right:clamp(28px,3.6vw,52px);width:272px;gap:20px;padding:0;margin:0}
+ .creatie-home .gros-bouton{box-sizing:border-box;width:100%;min-height:80px;padding:22px 28px;margin:0}
+ .creatie-home .gros-bouton:nth-child(1){transform:translateX(-20px) rotate(-3.5deg)}
+ .creatie-home .gros-bouton:nth-child(2){transform:translateX(8px) rotate(2.5deg)}
+ .creatie-home .gros-bouton:nth-child(3){transform:translateX(-12px) rotate(-2deg)}
+ .creatie-home .gros-bouton:nth-child(4){transform:translateX(14px) rotate(3.5deg)}
+ .creatie-home .gros-bouton:nth-child(1):hover,.creatie-home .gros-bouton:nth-child(1):focus-visible{transform:translateX(-20px) rotate(-1deg) translateY(-3px) scale(1.05)}
+ .creatie-home .gros-bouton:nth-child(2):hover,.creatie-home .gros-bouton:nth-child(2):focus-visible{transform:translateX(8px) rotate(.5deg) translateY(-3px) scale(1.05)}
+ .creatie-home .gros-bouton:nth-child(3):hover,.creatie-home .gros-bouton:nth-child(3):focus-visible{transform:translateX(-12px) rotate(0deg) translateY(-3px) scale(1.05)}
+ .creatie-home .gros-bouton:nth-child(4):hover,.creatie-home .gros-bouton:nth-child(4):focus-visible{transform:translateX(14px) rotate(1deg) translateY(-3px) scale(1.05)}
+}
+@media(max-width:900px){
+ .creatie-home .gros-bouton{box-sizing:border-box;padding:18px 22px;margin:0}
+ .creatie-home .gros-bouton:nth-child(1){transform:rotate(-2.5deg)}
+ .creatie-home .gros-bouton:nth-child(2){transform:rotate(2deg) translateY(4px)}
+ .creatie-home .gros-bouton:nth-child(3){transform:rotate(1.5deg) translateY(-2px)}
+ .creatie-home .gros-bouton:nth-child(4){transform:rotate(-2deg) translateY(3px)}
+}
+@media(max-width:560px){
+ .creatie-home .gros-bouton{padding:15px 18px}
+}
+@media(prefers-reduced-motion:reduce){
+ .creatie-home .gros-bouton:hover,.creatie-home .gros-bouton:focus-visible{transition:none}
+}
