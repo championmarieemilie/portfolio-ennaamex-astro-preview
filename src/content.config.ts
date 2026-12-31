@@ -8,9 +8,10 @@ const projets = defineCollection({
       titre: z.string(),
       slug: z.string().regex(/^[a-z0-9-]+$/),
       categories: z.array(
-        z.enum(['print', 'web', 'photographie', 'playground', 'preferes']),
+        z.enum(['print', 'web', 'video', 'photographie', 'playground', 'preferes']),
       ),
       contexte: z.enum(['Cours', 'Personnel', 'Entreprise']),
+      annee: z.string().optional(),
       description: z.string(),
       couverture: image(),
       couvertureCadrage: z.string().optional(),
@@ -26,6 +27,19 @@ const projets = defineCollection({
           }),
         )
         .min(1),
+      etudeCas: z
+        .object({
+          accroche: z.string(),
+          resultat: z.string(),
+          probleme: z.string(),
+          chemin: z.array(z.object({ titre: z.string(), texte: z.string() })).min(1),
+          choix: z.string(),
+          competence: z.string(),
+          processus: z.array(
+            z.object({ image: image(), pleinEcran: image(), legende: z.string() }),
+          ),
+        })
+        .optional(),
     }),
 });
 

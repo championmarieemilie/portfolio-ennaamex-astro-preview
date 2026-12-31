@@ -1,0 +1,27 @@
+{
+  "titre": "Stage LACTEM",
+  "slug": "stage-lactem",
+  "categories": [
+    "web",
+    "video"
+  ],
+  "contexte": "Entreprise",
+  "annee": "1re année",
+  "description": "Stage de 1re année chez LACTEM, rapport de juin 2025 : communication externe et communication interne, contenus pour les réseaux sociaux.",
+  "couverture": "../../assets/images/lactemCappucino.webp",
+  "couvertureCadrage": "center 15%",
+  "featured": false,
+  "ordre": 122,
+  "visuels": [
+    {
+      "image": "../../assets/images/lactemCappucino.webp",
+      "pleinEcran": "../../assets/images-hd/lactemCappucino.webp",
+      "legende": "Vidéo Cappucino, image extraite"
+    },
+    {
+      "image": "../../assets/images/lactemRapport.webp",
+      "pleinEcran": "../../assets/images-hd/lactemRapport.webp",
+      "legende": "Rapport de stage LACTEM, couverture"
+    }
+  ]
+}

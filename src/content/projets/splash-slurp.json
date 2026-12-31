@@ -6,6 +6,7 @@
     "playground"
   ],
   "contexte": "Cours",
+  "annee": "2e année",
   "description": "Game jam, jeu de plateforme et de puzzle 2D en pixel art : deux grenouilles aux pouvoirs opposés traversent des biomes déréglés par le climat, coopèrent et rétablissent l'équilibre pour retrouver leur maison. Assets pixel art des mondes glace, jungle et sable.",
   "couverture": "../../assets/images/splashCover.webp",
   "featured": false,

@@ -1,0 +1,30 @@
+{
+  "titre": "Typographie, 2e année",
+  "slug": "typographie-2e-annee",
+  "categories": [
+    "print"
+  ],
+  "contexte": "Cours",
+  "annee": "2e année",
+  "description": "Affiche Festival Contre Forme et lettres T et N travaillées en typographie expérimentale, en 2e année.",
+  "couverture": "../../assets/images/typoAffiche.webp",
+  "featured": false,
+  "ordre": 103,
+  "visuels": [
+    {
+      "image": "../../assets/images/typoAffiche.webp",
+      "pleinEcran": "../../assets/images-hd/typoAffiche.webp",
+      "legende": "Affiche Festival Contre Forme"
+    },
+    {
+      "image": "../../assets/images/typoT.webp",
+      "pleinEcran": "../../assets/images-hd/typoT.webp",
+      "legende": "Lettre T"
+    },
+    {
+      "image": "../../assets/images/typoN.webp",
+      "pleinEcran": "../../assets/images-hd/typoN.webp",
+      "legende": "Lettre N"
+    }
+  ]
+}

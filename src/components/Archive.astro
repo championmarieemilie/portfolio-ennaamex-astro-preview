@@ -6,6 +6,7 @@ interface Props { projets: Projet[]; id: string }
 const { projets, id } = Astro.props;
 const categories = ['tous', 'print', 'web', 'video', 'photographie', 'playground', 'preferes'];
 const contextes = ['Tous', 'Personnel', 'Cours', 'Entreprise'];
+const annees = ['Toutes', '3e année', '2e année', '1re année', 'Personnel'];
 ---
 <div data-archive={id}>
   <div class="rea-filtres" role="group" aria-label="Filtrer par catégorie">
@@ -20,6 +21,11 @@ const contextes = ['Tous', 'Personnel', 'Cours', 'Entreprise'];
       <button type="button" data-ctx={contexte} class={contexte === 'Tous' ? 'actif' : undefined}>{contexte}</button>
     ))}
   </div>
+  <div class="rea-filtres rea-annees" role="group" aria-label="Filtrer par année ou personnel">
+    {annees.map((annee) => (
+      <button type="button" data-annee={annee} class={annee === 'Toutes' ? 'actif' : undefined}>{annee}</button>
+    ))}
+  </div>
   <div class="rea-grille">
     {projets.map((projet, index) => <ProjectCard projet={projet} index={index} />)}
   </div>
@@ -29,6 +35,7 @@ const contextes = ['Tous', 'Personnel', 'Cours', 'Entreprise'];
   document.querySelectorAll('[data-archive]').forEach((archive) => {
     let categorie = 'tous';
     let contexte = 'Tous';
+    let annee = 'Toutes';
     const cartes = [...archive.querySelectorAll<HTMLElement>('[data-projet]')];
     const vide = archive.querySelector('[data-vide]');
     const grille = archive.querySelector<HTMLElement>('.rea-grille');
@@ -40,7 +47,8 @@ const contextes = ['Tous', 'Personnel', 'Cours', 'Entreprise'];
         const el = carte;
         const okCategorie = categorie === 'tous' || el.dataset.categories?.split(' ').includes(categorie);
         const okContexte = contexte === 'Tous' || el.dataset.contexte === contexte;
-        const visible = Boolean(okCategorie && okContexte);
+        const okAnnee = annee === 'Toutes' || el.dataset.annee === annee;
+        const visible = Boolean(okCategorie && okContexte && okAnnee);
         el.style.display = visible ? '' : 'none';
         if (visible) visibles++;
       });
@@ -49,9 +57,11 @@ const contextes = ['Tous', 'Personnel', 'Cours', 'Entreprise'];
       if (titre) titre.textContent = titres[categorie] ?? 'Réalisations';
       archive.querySelectorAll<HTMLElement>('[data-cat]').forEach((b) => b.classList.toggle('actif', b.dataset.cat === categorie));
       archive.querySelectorAll<HTMLElement>('[data-ctx]').forEach((b) => b.classList.toggle('actif', b.dataset.ctx === contexte));
+      archive.querySelectorAll<HTMLElement>('[data-annee]').forEach((b) => b.classList.toggle('actif', b.dataset.annee === annee));
     };
     archive.querySelectorAll<HTMLElement>('[data-cat]').forEach((bouton) => bouton.addEventListener('click', () => { categorie = bouton.dataset.cat ?? 'tous'; appliquer(); }));
     archive.querySelectorAll<HTMLElement>('[data-ctx]').forEach((bouton) => bouton.addEventListener('click', () => { contexte = bouton.dataset.ctx ?? 'Tous'; appliquer(); }));
+    archive.querySelectorAll<HTMLElement>('[data-annee]').forEach((bouton) => bouton.addEventListener('click', () => { annee = bouton.dataset.annee ?? 'Toutes'; appliquer(); }));
     const parametre = new URLSearchParams(location.search).get('categorie');
     if (parametre && titres[parametre]) categorie = parametre;
     appliquer();

@@ -5,6 +5,7 @@
     "web"
   ],
   "contexte": "Cours",
+  "annee": "2e année",
   "description": "Projet fil rouge : Rega, exposition visuelle immersive et saisonnière réunissant photographes, vidéastes et graphistes autour d'un thème unique. Identité, charte graphique, page d'accueil et affiche de la première édition, pensée pour ceux qui créent dans l'ombre et méritent d'être vus.",
   "couverture": "../../assets/images/regaAffiche.webp",
   "featured": true,

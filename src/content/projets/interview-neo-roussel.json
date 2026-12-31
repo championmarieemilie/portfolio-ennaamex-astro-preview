@@ -1,0 +1,21 @@
+{
+  "titre": "Interview vidéo, Néo Roussel",
+  "slug": "interview-neo-roussel",
+  "categories": [
+    "video"
+  ],
+  "contexte": "Cours",
+  "annee": "1re année",
+  "description": "Interview vidéo réalisée en 1re année, durée environ 3 minutes 19. Image extraite de la vidéo, à valider comme couverture.",
+  "couverture": "../../assets/images/itvNeo.webp",
+  "couvertureCadrage": "left center",
+  "featured": false,
+  "ordre": 123,
+  "visuels": [
+    {
+      "image": "../../assets/images/itvNeo.webp",
+      "pleinEcran": "../../assets/images-hd/itvNeo.webp",
+      "legende": "Interview de Néo Roussel, image extraite de la vidéo"
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Archive from '../../components/Archive.astro';
-import { tousLesProjets } from '../../lib/projets';
+import { projetsParPreferences, tousLesProjets } from '../../lib/projets';
 
-const projets = await tousLesProjets();
+const projets = projetsParPreferences(await tousLesProjets());
 ---
 
 <Layout titre="Réalisations" description="Réalisations d’Ennaamex : print, web, photographie et playground, projets de cours, personnels et en entreprise.">

@@ -5,6 +5,7 @@
     "web"
   ],
   "contexte": "Cours",
+  "annee": "1re année",
   "description": "Site pour une association, présenté en mockups ordinateur et téléphone : page d'accueil et pages de contenu.",
   "couverture": "../../assets/images/tripleGem1.webp",
   "featured": false,

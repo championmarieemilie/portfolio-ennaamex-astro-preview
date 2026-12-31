@@ -8,6 +8,7 @@
   "contexte": "Personnel",
   "description": "Photographie retravaillée, portrait en rouge et noir, lettrage SCH.",
   "couverture": "../../assets/images/sch.webp",
+  "couvertureCadrage": "center top",
   "featured": false,
   "ordre": 113,
   "visuels": [

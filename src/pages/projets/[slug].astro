@@ -14,12 +14,19 @@ export async function getStaticPaths() {
 
 interface Props { projet: Projet }
 const { projet } = Astro.props;
-const { titre, description, contexte, couverture, visuels, categories } = projet.data;
+const { titre, description, contexte, annee, couverture, visuels, categories, etudeCas } = projet.data;
 const categorieRetour = categories.find((c) => c !== 'preferes') ?? categories[0];
 const couvertureOg = await getImage({ src: couverture, width: 1200, format: 'webp' });
 const pleinsEcrans = await Promise.all(
   visuels.map((visuel) => getImage({ src: visuel.pleinEcran, width: 1800, format: 'webp', quality: 88 })),
 );
+const processusPleinsEcrans = etudeCas
+  ? await Promise.all(
+      etudeCas.processus.map((visuel) =>
+        getImage({ src: visuel.pleinEcran, width: 1800, format: 'webp', quality: 88 }),
+      ),
+    )
+  : [];
 const base = import.meta.env.BASE_URL;
 ---
 <Layout titre={titre} description={description} image={couvertureOg.src}>
@@ -31,12 +38,53 @@ const base = import.meta.env.BASE_URL;
         <section class="projet-entete">
           <span class="tag apparait">Dossier projet</span>
           <h1 class="apparait" style="animation-delay:.1s">{titre}</h1>
-          <p class="soustitre apparait" style="animation-delay:.2s">{description}</p>
+          <p class="soustitre apparait" style="animation-delay:.2s">{etudeCas ? etudeCas.accroche : description}</p>
           <p class="projet-meta">
-            <span class="contexte">{contexte}</span>
+            <span class="contexte">{contexte}{annee ? ` · ${annee}` : ''}</span>
             <span class="apercu">Prévisualisation</span>
           </p>
         </section>
+        {etudeCas && (
+          <div class="etude-cas">
+            <figure class="etude-resultat apparait">
+              <Image src={couverture} alt={`${titre} : ${visuels[0].legende}`} width={900} format="webp" quality={88} loading="eager" decoding="async" draggable="false" />
+              <figcaption>{visuels[0].legende}</figcaption>
+            </figure>
+            <p class="etude-texte">{etudeCas.resultat}</p>
+            <section class="etude-section">
+              <h2>Le problème</h2>
+              <p>{etudeCas.probleme}</p>
+            </section>
+            <section class="etude-section">
+              <h2>Le chemin</h2>
+              {etudeCas.chemin.map((etape) => (
+                <div class="etude-etape">
+                  <h3>{etape.titre}</h3>
+                  <p>{etape.texte}</p>
+                </div>
+              ))}
+              <div class="etude-processus">
+                {etudeCas.processus.map((visuel, index) => (
+                  <figure>
+                    <button class="galerie-ouvrir" type="button" data-visionneuse={visuels.length + index} data-plein={processusPleinsEcrans[index].src} data-legende={visuel.legende} aria-label={`Agrandir l’image : ${visuel.legende}`}>
+                      <Image src={visuel.image} alt={`${titre} : ${visuel.legende}`} width={1200} format="webp" quality={86} loading="lazy" decoding="async" draggable="false" />
+                    </button>
+                    <figcaption>{visuel.legende}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
+            <section class="etude-section">
+              <h2>Mon choix</h2>
+              <p class="etude-choix">{etudeCas.choix}</p>
+            </section>
+            <section class="etude-section">
+              <h2>Ce que ça prouve</h2>
+              <p>{etudeCas.competence}</p>
+            </section>
+            <h2 class="etude-visuels-titre">Les visuels</h2>
+          </div>
+        )}
         <div class="galerie-projet">
           {visuels.map((visuel, index) => (
             <figure class="apparait" style={`animation-delay:${index * 0.08}s`}>

@@ -4,21 +4,29 @@ import { categoriesLisible, type Projet } from '../lib/projets';
 
 interface Props { projet: Projet; index?: number }
 const { projet, index = 0 } = Astro.props;
-const { titre, slug, contexte, couverture, couvertureCadrage, categories } = projet.data;
+const { titre, slug, contexte, annee, couverture, categories } = projet.data;
 const meta = [categoriesLisible(projet), contexte].filter(Boolean).join(' · ');
+const repere = annee ?? 'Personnel';
+const numero = String(index + 1).padStart(2, '0');
 ---
 <a
-  class="rea-carte apparait"
-  style={`animation-delay:${index * 0.07}s`}
+  class="rea-carte"
   href={`${import.meta.env.BASE_URL}/projets/${slug}/`}
   aria-label={`Ouvrir le projet ${titre}`}
   data-projet
   data-categories={categories.join(' ')}
   data-contexte={contexte}
+  data-annee={annee ?? (contexte === 'Personnel' ? 'Personnel' : '')}
 >
   <span class="rea-image">
-    <Image src={couverture} alt={titre} width={800} format="webp" quality={84} loading="lazy" draggable="false" style={`object-position:${couvertureCadrage ?? 'center'}`} />
+    <Image src={couverture} alt={titre} width={900} format="webp" quality={86} loading="lazy" draggable="false" />
+    <span class="rea-numero" aria-hidden="true">{numero}</span>
   </span>
-  <span class="rea-titre">{titre}</span>
-  {meta && <span class="rea-meta">{meta}</span>}
+  <span class="rea-bas">
+    <span class="rea-textes">
+      <span class="rea-titre">{titre}</span>
+      {meta && <span class="rea-meta">{meta}</span>}
+    </span>
+    <span class="rea-repere">{repere}</span>
+  </span>
 </a>

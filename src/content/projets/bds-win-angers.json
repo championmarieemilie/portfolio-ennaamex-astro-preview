@@ -1,0 +1,30 @@
+{
+  "titre": "BDS Win Angers",
+  "slug": "bds-win-angers",
+  "categories": [
+    "web"
+  ],
+  "contexte": "Cours",
+  "annee": "1re année",
+  "description": "Projet de partiel de 1re année : identité, site et réseaux sociaux pour le BDS Win Angers, avec le slogan Ensemble jouons la victoire.",
+  "couverture": "../../assets/images/bdsTeeshirt.webp",
+  "featured": false,
+  "ordre": 120,
+  "visuels": [
+    {
+      "image": "../../assets/images/bdsApercu.webp",
+      "pleinEcran": "../../assets/images-hd/bdsApercu.webp",
+      "legende": "Aperçu du site et des réseaux sociaux"
+    },
+    {
+      "image": "../../assets/images/bdsLogo.webp",
+      "pleinEcran": "../../assets/images-hd/bdsLogo.webp",
+      "legende": "Logo BDS Win Angers"
+    },
+    {
+      "image": "../../assets/images/bdsTeeshirt.webp",
+      "pleinEcran": "../../assets/images-hd/bdsTeeshirt.webp",
+      "legende": "Maillot Win Sport"
+    }
+  ]
+}

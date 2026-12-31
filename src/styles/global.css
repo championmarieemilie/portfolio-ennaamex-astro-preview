@@ -424,29 +424,56 @@ html[data-theme="dark"] .mockup-manquant{background:#3a2d08;color:#f2d38a}
 @media(max-width:900px){.footer-site{padding-inline:22px}}
 @media(max-width:640px){.footer-site{padding-inline:18px}}
 
-/* Réalisations : grille de visuels épurée */
-.page-rea{width:min(1240px,100%);margin:0 auto;padding:148px 48px 0}
-.rea-h1{font-family:"Clash Display","Sora",sans-serif;font-size:49px;font-weight:600;letter-spacing:-.03em;margin:0 0 34px}
-.rea-filtres{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
-.rea-filtres button{font-family:"Geist Mono",ui-monospace,monospace;font-size:13px;font-weight:500;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer;transition:background .3s ease,color .3s ease,border-color .3s ease,transform .3s ease}
-.rea-filtres button:hover{border-color:var(--ink);transform:translateY(-1px)}
-.rea-filtres button.actif{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.rea-contextes{margin-bottom:44px}
-.rea-contextes button{border-color:transparent;color:var(--gray);padding:6px 12px}
-.rea-contextes button.actif{background:transparent;border-color:var(--accent);color:var(--accent)}
-.rea-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:52px 36px}
-.rea-carte{display:block;min-width:0}
-.rea-image{display:block;overflow:hidden;border-radius:14px;background:var(--surface)}
-.rea-image img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center;transition:transform .5s cubic-bezier(.2,.8,.25,1)}
-.rea-image img[data-image="ombrukCover"]{object-position:left center}
-.rea-carte:hover .rea-image img,.rea-carte:focus-visible .rea-image img{transform:scale(1.045)}
-.rea-titre{display:block;font-family:"Clash Display","Sora",sans-serif;font-size:21px;font-weight:600;letter-spacing:-.02em;margin:16px 0 4px;transition:color .3s ease}
+/* Réalisations inspirées de Creatie, traduites dans l'identité Ennaamex :
+   cartes sticker compactes, 3 par ligne, légère inclinaison alternée,
+   coins ronds, ombre franche décalée, un seul accent bordeaux.
+   Couvertures entières dans leur ratio d'origine, aucun rognage. */
+.page-rea{width:min(1120px,100%);margin:0 auto;padding:140px 48px 0}
+.rea-h1{font-family:"Clash Display","Sora",sans-serif;font-size:44px;font-weight:600;letter-spacing:-.035em;text-transform:uppercase;margin:0 0 24px}
+.rea-filtres{display:flex;flex-wrap:wrap;gap:2px 20px;margin:0 0 6px}
+.rea-filtres button{font-family:"Geist Mono",ui-monospace,monospace;font-size:13px;font-weight:500;letter-spacing:.04em;color:var(--gray);background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:7px 2px;cursor:pointer;transition:color .25s ease,border-color .25s ease}
+.rea-filtres button:hover{color:var(--ink)}
+.rea-filtres button.actif{color:var(--accent2);border-bottom-color:var(--accent2)}
+.rea-contextes,.rea-annees{margin-bottom:2px}
+.rea-annees{margin-bottom:40px}
+.rea-grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 26px;align-items:start}
+.rea-carte{display:block;min-width:0;padding:10px 10px 14px;background:var(--surface);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:18px;box-shadow:5px 6px 0 color-mix(in srgb,var(--accent2) 16%,transparent);transition:transform .35s cubic-bezier(.2,.8,.25,1),box-shadow .35s ease,border-color .35s ease}
+.rea-carte:nth-child(3n+1){transform:rotate(-.55deg)}
+.rea-carte:nth-child(3n+2){transform:rotate(.35deg) translateY(8px)}
+.rea-carte:nth-child(3n){transform:rotate(-.25deg)}
+.rea-carte:hover,.rea-carte:focus-visible{transform:rotate(0) translateY(-4px);border-color:color-mix(in srgb,var(--accent2) 45%,transparent);box-shadow:7px 9px 0 color-mix(in srgb,var(--accent) 22%,transparent)}
+.rea-image{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:5/4;overflow:hidden;border-radius:12px;background:color-mix(in srgb,var(--accent2) 6%,var(--bg))}
+.rea-image img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .45s cubic-bezier(.2,.8,.25,1)}
+.rea-carte:hover .rea-image img,.rea-carte:focus-visible .rea-image img{transform:scale(1.018)}
+.rea-numero{position:absolute;top:9px;left:9px;padding:3px 7px;border-radius:99px;background:var(--bg);color:var(--accent2);font-family:"Geist Mono",ui-monospace,monospace;font-size:10px;font-weight:600;letter-spacing:.06em;box-shadow:2px 2px 0 color-mix(in srgb,var(--accent2) 22%,transparent);transform:rotate(-3deg)}
+.rea-bas{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px 4px 0}
+.rea-textes{min-width:0}
+.rea-titre{display:block;font-family:"Clash Display","Sora",sans-serif;font-size:18px;font-weight:600;line-height:1.12;letter-spacing:-.02em;margin:0 0 4px;transition:color .3s ease}
 .rea-carte:hover .rea-titre{color:var(--accent)}
-.rea-meta{display:block;font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--gray)}
+.rea-meta{display:block;font-family:"Geist Mono",ui-monospace,monospace;font-size:10.5px;line-height:1.35;letter-spacing:.045em;text-transform:uppercase;color:var(--gray)}
+.rea-repere{flex:none;margin-top:1px;padding:4px 8px;border:1px solid color-mix(in srgb,var(--accent2) 35%,transparent);border-radius:99px;color:var(--accent2);font-family:"Geist Mono",ui-monospace,monospace;font-size:10px;font-weight:600;letter-spacing:.03em;white-space:nowrap;transform:rotate(2deg)}
 .rea-vide{color:var(--gray);font-size:16px;padding:40px 0 80px}
-@media(max-width:900px){.page-rea{padding:124px 24px 0}.rea-grille{grid-template-columns:repeat(2,1fr);gap:40px 24px}.rea-h1{font-size:38px}.rea-filtres button{min-height:44px}}
-@media(max-width:560px){.page-rea{padding:112px 20px 0}.rea-grille{grid-template-columns:1fr;gap:38px}.rea-h1{font-size:34px;margin-bottom:26px}.rea-contextes{margin-bottom:34px}}
-
+@media(max-width:900px){
+ .page-rea{padding:122px 24px 0}.rea-h1{font-size:36px}
+ .rea-grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 22px}
+ .rea-carte:nth-child(n){transform:rotate(-.4deg)}
+ .rea-carte:nth-child(even){transform:rotate(.4deg) translateY(6px)}
+ .rea-carte:hover,.rea-carte:focus-visible{transform:rotate(0) translateY(-3px)}
+ .rea-filtres button{min-height:44px}
+}
+@media(max-width:560px){
+ .page-rea{padding:110px 18px 0}.rea-h1{font-size:31px;margin-bottom:18px}
+ .rea-annees{margin-bottom:32px}
+ .rea-grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+ .rea-carte{padding:7px 7px 10px;border-radius:14px;box-shadow:4px 5px 0 color-mix(in srgb,var(--accent2) 16%,transparent)}
+ .rea-image{border-radius:9px}
+ .rea-numero{top:6px;left:6px;font-size:9px;padding:2px 6px}
+ .rea-bas{gap:7px;padding:9px 2px 0}
+ .rea-titre{font-size:14.5px}
+ .rea-meta{font-size:8.5px}
+ .rea-repere{font-size:8.5px;padding:3px 6px}
+}
+@media(prefers-reduced-motion:reduce){.rea-carte,.rea-image img{transition:none}.rea-carte:nth-child(n){transform:none}}
 
 /* Visionneuse plein écran + protection des visuels (21/12/2026) */
 img,.salamandre-centre{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -549,3 +576,22 @@ body,p,.intro,.soustitre,.texte p,.carte p,.contexte-carte p,.qui-je-suis .role,
 @media(max-width:1100px) and (min-width:901px){
  .ouverture.croquis{grid-template-columns:260px minmax(0,1fr) 260px;column-gap:24px}
 }
+
+/* Étude de cas projet, exemple local Saint-Gervais du 30 décembre 2026 */
+.etude-cas{margin-top:36px}
+.etude-resultat{margin:0 auto;max-width:560px}
+.etude-resultat img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border-radius:10px;border:4px solid var(--surface);box-shadow:0 8px 24px var(--shadow)}
+.etude-resultat figcaption,.etude-processus figcaption{margin-top:12px;font-size:14px;color:var(--gray);font-family:"Sora","Helvetica Neue",Helvetica,Arial,sans-serif}
+.etude-texte{font-size:17px;line-height:1.6;margin:28px 0 0}
+.etude-section{border-top:1px solid var(--line);margin-top:44px;padding-top:30px}
+.etude-section h2,.etude-visuels-titre{font-size:30px;margin:0 0 16px}
+.etude-section p{font-size:16px;line-height:1.65;margin:0}
+.etude-etape{margin-top:24px}
+.etude-etape h3{font-size:19px;margin:0 0 8px}
+.etude-processus{display:grid;gap:36px;margin-top:36px}
+.etude-processus figure{margin:0}
+.etude-processus .galerie-ouvrir{display:block;width:100%;padding:0;border:4px solid var(--surface);border-radius:10px;overflow:hidden;background:var(--surface);box-shadow:0 8px 24px var(--shadow);cursor:zoom-in}
+.etude-processus img{width:100%;height:auto;display:block}
+.etude-choix{font-size:19px!important;line-height:1.55!important}
+.etude-visuels-titre{border-top:1px solid var(--line);margin-top:44px;padding-top:30px}
+@media(max-width:640px){.etude-section h2,.etude-visuels-titre{font-size:25px}.etude-texte{font-size:16px}}

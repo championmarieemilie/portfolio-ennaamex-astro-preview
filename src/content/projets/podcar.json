@@ -1,0 +1,42 @@
+{
+  "titre": "PodCar",
+  "slug": "podcar",
+  "categories": [
+    "web"
+  ],
+  "contexte": "Cours",
+  "annee": "1re année",
+  "description": "Projet de partiel de 1re année, en groupe : identité de marque, plan de communication et site web pour PodCar, des podcasts liés aux lieux traversés. Revivez l’histoire là où tout a commencé.",
+  "couverture": "../../assets/images/podAccueil.webp",
+  "couvertureCadrage": "center top",
+  "featured": false,
+  "ordre": 121,
+  "visuels": [
+    {
+      "image": "../../assets/images/podAccueil.webp",
+      "pleinEcran": "../../assets/images-hd/podAccueil.webp",
+      "legende": "Page d’accueil du site PodCar",
+      "cadrage": "center top"
+    },
+    {
+      "image": "../../assets/images/podProfil.webp",
+      "pleinEcran": "../../assets/images-hd/podProfil.webp",
+      "legende": "Profil Instagram PodCar"
+    },
+    {
+      "image": "../../assets/images/podStorieMont.webp",
+      "pleinEcran": "../../assets/images-hd/podStorieMont.webp",
+      "legende": "Story, nouveau podcast au Mont Saint-Michel"
+    },
+    {
+      "image": "../../assets/images/podStorieChambord.webp",
+      "pleinEcran": "../../assets/images-hd/podStorieChambord.webp",
+      "legende": "Story, nouveau podcast au château de Chambord"
+    },
+    {
+      "image": "../../assets/images/podMascotte.webp",
+      "pleinEcran": "../../assets/images-hd/podMascotte.webp",
+      "legende": "Mascotte PodCar"
+    }
+  ]
+}
