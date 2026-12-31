@@ -1,11 +1,23 @@
 ---
 const base = import.meta.env.BASE_URL;
+const chemin = Astro.url.pathname.replace(/\/$/, '') || '/';
+const accueil = `${base}`.replace(/\/$/, '') || '/';
+const actif = (href: string) => {
+  const cible = href.replace(/\/$/, '') || '/';
+  return chemin === cible || (cible !== accueil && chemin.startsWith(`${cible}/`));
+};
 ---
 <header class="header">
-  <div class="header-droite">
-    <a class="logo" href={`${base}/`} aria-label="Ennaamex, accueil">
-      <img src={`${base}/favicon.svg`} alt="" width="48" height="68" draggable="false" />
-    </a>
+  <a class="logo" href={`${base}/`} aria-label="Ennaamex, accueil">
+    <img src={`${base}/favicon.svg`} alt="" width="48" height="68" draggable="false" />
+  </a>
+  <nav class="nav-bureau" aria-label="Navigation principale">
+    <a href={`${base}/`} class:list={{ actif: actif(`${base}/`) }} aria-current={actif(`${base}/`) ? 'page' : undefined}>Accueil</a>
+    <a href={`${base}/projets/`} class:list={{ actif: actif(`${base}/projets/`) }} aria-current={actif(`${base}/projets/`) ? 'page' : undefined}>Réalisations</a>
+    <a href={`${base}/a-propos/`} class:list={{ actif: actif(`${base}/a-propos/`) }} aria-current={actif(`${base}/a-propos/`) ? 'page' : undefined}>À propos</a>
+    <a href={`${base}/contact/`} class:list={{ actif: actif(`${base}/contact/`) }} aria-current={actif(`${base}/contact/`) ? 'page' : undefined}>Contact</a>
+  </nav>
+  <div class="header-actions">
     <button class="theme-btn theme-etoile" id="theme-btn" type="button" data-theme-toggle aria-label="Passer en mode sombre" aria-pressed="false" title="Mode sombre / clair">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 1.8c.9 6.1 4.1 9.3 10.2 10.2-6.1.9-9.3 4.1-10.2 10.2C11.1 16.1 7.9 12.9 1.8 12 7.9 11.1 11.1 7.9 12 1.8Z" fill="currentColor"/><path class="theme-etoile-lune" d="M17.7 15.2a4.5 4.5 0 1 1-5.5-5.5 3.7 3.7 0 1 0 5.5 5.5Z" fill="var(--bg)"/></svg>
     </button>

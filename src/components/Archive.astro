@@ -82,13 +82,14 @@ const projetsModale = await Promise.all(projets.map(async (projet) => {
     const vide = archive.querySelector('[data-vide]');
     const grille = archive.querySelector('.rea-grille');
     const titre = document.querySelector('.rea-h1');
-    const titres = { tous: 'Réalisations', print: 'Print', web: 'Web', photographie: 'Photographie', entreprise: 'Entreprise', preferes: 'Préférés', identite: 'Identité visuelle' };
+    const titres = { tous: 'Réalisations', print: 'Print', web: 'Web', photographie: 'Photographie', entreprise: 'Entreprise', preferes: 'Préférés', identite: 'Identité visuelle', social: 'Contenu social' };
     const selectionIdentite = new Set(['epine-lyra', 'saint-gervais-mont-blanc', 'mama-shelter', 'ombruk-studio', 'rega', 'ethereal']);
+    const selectionSocial = new Set(['ombruk-studio', 'bds-win-angers', 'podcar', 'stage-lactem', 'laylow-trinity']);
     const appliquer = () => {
       let visibles = 0;
       cartes.forEach((carte) => {
         const el = carte;
-        const visible = categorie === 'tous' || (categorie === 'identite' ? selectionIdentite.has(el.dataset.slug) : categorie === 'entreprise' ? el.dataset.contexte === 'Entreprise' : el.dataset.categories?.split(' ').includes(categorie));
+        const visible = categorie === 'tous' || (categorie === 'identite' ? selectionIdentite.has(el.dataset.slug) : categorie === 'social' ? selectionSocial.has(el.dataset.slug) : categorie === 'entreprise' ? el.dataset.contexte === 'Entreprise' : el.dataset.categories?.split(' ').includes(categorie));
         el.style.display = visible ? '' : 'none';
         if (visible) visibles++;
       });
@@ -102,6 +103,7 @@ const projetsModale = await Promise.all(projets.map(async (projet) => {
     const parametre = parametres.get('categorie');
     if (parametre && titres[parametre]) categorie = parametre;
     if (parametres.get('selection') === 'identite') categorie = 'identite';
+    if (parametres.get('selection') === 'social') categorie = 'social';
     appliquer();
 
     // Fenêtre projet par dessus la grille, demande d'Ennaamex le 31 décembre 2026.
