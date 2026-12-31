@@ -598,3 +598,20 @@ body,p,.intro,.soustitre,.texte p,.carte p,.contexte-carte p,.qui-je-suis .role,
 .etude-choix{font-size:19px!important;line-height:1.55!important}
 .etude-visuels-titre{border-top:1px solid var(--line);margin-top:44px;padding-top:30px}
 @media(max-width:640px){.etude-section h2,.etude-visuels-titre{font-size:25px}.etude-texte{font-size:16px}}
+
+/* Salamandre vivante au survol, demande d'Ennaamex le 31 décembre 2026 :
+   légère ondulation sans déformation, retour fluide, souris seulement. */
+.salamandre-centre{transform-origin:center;transition:filter .35s ease,transform .65s cubic-bezier(.2,.8,.25,1)}
+@media(hover:hover) and (pointer:fine){
+ .salamandre-centre:hover{animation:salamandre-ondulation 2.8s ease-in-out infinite}
+}
+@keyframes salamandre-ondulation{
+ 0%,100%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}
+ 25%{transform:translate3d(4px,-5px,0) rotate(.7deg) scale(1.012)}
+ 50%{transform:translate3d(0,-8px,0) rotate(0deg) scale(1.018)}
+ 75%{transform:translate3d(-4px,-5px,0) rotate(-.7deg) scale(1.012)}
+}
+@media(prefers-reduced-motion:reduce){
+ .salamandre-centre{transition:filter .35s ease}
+ .salamandre-centre:hover{animation:none;transform:none}
+}
