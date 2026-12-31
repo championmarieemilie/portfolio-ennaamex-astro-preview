@@ -1848,18 +1848,14 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
 .cat-sticker,.actions-accueil>a,.phares-entete>a,.lien-contact-accueil,.phrase{border-radius:999px}
 .cat-sticker{font-weight:600;letter-spacing:.015em}
 .rea-filtres button.cat-sticker{min-height:44px;padding-inline:16px}
-.salamandre-centre{isolation:isolate;overflow:visible}
-.salamandre-centre::before{content:"";position:absolute;z-index:-1;inset:12%;border:1px dashed color-mix(in srgb,var(--accent2) 32%,transparent);border-radius:50%;box-shadow:0 0 0 18px color-mix(in srgb,var(--accent2) 3%,transparent),0 0 60px color-mix(in srgb,var(--accent2) 12%,transparent);animation:halo-salamandre 18s linear infinite;pointer-events:none}
-@keyframes halo-salamandre{to{transform:rotate(360deg)}}
 .creatie-hero.sans-phrase .etiquettes-fil .gros-bouton{transform-origin:50% calc(0px - var(--fil-hauteur,18px))}
 .creatie-hero.sans-phrase .etiquettes-fil .gros-bouton::before{top:-5px;box-shadow:0 0 0 3px var(--bg)}
 @media(min-width:901px){.creatie-hero.sans-phrase .etiquettes-fil .fil-couture{bottom:calc(100% - 1px);width:190px;margin-left:-95px}.creatie-hero.sans-phrase .etiquettes-fil .fil-couture-ombre{stroke-width:4}.creatie-hero.sans-phrase .etiquettes-fil .fil-couture-point{stroke-width:2.2;stroke-dasharray:6 5}}
 @media(max-width:900px){.creatie-hero.sans-phrase .etiquettes-fil .gros-bouton{min-height:46px;padding:12px 15px}.creatie-hero.sans-phrase .etiquettes-fil .gros-bouton::after{top:-18px;height:17px}.footer-site{padding-inline:clamp(18px,5vw,36px)}.footer-simple{align-items:flex-start}}
 @media(max-width:560px){.header{padding-inline:16px}.footer-simple{gap:16px;padding-block:20px 26px}.footer-simple nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}.footer-simple nav>*{min-width:0;text-align:left}.rea-filtres{gap:7px}.rea-filtres button.cat-sticker{padding-inline:12px;font-size:11px}}
-@media(prefers-reduced-motion:reduce){.salamandre-centre::before{animation:none}}
 /* Salamandre fixe, 1er janvier 2027.
-   Le rond local qui suivait la souris est retire : aucune copie
-   agrandie, aucun masque circulaire, aucun fond ajoute. */
+   Le halo pointille en rotation et le rond local sous la souris
+   sont retires : aucune copie agrandie, aucun fond ajoute. */
 .salamandre-centre{transform:none;animation:none}
 .salamandre-centre::before,.salamandre-centre::after{content:none!important;display:none!important;background:none!important;-webkit-mask-image:none!important;mask-image:none!important;transform:none!important;animation:none!important;transition:none!important}
 .header .theme-cercle,.header .theme-cercle svg{transition:background-color .3s ease,color .3s ease,border-color .3s ease}
