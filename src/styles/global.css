@@ -1539,3 +1539,27 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
 @media(prefers-reduced-motion:reduce){
  .creatie-home .gros-bouton:hover,.creatie-home .gros-bouton:focus-visible{transition:none}
 }
+
+/* Correction : boutons calmes, pas maximalistes.
+   Stickers home augmentes legerement seulement, air autour salamandre. */
+@media(min-width:901px){
+ .creatie-hero.sans-phrase .gros-boutons-droite{top:calc(50% + 6px);right:clamp(34px,4.2vw,60px);width:212px;gap:16px}
+ .creatie-home .gros-bouton{min-height:54px;padding:15px 20px;font-size:17px;border-width:2.5px}
+ .creatie-home .gros-bouton span{font-size:15px}
+ .creatie-home .gros-bouton:nth-child(1){transform:translateX(-12px) rotate(-2.5deg)}
+ .creatie-home .gros-bouton:nth-child(2){transform:translateX(6px) rotate(1.8deg)}
+ .creatie-home .gros-bouton:nth-child(3){transform:translateX(-8px) rotate(-1.5deg)}
+ .creatie-home .gros-bouton:nth-child(4){transform:translateX(10px) rotate(2.5deg)}
+ .creatie-home .gros-bouton:nth-child(1):hover,.creatie-home .gros-bouton:nth-child(1):focus-visible{transform:translateX(-12px) rotate(-.5deg) translateY(-3px) scale(1.05)}
+ .creatie-home .gros-bouton:nth-child(2):hover,.creatie-home .gros-bouton:nth-child(2):focus-visible{transform:translateX(6px) rotate(.3deg) translateY(-3px) scale(1.05)}
+ .creatie-home .gros-bouton:nth-child(3):hover,.creatie-home .gros-bouton:nth-child(3):focus-visible{transform:translateX(-8px) rotate(0deg) translateY(-3px) scale(1.05)}
+ .creatie-home .gros-bouton:nth-child(4):hover,.creatie-home .gros-bouton:nth-child(4):focus-visible{transform:translateX(10px) rotate(.5deg) translateY(-3px) scale(1.05)}
+}
+@media(max-width:900px){
+ .creatie-home .gros-boutons-droite{width:min(520px,100%);gap:10px}
+ .creatie-home .gros-bouton{min-height:52px;padding:14px 18px;font-size:16px;border-width:2.5px}
+ .creatie-home .gros-bouton span{font-size:14px}
+}
+@media(max-width:560px){
+ .creatie-home .gros-bouton{min-height:50px;padding:13px 16px;font-size:15px}
+}
