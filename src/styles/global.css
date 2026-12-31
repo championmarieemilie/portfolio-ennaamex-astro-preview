@@ -1649,3 +1649,35 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
  .creatie-hero.sans-phrase .actions-accueil{margin-top:11px}
  .creatie-home .projets-phares{width:calc(100% - 36px)}
 }
+
+/* Salamandre un peu plus grosse, marges laterales egales.
+   Le meme ecart gouverne le texte a gauche et le bord visuel
+   des boutons a droite, rotations comprises. */
+@media(min-width:901px){
+ .creatie-hero.sans-phrase{--hero-side-gap:clamp(34px,4.5vw,64px);padding-inline:var(--hero-side-gap)}
+ .creatie-hero.sans-phrase .qui-je-suis{justify-self:start;margin-left:0}
+ .creatie-hero.sans-phrase .salamandre-centre{width:112%;max-width:none;justify-self:center;background-size:contain;background-position:center center}
+ .creatie-hero.sans-phrase .salamandre-centre::after{background-size:contain;background-position:center center}
+ .creatie-hero.sans-phrase .gros-boutons-droite{justify-self:end;margin-right:0}
+ .creatie-home .gros-bouton:nth-child(1){transform:translateX(-23px) rotate(-2.5deg)}
+ .creatie-home .gros-bouton:nth-child(2){transform:translateX(-5px) rotate(1.8deg)}
+ .creatie-home .gros-bouton:nth-child(3){transform:translateX(-19px) rotate(-1.5deg)}
+ .creatie-home .gros-bouton:nth-child(4){transform:translateX(-1px) rotate(2.5deg)}
+ .creatie-home .gros-bouton:nth-child(1):hover,.creatie-home .gros-bouton:nth-child(1):focus-visible{transform:translateX(-23px) rotate(-.5deg) translateY(-3px) scale(1.05)}
+ .creatie-home .gros-bouton:nth-child(2):hover,.creatie-home .gros-bouton:nth-child(2):focus-visible{transform:translateX(-6px) rotate(.3deg) translateY(-3px) scale(1.05)}
+ .creatie-home .gros-bouton:nth-child(3):hover,.creatie-home .gros-bouton:nth-child(3):focus-visible{transform:translateX(-19px) rotate(0deg) translateY(-3px) scale(1.05)}
+ .creatie-home .gros-bouton:nth-child(4):hover,.creatie-home .gros-bouton:nth-child(4):focus-visible{transform:translateX(-6px) rotate(.5deg) translateY(-3px) scale(1.05)}
+}
+@media(max-width:1180px) and (min-width:901px){
+ .creatie-hero.sans-phrase{--hero-side-gap:34px;padding-inline:var(--hero-side-gap)}
+}
+@media(max-width:900px){
+ .creatie-hero.sans-phrase{padding-inline:22px}
+ .creatie-hero.sans-phrase .qui-je-suis{margin-left:0}
+ .creatie-hero.sans-phrase .salamandre-centre{align-self:center;width:108%;max-width:none;background-size:contain;background-position:center center}
+ .creatie-hero.sans-phrase .salamandre-centre::after{background-size:contain;background-position:center center}
+ .creatie-hero.sans-phrase .gros-boutons-droite{margin-right:0}
+}
+@media(max-width:560px){
+ .creatie-hero.sans-phrase{padding-inline:18px}
+}
