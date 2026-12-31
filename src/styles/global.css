@@ -1732,3 +1732,32 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
 @media(prefers-reduced-motion:reduce){
   .creatie-hero.sans-phrase .salamandre-centre::before{animation:none}
 }
+
+/* Bandeau rouge mobile, 31 decembre 21h05.
+   Sur telephone, l ancien positionnement bureau en 104vw avec
+   left:50% et rotation decalait le bandeau, laissait un blanc en
+   bas et pouvait creer un debordement horizontal. Ici il redevient
+   une vraie derniere ligne du hero : droit, pleine largeur bord a
+   bord, colle au bas du premier ecran, boucle inchangee. */
+@media(max-width:900px){
+  .creatie-hero.sans-phrase{--hero-inline:22px;height:100svh;min-height:0;padding-inline:var(--hero-inline);overflow:hidden}
+  .creatie-hero.sans-phrase .qui-je-suis,
+  .creatie-hero.sans-phrase .gros-boutons-droite{flex:none;min-width:0}
+  .creatie-hero.sans-phrase .salamandre-centre{flex:1 1 auto;min-height:96px}
+  .creatie-hero.sans-phrase .gros-boutons-droite{margin-bottom:12px}
+  .creatie-hero.sans-phrase .creatie-bandeau{
+    --bandeau-gap:17px;
+    position:relative;left:auto;order:4;flex:0 0 auto;align-self:stretch;
+    width:calc(100% + (var(--hero-inline) * 2));
+    max-width:none;margin:auto calc(var(--hero-inline) * -1) 0;
+    transform:none;
+  }
+  .creatie-hero.sans-phrase .creatie-bandeau .creatie-bandeau-sequence{
+    gap:var(--bandeau-gap);padding:9px var(--bandeau-gap) 9px 0;font-size:12px;
+  }
+  .creatie-hero.sans-phrase .creatie-bandeau .creatie-bandeau-item{gap:var(--bandeau-gap)}
+  .creatie-hero.sans-phrase .creatie-bandeau .creatie-bandeau-etoile{flex-basis:11px;width:11px;height:11px}
+}
+@media(max-width:560px){
+  .creatie-hero.sans-phrase{--hero-inline:18px;padding-inline:var(--hero-inline)}
+}
