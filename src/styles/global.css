@@ -1805,3 +1805,32 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
 @media(max-width:640px){
   .creatie-hero.sans-phrase .etiquettes-fil{margin-top:8px}
 }
+
+/* Remontee etiquettes et un fil par carte, 31 decembre 23h00.
+   Le bloc remonte nettement et arrete de descendre. Chaque
+   etiquette a son propre fil fin qui sort du menu en haut,
+   plus de fil commun derriere. Fond propre conserve. */
+@media(min-width:901px){
+  .creatie-hero.sans-phrase .etiquettes-fil{transform:translateY(-64px)}
+  .creatie-hero.sans-phrase .fil-etiquettes.fils-menu{inset:auto;top:-190px;left:0;width:212px;height:454px;opacity:.58}
+  .creatie-home .etiquettes-fil .gros-bouton:nth-of-type(1){transform:translateX(-23px) rotate(-2.5deg)}
+  .creatie-home .etiquettes-fil .gros-bouton:nth-of-type(2){transform:translateX(-5px) rotate(1.8deg)}
+  .creatie-home .etiquettes-fil .gros-bouton:nth-of-type(3){transform:translateX(-19px) rotate(-1.5deg)}
+  .creatie-home .etiquettes-fil .gros-bouton:nth-of-type(4){transform:translateX(-1px) rotate(2.5deg)}
+  .creatie-home .etiquettes-fil .gros-bouton:nth-of-type(1):hover,.creatie-home .etiquettes-fil .gros-bouton:nth-of-type(1):focus-visible{transform:translateX(-23px) rotate(-.5deg) translateY(-3px) scale(1.05)}
+  .creatie-home .etiquettes-fil .gros-bouton:nth-of-type(2):hover,.creatie-home .etiquettes-fil .gros-bouton:nth-of-type(2):focus-visible{transform:translateX(-6px) rotate(.3deg) translateY(-3px) scale(1.05)}
+  .creatie-home .etiquettes-fil .gros-bouton:nth-of-type(3):hover,.creatie-home .etiquettes-fil .gros-bouton:nth-of-type(3):focus-visible{transform:translateX(-19px) rotate(0deg) translateY(-3px) scale(1.05)}
+  .creatie-home .etiquettes-fil .gros-bouton:nth-of-type(4):hover,.creatie-home .etiquettes-fil .gros-bouton:nth-of-type(4):focus-visible{transform:translateX(-6px) rotate(.5deg) translateY(-3px) scale(1.05)}
+}
+@media(max-width:900px){
+  .creatie-hero.sans-phrase .etiquettes-fil::before,
+  .creatie-hero.sans-phrase .etiquettes-fil::after{display:none}
+  .creatie-hero.sans-phrase .etiquettes-fil .gros-bouton::after{content:"";position:absolute;left:50%;top:-15px;width:1.6px;height:14px;background:color-mix(in srgb,var(--ink) 48%,transparent);transform:translateX(-50%);pointer-events:none}
+}
+@media(max-width:640px){
+  .creatie-hero.sans-phrase .etiquettes-fil{margin-top:2px}
+  .creatie-home .etiquettes-fil .gros-bouton:nth-of-type(1){transform:rotate(-1.4deg)}
+  .creatie-home .etiquettes-fil .gros-bouton:nth-of-type(2){transform:rotate(1.1deg) translateY(1px)}
+  .creatie-home .etiquettes-fil .gros-bouton:nth-of-type(3){transform:rotate(.8deg) translateY(-1px)}
+  .creatie-home .etiquettes-fil .gros-bouton:nth-of-type(4){transform:rotate(-1.1deg) translateY(1px)}
+}

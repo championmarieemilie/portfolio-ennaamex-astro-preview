@@ -72,12 +72,19 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
     </aside>
     <div class="salamandre-centre" role="img" aria-label="Salamandre en pointillisme, symbole d'Ennaamex" style={`--salamandre:url('${salamandreOptimisee.src}')`}></div>
     <nav class="dossiers-gauche gros-boutons-droite etiquettes-fil" aria-label="Catégories de projets">
-      <svg class="fil-etiquettes" viewBox="0 0 212 280" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path d="M94 -18 C82 8 104 18 94 27 C84 36 104 62 112 97 C120 132 90 142 98 167 C106 192 124 207 116 237 C110 260 118 278 112 298" />
-        <circle cx="94" cy="27" r="4" />
-        <circle cx="112" cy="97" r="4" />
-        <circle cx="98" cy="167" r="4" />
-        <circle cx="116" cy="237" r="4" />
+      <svg class="fil-etiquettes fils-menu" viewBox="0 0 212 454" aria-hidden="true" focusable="false">
+        <path d="M126 2 C112 66 94 128 83 188" />
+        <path d="M156 2 C184 78 192 188 150 238 C126 252 108 250 101 258" />
+        <path d="M184 2 C206 108 204 258 156 310 C130 326 94 320 87 328" />
+        <path d="M206 2 C216 138 212 318 162 380 C136 396 112 390 105 398" />
+        <circle cx="126" cy="4" r="3" />
+        <circle cx="156" cy="4" r="3" />
+        <circle cx="184" cy="4" r="3" />
+        <circle cx="206" cy="4" r="3" />
+        <circle cx="83" cy="190" r="4" />
+        <circle cx="101" cy="260" r="4" />
+        <circle cx="87" cy="330" r="4" />
+        <circle cx="105" cy="400" r="4" />
       </svg>
       {grosBoutons.map((bouton) => (
         <a class:list={['cat-sticker', 'gros-bouton', `cat-${bouton.slug}`]} href={bouton.href} aria-label={bouton.aria}>{bouton.label}<span aria-hidden="true">↗</span></a>
