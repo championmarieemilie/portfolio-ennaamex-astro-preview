@@ -84,13 +84,15 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
       </div>
     </aside>
     <div class="salamandre-centre" role="img" aria-label="Salamandre en pointillisme, symbole d'Ennaamex" style={`--salamandre:url('${salamandreOptimisee.src}')`}></div>
-    <nav class="dossiers-gauche index-droite" aria-label="Catégories de projets">
+    <nav class="dossiers-gauche onglets-droite" aria-label="Catégories de projets">
       {dossiers.map((dossier) => (
-        <a class="index-ligne" href={dossier.href} aria-label={`Voir ${dossier.label} : ${dossier.apercu.map((item) => item.titre).join(', ')}`}>
-          {dossier.apercu[0] && <Image class="index-couverture" src={dossier.apercu[0].image} alt="" width={260} format="webp" quality={84} loading="eager" draggable="false" style={`object-position:${dossier.apercu[0].cadrage ?? 'center'}`} />}
-          <span class="index-titre">{dossier.label}</span>
-          <span class:list={['cat-sticker', 'cat-petit', `cat-${dossier.slug}`]} aria-hidden="true">{dossier.compteur}</span>
-          <span class="index-fleche" aria-hidden="true">↗</span>
+        <a class:list={['onglet-classeur', `onglet-${dossier.slug}`]} href={dossier.href} aria-label={`Voir ${dossier.label} : ${dossier.apercu.map((item) => item.titre).join(', ')}`}>
+          {dossier.apercu[0] && <Image class="onglet-couverture" src={dossier.apercu[0].image} alt="" width={260} format="webp" quality={84} loading="eager" draggable="false" style={`object-position:${dossier.apercu[0].cadrage ?? 'center'}`} />}
+          <span class="onglet-texte">
+            <span class="onglet-titre">{dossier.label}</span>
+            <span class:list={['cat-sticker', 'cat-petit', `cat-${dossier.slug}`]} aria-hidden="true">{dossier.compteur}</span>
+          </span>
+          <span class="onglet-fleche" aria-hidden="true">↗</span>
         </a>
       ))}
     </nav>

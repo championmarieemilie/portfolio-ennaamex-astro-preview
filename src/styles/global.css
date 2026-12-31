@@ -1387,3 +1387,46 @@ a.cat-sticker:hover,a.cat-sticker:focus-visible,button.cat-sticker:hover,button.
  .header .theme-cercle:hover,.header .theme-cercle:focus-visible{transform:none}
  .header .theme-cercle:hover svg,.header .theme-cercle:focus-visible svg{transform:none}
 }
+
+/* Onglets verticaux facon classeur a droite.
+   Couverture visible des l arrivee, sans survol cache. */
+.creatie-home .onglets-droite{gap:14px;width:218px;align-items:stretch}
+.creatie-home .onglet-classeur{position:relative;display:flex;align-items:center;gap:12px;min-height:112px;padding:10px 12px 10px 10px;border:2px solid var(--ink);border-radius:4px 14px 14px 4px;color:var(--ink);text-decoration:none;box-shadow:none;transition:transform .38s cubic-bezier(.2,1.55,.35,1),background-color .3s ease,color .3s ease}
+.creatie-home .onglet-classeur::before{content:"";position:absolute;left:-2px;top:14px;bottom:14px;width:7px;border-right:2px solid var(--ink);background:rgba(255,253,250,.55)}
+.creatie-home .onglet-web{background:#DCE5D8}
+.creatie-home .onglet-print{background:#F6D7DC}
+.creatie-home .onglet-identite{background:#F3E3B8}
+:root[data-theme="dark"] .creatie-home .onglet-web{background:#24382A}
+:root[data-theme="dark"] .creatie-home .onglet-print{background:#4A2029}
+:root[data-theme="dark"] .creatie-home .onglet-identite{background:#453713}
+.creatie-home .onglet-couverture{flex:0 0 auto;width:72px;height:92px;object-fit:contain;background:var(--surface);border:2px solid var(--ink);border-radius:3px;transform:rotate(-2deg);transition:transform .38s cubic-bezier(.2,1.55,.35,1)}
+.creatie-home .onglet-texte{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0}
+.creatie-home .onglet-titre{font-family:"Clash Display","Sora",sans-serif;font-size:22px;font-weight:600;line-height:1.02;letter-spacing:-.02em;text-transform:lowercase}
+.creatie-home .onglet-fleche{margin-left:auto;align-self:flex-start;font-size:19px;line-height:1;transition:transform .35s cubic-bezier(.2,1.7,.35,1)}
+.creatie-home .onglet-classeur:hover,.creatie-home .onglet-classeur:focus-visible{transform:translateX(-12px)}
+.creatie-home .onglet-classeur:hover .onglet-couverture,.creatie-home .onglet-classeur:focus-visible .onglet-couverture{transform:rotate(2deg) scale(1.05)}
+.creatie-home .onglet-classeur:hover .onglet-fleche,.creatie-home .onglet-classeur:focus-visible .onglet-fleche{transform:translate(3px,-3px) rotate(8deg)}
+.creatie-home .onglet-classeur:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+@media(max-width:1180px) and (min-width:901px){
+ .creatie-home .onglets-droite{width:198px}
+ .creatie-home .onglet-couverture{width:64px;height:82px}
+ .creatie-home .onglet-titre{font-size:20px}
+}
+@media(max-width:900px){
+ .creatie-home .onglets-droite{order:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(620px,100%);gap:10px;margin-top:2px}
+ .creatie-home .onglet-classeur{min-height:0;padding:8px;gap:8px;border-radius:4px 12px 12px 4px}
+ .creatie-home .onglet-couverture{width:52px;height:68px}
+ .creatie-home .onglet-titre{font-size:17px}
+ .creatie-home .onglet-fleche{display:none}
+}
+@media(max-width:560px){
+ .creatie-home .onglets-droite{gap:7px}
+ .creatie-home .onglet-classeur{flex-direction:column;align-items:center;text-align:center;padding:8px 5px}
+ .creatie-home .onglet-texte{align-items:center;gap:6px}
+ .creatie-home .onglet-titre{font-size:15px}
+ .creatie-home .onglet-couverture{width:54px;height:70px}
+}
+@media(prefers-reduced-motion:reduce){
+ .creatie-home .onglet-classeur,.creatie-home .onglet-couverture,.creatie-home .onglet-fleche{transition:none}
+ .creatie-home .onglet-classeur:hover,.creatie-home .onglet-classeur:focus-visible{transform:none}
+}
