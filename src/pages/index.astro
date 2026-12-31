@@ -18,7 +18,9 @@ const apercuSlugs = (slugs: string[]) =>
     const projet = parSlug(slug);
     return projet ? [{ titre: projet.data.titre, image: projet.data.couverture, cadrage: projet.data.couvertureCadrage }] : [];
   });
-const salamandreOptimisee = await getImage({ src: salamandre, width: 1200, format: 'webp', quality: 88 });
+const salamandreOptimisee = await getImage({ src: salamandre, width: 1600, format: 'webp', quality: 88 });
+const bandeauMots = ['Print', 'Web', 'Identité visuelle', 'Photographie', 'Contenu social'];
+const bandeauSequence = [...bandeauMots, ...bandeauMots, ...bandeauMots, ...bandeauMots];
 const dossiers = [
   { label: 'Web', href: `${base}/projets/?categorie=web`, apercu: apercuCategorie('web') },
   { label: 'Print', href: `${base}/projets/?categorie=print`, apercu: apercuCategorie('print') },
@@ -104,7 +106,7 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
         </span>
       ))}
     </nav>
-    <div class="creatie-bandeau" aria-hidden="true"><div class="creatie-bandeau-piste"><span>Print ✦ Web ✦ Identité visuelle ✦ Photographie ✦ Contenu social ✦ Print ✦ Web ✦ Identité visuelle ✦ Photographie ✦ Contenu social ✦ Print ✦ Web ✦ Identité visuelle ✦ Photographie ✦ Contenu social ✦ Print ✦ Web ✦ Identité visuelle ✦ Photographie ✦ Contenu social ✦ </span><span>Print ✦ Web ✦ Identité visuelle ✦ Photographie ✦ Contenu social ✦ Print ✦ Web ✦ Identité visuelle ✦ Photographie ✦ Contenu social ✦ Print ✦ Web ✦ Identité visuelle ✦ Photographie ✦ Contenu social ✦ Print ✦ Web ✦ Identité visuelle ✦ Photographie ✦ Contenu social ✦ </span></div></div>
+    <div class="creatie-bandeau" aria-hidden="true"><div class="creatie-bandeau-piste">{[0, 1].map(() => (<span class="creatie-bandeau-sequence">{bandeauSequence.map((mot) => (<><i>{mot}</i><b>✦</b></>))}</span>))}</div></div>
    </div>
     <section class="projets-phares" id="projets-phares" aria-label="Projets phares">
       <div class="phares-entete">
