@@ -59,13 +59,7 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
 ---
 <Layout titre="Accueil" description="Portfolio d'Ennaamex (Marie-Emilie Champion), Brand Content Manager et graphiste. Alternance à Paris, rentrée 2027. Univers de marque reconnaissables, du packaging au contenu social.">
   <section class="ouverture croquis creatie-home apparait" aria-label="Accueil Ennaamex">
-   <div class="creatie-hero">
-    <a class="creatie-dispo" href={`${base}/contact/`} aria-label="Alternance à Paris, rentrée 2027, me contacter"><span aria-hidden="true"></span> Alternance à Paris, rentrée 2027</a>
-    <h1 class="creatie-titre" aria-label="Des univers qu'on reconnaît">
-      <span>Des univers</span>
-      <span>qu'on</span>
-      <span class="creatie-titre-accent">reconnaît<em aria-hidden="true">✦</em></span>
-    </h1>
+   <div class="creatie-hero sans-phrase">
     <p class="creatie-mot creatie-mot-print" aria-hidden="true">print</p>
     <p class="creatie-mot creatie-mot-web" aria-hidden="true">web</p>
     <p class="creatie-mot creatie-mot-photo" aria-hidden="true">photo</p>
@@ -74,13 +68,14 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
       <div class="profil-entete">
         <Image class="photo-cercle" src={portrait} alt="Portrait de Marie-Emilie Champion" width={280} format="webp" quality={86} loading="eager" draggable="false" />
         <div>
-          <p class="nom">Marie-Emilie Champion</p>
+          <h1 class="nom">Marie-Emilie Champion</h1>
           <p class="role">Brand Content <span class="role-etoile" aria-hidden="true">✦</span> Graphiste</p>
           <p class="lieu">Annecy, mobilité Paris</p>
         </div>
       </div>
       <p class="presentation">Du packaging au contenu social, je donne une forme reconnaissable aux marques, avant même de lire leur nom.</p>
       <p class="presentation">Print, web, photographie et vidéos courtes pour les réseaux.</p>
+      <a class="creatie-dispo" href={`${base}/contact/`} aria-label="Alternance à Paris, rentrée 2027, me contacter"><span aria-hidden="true"></span> Alternance à Paris, rentrée 2027</a>
       <div class="actions-accueil">
         <a class="phrase" href="#projets-phares">Voir les projets <span class="fleche" aria-hidden="true">↓</span></a>
         <a class="lien-contact-accueil" href={`${base}/contact/`}>Contact ↗</a>
