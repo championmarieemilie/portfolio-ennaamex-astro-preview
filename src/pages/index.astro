@@ -81,5 +81,20 @@ const dossiers = [
         }
       });
     }
+
+    const salamandre = document.querySelector<HTMLElement>('.salamandre-centre');
+    if (salamandre && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const bouger = (event: PointerEvent) => {
+        const cadre = salamandre.getBoundingClientRect();
+        salamandre.style.setProperty('--mx', `${event.clientX - cadre.left}px`);
+        salamandre.style.setProperty('--my', `${event.clientY - cadre.top}px`);
+        salamandre.classList.add('salamandre-active');
+      };
+      salamandre.addEventListener('pointermove', bouger);
+      salamandre.addEventListener('pointerdown', bouger);
+      salamandre.addEventListener('pointerleave', () => salamandre.classList.remove('salamandre-active'));
+      salamandre.addEventListener('pointerup', () => salamandre.classList.remove('salamandre-active'));
+      salamandre.addEventListener('pointercancel', () => salamandre.classList.remove('salamandre-active'));
+    }
   </script>
 </Layout>
