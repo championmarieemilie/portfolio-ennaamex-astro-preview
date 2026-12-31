@@ -81,7 +81,6 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
       <div class="phares-entete">
         <p class="phares-surtitre">Sélection</p>
         <h2>Des projets<br />qui racontent</h2>
-        <span class="creatie-yeux" aria-hidden="true"><i></i><i></i></span>
         <a href={`${base}/projets/`}>Tout voir ↗</a>
       </div>
       <div class="phares-grille">
@@ -105,6 +104,7 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
       </div>
     </section>
   </section>
+  <div class="curseur-yeux" data-curseur-yeux aria-hidden="true"><span class="curseur-oeil"><i></i></span><span class="curseur-oeil"><i></i></span></div>
   <div class="projet-modale-fond" data-accueil-modale hidden>
     <section class="projet-modale" role="dialog" aria-modal="true" aria-labelledby="accueil-modale-titre">
       <button class="projet-modale-fermer" type="button" data-accueil-modale-fermer aria-label="Fermer la fenêtre du projet">×</button>
@@ -201,5 +201,56 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
     addEventListener('keydown', (event) => {
       if (modale && !modale.hidden && event.key === 'Escape') { event.preventDefault(); fermer(); }
     });
+
+    const yeux = document.querySelector('[data-curseur-yeux]');
+    const bandeau = document.querySelector('.creatie-bandeau');
+    const pointeurFin = matchMedia('(hover: hover) and (pointer: fine)');
+    const mouvementReduit = matchMedia('(prefers-reduced-motion: reduce)');
+    let dernierX = -100;
+    let dernierY = -100;
+    let cibleX = 0;
+    let cibleY = 0;
+    let pupilleX = 0;
+    let pupilleY = 0;
+    let yeuxActifs = false;
+    const majYeux = () => {
+      if (!yeux || !bandeau || !pointeurFin.matches) return;
+      const sousBandeau = dernierY > bandeau.getBoundingClientRect().bottom;
+      const cible = document.elementFromPoint(dernierX, dernierY);
+      const zoneTexte = cible instanceof Element && Boolean(cible.closest('p,h1,h2,h3,li,dt,dd,figcaption,input,textarea,select,[contenteditable="true"]')) && !cible.closest('a,button');
+      yeuxActifs = sousBandeau && !zoneTexte;
+      yeux.classList.toggle('visible', yeuxActifs);
+      document.body.classList.toggle('curseur-yeux-actif', yeuxActifs);
+      yeux.style.transform = `translate(${dernierX}px, ${dernierY}px) translate(-50%, -50%) scale(${yeuxActifs ? 1 : 0.72})`;
+    };
+    const animerPupilles = () => {
+      pupilleX += (cibleX - pupilleX) * 0.18;
+      pupilleY += (cibleY - pupilleY) * 0.18;
+      yeux?.style.setProperty('--pupille-x', `${pupilleX}px`);
+      yeux?.style.setProperty('--pupille-y', `${pupilleY}px`);
+      requestAnimationFrame(animerPupilles);
+    };
+    if (yeux && bandeau && pointeurFin.matches) {
+      addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+        const dx = event.clientX - dernierX;
+        const dy = event.clientY - dernierY;
+        dernierX = event.clientX;
+        dernierY = event.clientY;
+        if (!mouvementReduit.matches && (Math.abs(dx) > 1 || Math.abs(dy) > 1)) {
+          const longueur = Math.hypot(dx, dy) || 1;
+          cibleX = (dx / longueur) * 4.5;
+          cibleY = (dy / longueur) * 5.5;
+        }
+        majYeux();
+      }, { passive: true });
+      addEventListener('scroll', majYeux, { passive: true });
+      document.addEventListener('pointerleave', () => {
+        yeuxActifs = false;
+        yeux.classList.remove('visible');
+        document.body.classList.remove('curseur-yeux-actif');
+      });
+      animerPupilles();
+    }
   </script>
 </Layout>

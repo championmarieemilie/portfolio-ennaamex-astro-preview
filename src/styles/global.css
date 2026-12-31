@@ -1460,3 +1460,51 @@ a.cat-sticker:hover,a.cat-sticker:focus-visible,button.cat-sticker:hover,button.
  .creatie-home .gros-bouton span{transition:none}
  .creatie-home .gros-bouton:hover span,.creatie-home .gros-bouton:focus-visible span{transform:none}
 }
+
+/* Menu header sans barre soulignee. */
+.header .nav-bureau a::after{display:none}
+.header .nav-bureau a:hover::after,.header .nav-bureau a:focus-visible::after,.header .nav-bureau a.actif::after{display:none;transform:none}
+
+/* Theme : vraie etoile framboise dessinee, meme taille que l'ancien cercle.
+   Soleil au centre en mode clair, lune au centre en mode sombre. */
+.header .theme-etoile-design{width:40px;height:40px;min-width:40px;display:grid;place-items:center;border:0;border-radius:0;background:transparent;color:#D61B3D;box-shadow:none;padding:0;transition:transform .35s cubic-bezier(.2,1.7,.35,1)}
+.header .theme-etoile-design svg{width:40px;height:40px;display:block;overflow:visible;transition:transform .38s cubic-bezier(.2,1.7,.35,1)}
+.header .theme-etoile-design .theme-etoile-forme{fill:#D61B3D;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
+.header .theme-etoile-design .theme-etoile-reflet{fill:#E85D78;opacity:.55}
+.header .theme-etoile-design .theme-soleil circle{fill:#FFFDFA;stroke:var(--ink);stroke-width:1.6}
+.header .theme-etoile-design .theme-soleil path{fill:none;stroke:#FFFDFA;stroke-width:2.3;stroke-linecap:round}
+.header .theme-etoile-design .theme-lune{display:none;fill:#FFFDFA;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+:root[data-theme="dark"] .header .theme-etoile-design{color:#F08390}
+:root[data-theme="dark"] .header .theme-etoile-design .theme-etoile-forme{fill:#D61B3D}
+:root[data-theme="dark"] .header .theme-etoile-design .theme-soleil{display:none}
+:root[data-theme="dark"] .header .theme-etoile-design .theme-lune{display:block}
+.header .theme-etoile-design:hover,.header .theme-etoile-design:focus-visible{background:transparent;transform:translateY(-2px) scale(1.1)}
+.header .theme-etoile-design:hover svg,.header .theme-etoile-design:focus-visible svg{transform:rotate(20deg) scale(1.06)}
+.header .theme-etoile-design:active{transform:scale(.92)}
+.header .theme-etoile-design:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:50%}
+@media(max-width:900px){
+ .header .theme-etoile-design{width:38px;height:38px;min-width:38px}
+ .header .theme-etoile-design svg{width:38px;height:38px}
+}
+@media(prefers-reduced-motion:reduce){
+ .header .theme-etoile-design,.header .theme-etoile-design svg{transition:none}
+ .header .theme-etoile-design:hover,.header .theme-etoile-design:focus-visible{transform:none}
+ .header .theme-etoile-design:hover svg,.header .theme-etoile-design:focus-visible svg{transform:none}
+}
+
+/* Curseur yeux sous le bandeau rouge.
+   Au dessus, curseur etoile. Sous le bandeau, les yeux suivent la souris
+   et les pupilles regardent dans la direction du mouvement. */
+.curseur-yeux{position:fixed;left:0;top:0;z-index:1200;display:flex;gap:5px;pointer-events:none;opacity:0;transition:opacity .22s ease;will-change:transform,opacity}
+.curseur-yeux.visible{opacity:1}
+.curseur-oeil{position:relative;display:block;width:25px;height:34px;background:#FFFDFA;border:2.5px solid var(--ink);border-radius:50%;overflow:hidden}
+.curseur-oeil i{position:absolute;left:50%;top:50%;width:11px;height:15px;border-radius:50%;background:#121212;transform:translate(calc(-50% + var(--pupille-x,0px)),calc(-50% + var(--pupille-y,0px)))}
+body.curseur-yeux-actif,body.curseur-yeux-actif a,body.curseur-yeux-actif button,body.curseur-yeux-actif [role="button"],body.curseur-yeux-actif label{cursor:none!important}
+body.curseur-yeux-actif p,body.curseur-yeux-actif h1,body.curseur-yeux-actif h2,body.curseur-yeux-actif h3,body.curseur-yeux-actif li,body.curseur-yeux-actif dt,body.curseur-yeux-actif dd,body.curseur-yeux-actif figcaption{cursor:text!important}
+body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux-actif select,body.curseur-yeux-actif [contenteditable="true"]{cursor:text!important}
+@media(hover:none),(pointer:coarse){
+ .curseur-yeux{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .curseur-yeux{transition:opacity .12s ease}
+}
