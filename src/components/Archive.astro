@@ -163,7 +163,7 @@ const projetsModale = await Promise.all(projets.map(async (projet) => {
         }));
       }
       modale.hidden = false;
-      document.body.classList.add('visionneuse-ouverte');
+      document.body.classList.add('visionneuse-ouverte','modale-ouverte');
       modale.querySelector('.projet-modale')?.scrollTo({ top: 0 });
       requestAnimationFrame(() => modale.classList.add('visible'));
       modaleFermer?.focus();
@@ -173,7 +173,7 @@ const projetsModale = await Promise.all(projets.map(async (projet) => {
       fermerVision();
       modale.classList.remove('visible');
       modale.hidden = true;
-      document.body.classList.remove('visionneuse-ouverte');
+      document.body.classList.remove('visionneuse-ouverte','modale-ouverte');
       declencheurModale?.focus();
     };
     cartes.forEach((carte) => carte.addEventListener('click', (e) => {
