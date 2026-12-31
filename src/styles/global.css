@@ -1515,7 +1515,7 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
 /* Gros boutons descendus sur l'axe centre, padding regulier,
    desordre sticker assume, plus cote droit. */
 @media(min-width:901px){
- .creatie-hero.sans-phrase .gros-boutons-droite{top:calc(50% + 14px);right:clamp(28px,3.6vw,52px);width:272px;gap:20px;padding:0;margin:0}
+ .creatie-hero.sans-phrase .gros-boutons-droite{width:272px;gap:20px;padding:0;margin:0}
  .creatie-home .gros-bouton{box-sizing:border-box;width:100%;min-height:80px;padding:22px 28px;margin:0}
  .creatie-home .gros-bouton:nth-child(1){transform:translateX(-20px) rotate(-3.5deg)}
  .creatie-home .gros-bouton:nth-child(2){transform:translateX(8px) rotate(2.5deg)}
@@ -1543,7 +1543,7 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
 /* Correction : boutons calmes, pas maximalistes.
    Stickers home augmentes legerement seulement, air autour salamandre. */
 @media(min-width:901px){
- .creatie-hero.sans-phrase .gros-boutons-droite{top:calc(50% + 6px);right:clamp(34px,4.2vw,60px);width:212px;gap:16px}
+ .creatie-hero.sans-phrase .gros-boutons-droite{width:212px;gap:16px}
  .creatie-home .gros-bouton{min-height:54px;padding:15px 20px;font-size:17px;border-width:2.5px}
  .creatie-home .gros-bouton span{font-size:15px}
  .creatie-home .gros-bouton:nth-child(1){transform:translateX(-12px) rotate(-2.5deg)}
@@ -1581,12 +1581,10 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
  .creatie-hero.sans-phrase .qui-je-suis{grid-column:1;grid-row:1;align-self:center;justify-self:start;width:min(400px,100%);margin:0;padding:0;transform:none}
  .creatie-hero.sans-phrase .salamandre-centre{grid-column:2;grid-row:1;align-self:stretch;justify-self:center;width:100%;height:auto;min-height:0;margin:0;background-size:contain;background-position:center center}
  .creatie-hero.sans-phrase .salamandre-centre::after{background-size:contain;background-position:center center}
- .creatie-hero.sans-phrase .gros-boutons-droite{top:calc(50% + 24px);right:clamp(34px,4.5vw,64px);transform:translateY(-50%)}
  .creatie-hero.sans-phrase .creatie-bandeau{grid-column:1/-1;grid-row:2}
 }
 @media(max-width:1180px) and (min-width:901px){
  .creatie-hero.sans-phrase{padding-inline:34px}
- .creatie-hero.sans-phrase .gros-boutons-droite{right:34px}
 }
 @media(max-width:900px){
  .creatie-hero.sans-phrase .salamandre-centre{width:100%;margin-inline:auto;background-position:center center}
@@ -1784,78 +1782,36 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
   .creatie-hero.sans-phrase .gros-boutons-droite{margin-bottom:8px}
 }
 
-/* Test fil qui tient les etiquettes, 31 decembre 22h57.
-   Fil fin discret derriere les quatre boutons de droite, points
-   d attache visibles, leger desordre conserve, fond propre. */
-.creatie-hero.sans-phrase .etiquettes-fil{position:relative;isolation:isolate}
-.creatie-hero.sans-phrase .fil-etiquettes{position:absolute;z-index:0;inset:-22px 0;width:100%;height:calc(100% + 44px);overflow:visible;pointer-events:none;opacity:.62}
-.creatie-hero.sans-phrase .fil-etiquettes path{fill:none;stroke:color-mix(in srgb,var(--ink) 58%,transparent);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1 0}
-.creatie-hero.sans-phrase .fil-etiquettes circle{fill:var(--bg);stroke:color-mix(in srgb,var(--ink) 72%,transparent);stroke-width:1.7}
-.creatie-hero.sans-phrase .etiquettes-fil .gros-bouton{position:relative;z-index:1}
+/* Etiquettes au milieu, fils couture depuis le menu, 31 decembre 23h12.
+   Bloc unique et final : aucune ancienne regle top, right ou
+   translation ne doit plus le deplacer. Le bloc est dans la grille,
+   centre sur le meme axe horizontal que le profil et la salamandre.
+   Hauteur compacte 228 px : 4 fois 48 px et 3 fois 12 px. */
+.creatie-hero.sans-phrase .etiquettes-fil{position:relative;isolation:isolate;top:auto;right:auto;bottom:auto;left:auto;transform:none}
+.creatie-hero.sans-phrase .etiquettes-fil .gros-bouton{position:relative;z-index:1;top:auto;right:auto;bottom:auto;left:auto}
 .creatie-hero.sans-phrase .etiquettes-fil .gros-bouton::before{content:"";position:absolute;z-index:2;left:50%;top:-5px;width:7px;height:7px;border:1.7px solid color-mix(in srgb,var(--ink) 72%,transparent);border-radius:50%;background:var(--bg);transform:translateX(-50%)}
-:root[data-theme="dark"] .creatie-hero.sans-phrase .fil-etiquettes{opacity:.72}
-@media(max-width:900px){
-  .creatie-hero.sans-phrase .fil-etiquettes{display:none}
-  .creatie-hero.sans-phrase .etiquettes-fil::before,
-  .creatie-hero.sans-phrase .etiquettes-fil::after{content:"";position:absolute;z-index:0;left:4%;right:4%;height:18px;border-top:1.6px solid color-mix(in srgb,var(--ink) 48%,transparent);border-radius:50%;opacity:.62;pointer-events:none}
-  .creatie-hero.sans-phrase .etiquettes-fil::before{top:-9px;transform:rotate(-.7deg)}
-  .creatie-hero.sans-phrase .etiquettes-fil::after{top:calc(50% - 5px);transform:rotate(.7deg)}
-  .creatie-hero.sans-phrase .etiquettes-fil .gros-bouton::before{top:-4px;width:6px;height:6px}
-}
-@media(max-width:640px){
-  .creatie-hero.sans-phrase .etiquettes-fil{margin-top:8px}
-}
-
-/* Remontee etiquettes et un fil par carte, 31 decembre 23h00.
-   Le bloc remonte nettement et arrete de descendre. Chaque
-   etiquette a son propre fil fin qui sort du menu en haut,
-   plus de fil commun derriere. Fond propre conserve. */
-@media(min-width:901px){
-  .creatie-hero.sans-phrase .etiquettes-fil{transform:translateY(-64px)}
-  .creatie-hero.sans-phrase .fil-etiquettes.fils-menu{inset:auto;top:-190px;left:0;width:212px;height:454px;opacity:.58}
-  .creatie-home .etiquettes-fil .gros-bouton:nth-of-type(1){transform:translateX(-23px) rotate(-2.5deg)}
-  .creatie-home .etiquettes-fil .gros-bouton:nth-of-type(2){transform:translateX(-5px) rotate(1.8deg)}
-  .creatie-home .etiquettes-fil .gros-bouton:nth-of-type(3){transform:translateX(-19px) rotate(-1.5deg)}
-  .creatie-home .etiquettes-fil .gros-bouton:nth-of-type(4){transform:translateX(-1px) rotate(2.5deg)}
-  .creatie-home .etiquettes-fil .gros-bouton:nth-of-type(1):hover,.creatie-home .etiquettes-fil .gros-bouton:nth-of-type(1):focus-visible{transform:translateX(-23px) rotate(-.5deg) translateY(-3px) scale(1.05)}
-  .creatie-home .etiquettes-fil .gros-bouton:nth-of-type(2):hover,.creatie-home .etiquettes-fil .gros-bouton:nth-of-type(2):focus-visible{transform:translateX(-6px) rotate(.3deg) translateY(-3px) scale(1.05)}
-  .creatie-home .etiquettes-fil .gros-bouton:nth-of-type(3):hover,.creatie-home .etiquettes-fil .gros-bouton:nth-of-type(3):focus-visible{transform:translateX(-19px) rotate(0deg) translateY(-3px) scale(1.05)}
-  .creatie-home .etiquettes-fil .gros-bouton:nth-of-type(4):hover,.creatie-home .etiquettes-fil .gros-bouton:nth-of-type(4):focus-visible{transform:translateX(-6px) rotate(.5deg) translateY(-3px) scale(1.05)}
-}
-@media(max-width:900px){
-  .creatie-hero.sans-phrase .etiquettes-fil::before,
-  .creatie-hero.sans-phrase .etiquettes-fil::after{display:none}
-  .creatie-hero.sans-phrase .etiquettes-fil .gros-bouton::after{content:"";position:absolute;left:50%;top:-15px;width:1.6px;height:14px;background:color-mix(in srgb,var(--ink) 48%,transparent);transform:translateX(-50%);pointer-events:none}
-}
-@media(max-width:640px){
-  .creatie-hero.sans-phrase .etiquettes-fil{margin-top:2px}
-  .creatie-home .etiquettes-fil .gros-bouton:nth-of-type(1){transform:rotate(-1.4deg)}
-  .creatie-home .etiquettes-fil .gros-bouton:nth-of-type(2){transform:rotate(1.1deg) translateY(1px)}
-  .creatie-home .etiquettes-fil .gros-bouton:nth-of-type(3){transform:rotate(.8deg) translateY(-1px)}
-  .creatie-home .etiquettes-fil .gros-bouton:nth-of-type(4){transform:rotate(-1.1deg) translateY(1px)}
-}
-
-/* Correction 31 decembre 23h05, d apres capture.
-   Probleme vu : etiquettes en bas, coupees par la bande rouge, fils
-   gris trop droits. Ici le bloc revient au milieu de l horizontale,
-   sur le meme axe que le profil et la salamandre, quatre etiquettes
-   entierement visibles au dessus de la bande. Chaque fil part sous
-   la navigation du menu et descend en couture pointillee souple,
-   courbe irreguliere, petite tension, jusqu au trou de l etiquette. */
 @media(min-width:901px){
   .ouverture.croquis.creatie-home .creatie-hero.sans-phrase > .etiquettes-fil{
-    position:relative;grid-column:3;grid-row:1;align-self:center;justify-self:end;
-    display:flex;flex-direction:column;width:212px;gap:16px;margin:0;padding:0;transform:none;
+    position:relative;top:auto;right:auto;bottom:auto;left:auto;
+    grid-column:3;grid-row:1;align-self:center;justify-self:end;
+    display:flex;flex-direction:column;width:212px;height:228px;gap:12px;
+    margin:0;padding:0;transform:none;
   }
+  .ouverture.croquis.creatie-home .etiquettes-fil .gros-bouton{
+    box-sizing:border-box;width:100%;height:48px;min-height:48px;margin:0;
+    padding:12px 18px;font-size:16px;line-height:1;
+  }
+  .ouverture.croquis.creatie-home .etiquettes-fil .gros-bouton:nth-of-type(1){transform:rotate(-2.5deg);--fil-hauteur:calc(50svh - 180px)}
+  .ouverture.croquis.creatie-home .etiquettes-fil .gros-bouton:nth-of-type(2){transform:rotate(1.8deg);--fil-hauteur:calc(50svh - 120px)}
+  .ouverture.croquis.creatie-home .etiquettes-fil .gros-bouton:nth-of-type(3){transform:rotate(-1.5deg);--fil-hauteur:calc(50svh - 60px)}
+  .ouverture.croquis.creatie-home .etiquettes-fil .gros-bouton:nth-of-type(4){transform:rotate(2.5deg);--fil-hauteur:50svh}
+  .ouverture.croquis.creatie-home .etiquettes-fil .gros-bouton:hover,
+  .ouverture.croquis.creatie-home .etiquettes-fil .gros-bouton:focus-visible{transform:rotate(0deg) translateY(-3px) scale(1.05)}
   .ouverture.croquis.creatie-home .etiquettes-fil .fil-couture{
     position:absolute;z-index:-1;left:50%;bottom:calc(100% - 3px);
     width:170px;height:var(--fil-hauteur);margin-left:-85px;
     overflow:visible;pointer-events:none;
   }
-  .ouverture.croquis.creatie-home .etiquettes-fil .gros-bouton:nth-of-type(1){--fil-hauteur:calc(50svh - 200px)}
-  .ouverture.croquis.creatie-home .etiquettes-fil .gros-bouton:nth-of-type(2){--fil-hauteur:calc(50svh - 130px)}
-  .ouverture.croquis.creatie-home .etiquettes-fil .gros-bouton:nth-of-type(3){--fil-hauteur:calc(50svh - 60px)}
-  .ouverture.croquis.creatie-home .etiquettes-fil .gros-bouton:nth-of-type(4){--fil-hauteur:calc(50svh + 10px)}
   .fil-couture path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
   .fil-couture-ombre{stroke:color-mix(in srgb,var(--ink) 16%,transparent);stroke-width:3.4}
   .fil-couture-point{stroke:color-mix(in srgb,var(--ink) 62%,transparent);stroke-width:2;stroke-dasharray:7 6}
@@ -1863,45 +1819,15 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
   :root[data-theme="dark"] .fil-couture-point{stroke:color-mix(in srgb,var(--ink) 72%,transparent)}
 }
 @media(max-width:900px){
+  .creatie-hero.sans-phrase .etiquettes-fil{top:auto;right:auto;bottom:auto;left:auto;transform:none}
   .creatie-hero.sans-phrase .etiquettes-fil .fil-couture{display:none}
   .creatie-hero.sans-phrase .etiquettes-fil .gros-bouton::after{
     content:"";position:absolute;left:50%;top:-16px;width:2px;height:15px;
     background:repeating-linear-gradient(to bottom,color-mix(in srgb,var(--ink) 58%,transparent) 0 5px,transparent 5px 9px);
     transform:translateX(-50%) rotate(2deg);pointer-events:none;
   }
-}
-
-/* Correction 31 decembre 23h09, capture Ennaamex.
-   Cause reelle : les anciennes regles absolues laissaient top:50%
-   sur le bloc devenu relatif, donc il descendait d une demi hauteur
-   d ecran et passait sous la bande rouge. Ici top et right sont
-   annules, le bloc est franchement en haut a droite, compact, et
-   chaque fil couture part exactement sous le menu, a 90 px. */
-@media(min-width:901px){
-  .ouverture.croquis.creatie-home .creatie-hero.sans-phrase{
-    --etiquettes-haut:clamp(158px,calc(88px + 12svh),204px);
-  }
-  .ouverture.croquis.creatie-home .creatie-hero.sans-phrase > .etiquettes-fil{
-    position:relative;top:auto;right:auto;left:auto;bottom:auto;
-    grid-column:3;grid-row:1;align-self:start;justify-self:end;
-    display:flex;flex-direction:column;width:212px;gap:12px;
-    margin:calc(var(--etiquettes-haut) - 92px) 0 0;padding:0;transform:none;
-  }
-  .ouverture.croquis.creatie-home .etiquettes-fil .gros-bouton{
-    position:relative;top:auto;right:auto;left:auto;bottom:auto;
-    box-sizing:border-box;width:100%;min-height:48px;margin:0;
-    padding:12px 18px;font-size:16px;line-height:1;
-  }
-  .ouverture.croquis.creatie-home .etiquettes-fil .fil-couture{
-    position:absolute;z-index:-1;left:50%;bottom:calc(100% - 3px);
-    width:170px;height:var(--fil-hauteur);margin-left:-85px;
-    overflow:visible;pointer-events:none;
-  }
-  .ouverture.croquis.creatie-home .etiquettes-fil .gros-bouton:nth-of-type(1){--fil-hauteur:calc(var(--etiquettes-haut) - 87px)}
-  .ouverture.croquis.creatie-home .etiquettes-fil .gros-bouton:nth-of-type(2){--fil-hauteur:calc(var(--etiquettes-haut) - 27px)}
-  .ouverture.croquis.creatie-home .etiquettes-fil .gros-bouton:nth-of-type(3){--fil-hauteur:calc(var(--etiquettes-haut) + 33px)}
-  .ouverture.croquis.creatie-home .etiquettes-fil .gros-bouton:nth-of-type(4){--fil-hauteur:calc(var(--etiquettes-haut) + 93px)}
-}
-@media(max-width:900px){
-  .creatie-hero.sans-phrase .etiquettes-fil{top:auto;right:auto;left:auto;bottom:auto;transform:none}
+  .creatie-home .etiquettes-fil .gros-bouton:nth-of-type(1){transform:rotate(-1.4deg)}
+  .creatie-home .etiquettes-fil .gros-bouton:nth-of-type(2){transform:rotate(1.1deg) translateY(1px)}
+  .creatie-home .etiquettes-fil .gros-bouton:nth-of-type(3){transform:rotate(.8deg) translateY(-1px)}
+  .creatie-home .etiquettes-fil .gros-bouton:nth-of-type(4){transform:rotate(-1.1deg) translateY(1px)}
 }
