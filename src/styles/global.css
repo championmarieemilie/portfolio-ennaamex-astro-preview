@@ -1690,7 +1690,7 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
 .creatie-hero.sans-phrase .salamandre-centre::before{
   content:"";position:absolute;inset:-3% -8%;z-index:0;pointer-events:none;
   color:var(--ink);--point-salamandre:1.85px;
-  --trainee-opacity:.78;opacity:var(--trainee-opacity);animation:trainee-fondu 1.1s ease both;
+  --trainee-opacity:.34;opacity:var(--trainee-opacity);animation:trainee-fondu 1.1s ease both,trainee-derive 18s ease-in-out 1.1s infinite alternate;will-change:transform,opacity;
   background:
     radial-gradient(circle at 0.07% 71.86%,currentColor 0 var(--point-salamandre),transparent calc(var(--point-salamandre) + .7px)),
     radial-gradient(circle at 1.48% 68.45%,currentColor 0 var(--point-salamandre),transparent calc(var(--point-salamandre) + .7px)),
@@ -2079,13 +2079,14 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
     radial-gradient(circle at 97.12% 62.9%,currentColor 0 var(--point-salamandre),transparent calc(var(--point-salamandre) + .7px)),
     radial-gradient(circle at 98.58% 66.47%,currentColor 0 var(--point-salamandre),transparent calc(var(--point-salamandre) + .7px));
 }
-:root[data-theme="dark"] .creatie-hero.sans-phrase .salamandre-centre::before{--trainee-opacity:.68}
+:root[data-theme="dark"] .creatie-hero.sans-phrase .salamandre-centre::before{--trainee-opacity:.3}
 @keyframes trainee-fondu{from{opacity:0}to{opacity:var(--trainee-opacity)}}
+@keyframes trainee-derive{from{transform:translate3d(-7px,5px,0) scale(1)}to{transform:translate3d(8px,-6px,0) scale(1.012)}}
 @media(max-width:900px){
-  .creatie-hero.sans-phrase .salamandre-centre::before{inset:-2% -5%;--trainee-opacity:.58;--point-salamandre:1.35px}
+  .creatie-hero.sans-phrase .salamandre-centre::before{inset:-2% -5%;--trainee-opacity:.26;--point-salamandre:1.35px;animation-duration:1.1s,24s}
 }
 @media(prefers-reduced-motion:reduce){
-  .creatie-hero.sans-phrase .salamandre-centre::before{animation:none}
+  .creatie-hero.sans-phrase .salamandre-centre::before{animation:none;transform:none;opacity:var(--trainee-opacity)}
 }
 
 /* Bandeau rouge mobile, 31 decembre 21h05.
@@ -2153,7 +2154,7 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
 
   .creatie-hero.sans-phrase .salamandre-centre{order:2;flex:1 1 auto;align-self:center;width:100%;height:auto;min-height:150px;margin:0;background-size:contain;background-position:center center}
   .creatie-hero.sans-phrase .salamandre-centre::after{background-size:contain;background-position:center center}
-  .creatie-hero.sans-phrase .salamandre-centre::before{inset:-1% -3%;--trainee-opacity:.5;--point-salamandre:1.2px}
+  .creatie-hero.sans-phrase .salamandre-centre::before{inset:-1% -3%;--trainee-opacity:.24;--point-salamandre:1.2px}
 
   .creatie-hero.sans-phrase .gros-boutons-droite{order:3;flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:8px;margin:0 0 10px;padding:0}
   .creatie-home .gros-bouton{box-sizing:border-box;justify-content:space-between;gap:8px;width:100%;min-width:0;min-height:42px;margin:0;padding:10px 13px;border-width:2px;font-size:13.5px;line-height:1;letter-spacing:0;white-space:nowrap}
