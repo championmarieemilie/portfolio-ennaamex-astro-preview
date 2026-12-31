@@ -1191,3 +1191,18 @@ body.modale-ouverte{overflow:hidden}
  .creatie-home .folder-label{gap:5px;padding:5px 7px}
  .creatie-home .folder-compteur{min-width:18px;height:18px;font-size:10px}
 }
+
+/* Bandeau rouge, espacements définitifs.
+   Cause du bug : l'ancienne règle générique .creatie-bandeau span
+   écrasait le flex et le padding de raccord de la séquence.
+   Ici, un seul gap fixe gouverne titre vers étoile, étoile vers
+   titre suivant et raccord entre les deux séquences de la boucle. */
+.creatie-bandeau{--bandeau-gap:24px}
+.creatie-bandeau .creatie-bandeau-piste{display:flex;gap:0;width:max-content;max-width:none}
+.creatie-bandeau .creatie-bandeau-sequence{display:flex;align-items:center;gap:var(--bandeau-gap);flex:0 0 auto;width:max-content;max-width:none;margin:0;padding:10px var(--bandeau-gap) 10px 0;font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:13px;font-weight:600;line-height:1;letter-spacing:0;text-transform:uppercase;white-space:nowrap}
+.creatie-bandeau .creatie-bandeau-item{display:inline-flex;align-items:center;gap:var(--bandeau-gap);flex:0 0 auto;margin:0;padding:0;letter-spacing:0;white-space:nowrap}
+.creatie-bandeau .creatie-bandeau-mot{display:block;flex:0 0 auto;margin:0;padding:0;font-style:normal;letter-spacing:0;word-spacing:normal;white-space:nowrap}
+.creatie-bandeau .creatie-bandeau-etoile{display:block;flex:0 0 12px;width:12px;height:12px;margin:0;padding:0;fill:currentColor}
+@media(max-width:900px){
+ .creatie-bandeau{--bandeau-gap:20px}
+}

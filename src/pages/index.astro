@@ -103,7 +103,7 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
         </span>
       ))}
     </nav>
-    <div class="creatie-bandeau" aria-hidden="true"><div class="creatie-bandeau-piste">{[0, 1].map(() => (<span class="creatie-bandeau-sequence">{bandeauSequence.map((mot) => (<><i>{mot}</i><b>✦</b></>))}</span>))}</div></div>
+    <div class="creatie-bandeau" aria-hidden="true"><div class="creatie-bandeau-piste">{[0, 1].map(() => (<span class="creatie-bandeau-sequence">{bandeauSequence.map((mot) => (<span class="creatie-bandeau-item"><span class="creatie-bandeau-mot">{mot}</span><svg class="creatie-bandeau-etoile" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" /></svg></span>))}</span>))}</div></div>
    </div>
     <section class="projets-phares" id="projets-phares" aria-label="Projets phares">
       <div class="phares-entete">
