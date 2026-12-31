@@ -1783,3 +1783,25 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
   .creatie-home .gros-bouton{min-height:40px;padding-block:9px}
   .creatie-hero.sans-phrase .gros-boutons-droite{margin-bottom:8px}
 }
+
+/* Test fil qui tient les etiquettes, 31 decembre 22h57.
+   Fil fin discret derriere les quatre boutons de droite, points
+   d attache visibles, leger desordre conserve, fond propre. */
+.creatie-hero.sans-phrase .etiquettes-fil{position:relative;isolation:isolate}
+.creatie-hero.sans-phrase .fil-etiquettes{position:absolute;z-index:0;inset:-22px 0;width:100%;height:calc(100% + 44px);overflow:visible;pointer-events:none;opacity:.62}
+.creatie-hero.sans-phrase .fil-etiquettes path{fill:none;stroke:color-mix(in srgb,var(--ink) 58%,transparent);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1 0}
+.creatie-hero.sans-phrase .fil-etiquettes circle{fill:var(--bg);stroke:color-mix(in srgb,var(--ink) 72%,transparent);stroke-width:1.7}
+.creatie-hero.sans-phrase .etiquettes-fil .gros-bouton{position:relative;z-index:1}
+.creatie-hero.sans-phrase .etiquettes-fil .gros-bouton::before{content:"";position:absolute;z-index:2;left:50%;top:-5px;width:7px;height:7px;border:1.7px solid color-mix(in srgb,var(--ink) 72%,transparent);border-radius:50%;background:var(--bg);transform:translateX(-50%)}
+:root[data-theme="dark"] .creatie-hero.sans-phrase .fil-etiquettes{opacity:.72}
+@media(max-width:900px){
+  .creatie-hero.sans-phrase .fil-etiquettes{display:none}
+  .creatie-hero.sans-phrase .etiquettes-fil::before,
+  .creatie-hero.sans-phrase .etiquettes-fil::after{content:"";position:absolute;z-index:0;left:4%;right:4%;height:18px;border-top:1.6px solid color-mix(in srgb,var(--ink) 48%,transparent);border-radius:50%;opacity:.62;pointer-events:none}
+  .creatie-hero.sans-phrase .etiquettes-fil::before{top:-9px;transform:rotate(-.7deg)}
+  .creatie-hero.sans-phrase .etiquettes-fil::after{top:calc(50% - 5px);transform:rotate(.7deg)}
+  .creatie-hero.sans-phrase .etiquettes-fil .gros-bouton::before{top:-4px;width:6px;height:6px}
+}
+@media(max-width:640px){
+  .creatie-hero.sans-phrase .etiquettes-fil{margin-top:8px}
+}
