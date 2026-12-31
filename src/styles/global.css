@@ -1834,3 +1834,39 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
   .creatie-home .etiquettes-fil .gros-bouton:nth-of-type(3){transform:rotate(.8deg) translateY(-1px)}
   .creatie-home .etiquettes-fil .gros-bouton:nth-of-type(4){transform:rotate(-1.1deg) translateY(1px)}
 }
+
+/* Correction 31 decembre 23h05, d apres capture.
+   Probleme vu : etiquettes en bas, coupees par la bande rouge, fils
+   gris trop droits. Ici le bloc revient au milieu de l horizontale,
+   sur le meme axe que le profil et la salamandre, quatre etiquettes
+   entierement visibles au dessus de la bande. Chaque fil part sous
+   la navigation du menu et descend en couture pointillee souple,
+   courbe irreguliere, petite tension, jusqu au trou de l etiquette. */
+@media(min-width:901px){
+  .ouverture.croquis.creatie-home .creatie-hero.sans-phrase > .etiquettes-fil{
+    position:relative;grid-column:3;grid-row:1;align-self:center;justify-self:end;
+    display:flex;flex-direction:column;width:212px;gap:16px;margin:0;padding:0;transform:none;
+  }
+  .ouverture.croquis.creatie-home .etiquettes-fil .fil-couture{
+    position:absolute;z-index:-1;left:50%;bottom:calc(100% - 3px);
+    width:170px;height:var(--fil-hauteur);margin-left:-85px;
+    overflow:visible;pointer-events:none;
+  }
+  .ouverture.croquis.creatie-home .etiquettes-fil .gros-bouton:nth-of-type(1){--fil-hauteur:calc(50svh - 200px)}
+  .ouverture.croquis.creatie-home .etiquettes-fil .gros-bouton:nth-of-type(2){--fil-hauteur:calc(50svh - 130px)}
+  .ouverture.croquis.creatie-home .etiquettes-fil .gros-bouton:nth-of-type(3){--fil-hauteur:calc(50svh - 60px)}
+  .ouverture.croquis.creatie-home .etiquettes-fil .gros-bouton:nth-of-type(4){--fil-hauteur:calc(50svh + 10px)}
+  .fil-couture path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+  .fil-couture-ombre{stroke:color-mix(in srgb,var(--ink) 16%,transparent);stroke-width:3.4}
+  .fil-couture-point{stroke:color-mix(in srgb,var(--ink) 62%,transparent);stroke-width:2;stroke-dasharray:7 6}
+  .fil-couture-noeud{fill:var(--bg);stroke:color-mix(in srgb,var(--ink) 68%,transparent);stroke-width:1.6;vector-effect:non-scaling-stroke}
+  :root[data-theme="dark"] .fil-couture-point{stroke:color-mix(in srgb,var(--ink) 72%,transparent)}
+}
+@media(max-width:900px){
+  .creatie-hero.sans-phrase .etiquettes-fil .fil-couture{display:none}
+  .creatie-hero.sans-phrase .etiquettes-fil .gros-bouton::after{
+    content:"";position:absolute;left:50%;top:-16px;width:2px;height:15px;
+    background:repeating-linear-gradient(to bottom,color-mix(in srgb,var(--ink) 58%,transparent) 0 5px,transparent 5px 9px);
+    transform:translateX(-50%) rotate(2deg);pointer-events:none;
+  }
+}
