@@ -1206,3 +1206,74 @@ body.modale-ouverte{overflow:hidden}
 @media(max-width:900px){
  .creatie-bandeau{--bandeau-gap:20px}
 }
+
+/* Test piles de couvertures, theme etoile, stickers rapproches.
+   Les dossiers premium sont retires de l accueil. A droite, chaque
+   categorie devient une petite pile de couvertures entieres qui
+   s evente au survol, etiquette et compteur dessous. */
+.creatie-home .piles-droite{gap:clamp(20px,3.2vh,34px)}
+.creatie-home .pile-categorie{display:flex;flex-direction:column;align-items:center;gap:9px;width:154px;text-align:center;text-decoration:none;color:var(--ink);transition:transform .35s cubic-bezier(.2,1.7,.35,1)}
+.creatie-home .pile-categorie:hover,.creatie-home .pile-categorie:focus-visible{transform:translateY(-5px)}
+.creatie-home .pile-categorie:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+.creatie-home .pile-visuels{position:relative;display:block;width:132px;height:118px}
+.creatie-home .pile-couverture{position:absolute;left:50%;top:50%;width:82px;height:104px;object-fit:contain;background:var(--surface);border:2px solid var(--ink);border-radius:3px;box-shadow:none;transition:transform .42s cubic-bezier(.2,1.45,.35,1)}
+.creatie-home .pile-couverture:nth-child(1){z-index:1;transform:translate(-50%,-50%) rotate(-8deg) translateX(-17px) translateY(3px)}
+.creatie-home .pile-couverture:nth-child(2){z-index:2;transform:translate(-50%,-50%) rotate(6deg) translateX(17px) translateY(3px)}
+.creatie-home .pile-couverture:nth-child(3){z-index:3;transform:translate(-50%,-50%) rotate(-1.5deg)}
+.creatie-home .pile-categorie:hover .pile-couverture:nth-child(1),.creatie-home .pile-categorie:focus-visible .pile-couverture:nth-child(1){transform:translate(-50%,-50%) rotate(-15deg) translateX(-43px) translateY(7px)}
+.creatie-home .pile-categorie:hover .pile-couverture:nth-child(2),.creatie-home .pile-categorie:focus-visible .pile-couverture:nth-child(2){transform:translate(-50%,-50%) rotate(13deg) translateX(43px) translateY(7px)}
+.creatie-home .pile-categorie:hover .pile-couverture:nth-child(3),.creatie-home .pile-categorie:focus-visible .pile-couverture:nth-child(3){transform:translate(-50%,-50%) rotate(-2deg) translateY(-9px) scale(1.04)}
+.creatie-home .pile-etiquette{display:inline-flex;align-items:center;gap:7px;padding:6px 9px 6px 11px;background:var(--surface);border:2px solid var(--ink);border-radius:3px;font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:13px;font-weight:600;line-height:1.2;white-space:nowrap}
+.creatie-home .pile-categorie:nth-child(1) .pile-etiquette{transform:rotate(-2deg)}
+.creatie-home .pile-categorie:nth-child(2) .pile-etiquette{transform:rotate(1.6deg)}
+.creatie-home .pile-categorie:nth-child(3) .pile-etiquette{transform:rotate(-1deg)}
+.creatie-home .pile-compteur{display:grid;place-items:center;min-width:20px;height:20px;padding-inline:4px;background:var(--accent2);color:#FFFDFA;border:1.5px solid var(--ink);border-radius:2px;font-size:11px;line-height:1}
+
+/* Theme : l etoile remplace le cercle, soleil en clair, lune en sombre. */
+.header .theme-etoile{width:42px;height:42px;min-width:42px;border:0;border-radius:0;background:transparent;color:var(--accent2);box-shadow:none;padding:0}
+.header .theme-etoile svg{width:38px;height:38px;overflow:visible;transition:transform .38s cubic-bezier(.2,1.7,.35,1)}
+.header .theme-etoile-forme{fill:currentColor;stroke:var(--ink);stroke-width:1.7;stroke-linejoin:round}
+.header .theme-soleil circle{fill:#FFFDFA;stroke:var(--ink);stroke-width:1.7}
+.header .theme-soleil path{fill:none;stroke:#FFFDFA;stroke-width:2.2;stroke-linecap:round}
+.header .theme-lune{display:none;fill:#FFFDFA;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+:root[data-theme="dark"] .header .theme-etoile{background:transparent;color:var(--accent)}
+:root[data-theme="dark"] .header .theme-soleil{display:none}
+:root[data-theme="dark"] .header .theme-lune{display:block}
+.header .theme-etoile:hover,.header .theme-etoile:focus-visible{background:transparent;border-color:transparent;color:var(--accent);transform:translateY(-2px) scale(1.1)}
+:root[data-theme="dark"] .header .theme-etoile:hover,:root[data-theme="dark"] .header .theme-etoile:focus-visible{background:transparent;color:#F08390}
+.header .theme-etoile:hover svg,.header .theme-etoile:focus-visible svg{transform:rotate(22deg) scale(1.08)}
+.header .theme-etoile:active{transform:scale(.92)}
+.header .theme-etoile:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+:root[data-theme="dark"] .header .theme-etoile svg{transform:none}
+
+/* Web et Contenu social rapproches de la salamandre, hors piles. */
+@media(min-width:901px){
+ .creatie-hero.sans-phrase .creatie-mot-web{right:292px}
+ .creatie-hero.sans-phrase .creatie-mot-social{right:252px}
+}
+@media(max-width:1180px) and (min-width:901px){
+ .creatie-hero.sans-phrase .creatie-mot-web{right:252px}
+ .creatie-hero.sans-phrase .creatie-mot-social{right:216px}
+}
+@media(max-width:900px){
+ .header .theme-etoile{width:40px;height:40px;min-width:40px}
+ .header .theme-etoile svg{width:35px;height:35px}
+ .creatie-home .piles-droite{grid-template-columns:repeat(3,minmax(0,1fr));width:min(560px,100%);gap:16px 10px}
+ .creatie-home .pile-categorie{width:100%;min-width:0;gap:7px}
+ .creatie-home .pile-visuels{width:min(118px,100%);height:104px}
+ .creatie-home .pile-couverture{width:70px;height:90px}
+ .creatie-home .pile-etiquette{font-size:11.5px;padding:5px 7px;gap:5px;white-space:normal;text-align:center;justify-content:center}
+ .creatie-home .pile-compteur{min-width:18px;height:18px;font-size:10px}
+}
+@media(max-width:560px){
+ .creatie-home .pile-visuels{height:92px}
+ .creatie-home .pile-couverture{width:60px;height:78px}
+ .creatie-home .pile-etiquette{font-size:10.5px}
+}
+@media(prefers-reduced-motion:reduce){
+ .creatie-home .pile-categorie,.creatie-home .pile-couverture{transition:none}
+ .creatie-home .pile-categorie:hover,.creatie-home .pile-categorie:focus-visible{transform:none}
+ .creatie-home .pile-categorie:hover .pile-couverture:nth-child(1),.creatie-home .pile-categorie:focus-visible .pile-couverture:nth-child(1){transform:translate(-50%,-50%) rotate(-8deg) translateX(-17px) translateY(3px)}
+ .creatie-home .pile-categorie:hover .pile-couverture:nth-child(2),.creatie-home .pile-categorie:focus-visible .pile-couverture:nth-child(2){transform:translate(-50%,-50%) rotate(6deg) translateX(17px) translateY(3px)}
+ .creatie-home .pile-categorie:hover .pile-couverture:nth-child(3),.creatie-home .pile-categorie:focus-visible .pile-couverture:nth-child(3){transform:translate(-50%,-50%) rotate(-1.5deg)}
+}

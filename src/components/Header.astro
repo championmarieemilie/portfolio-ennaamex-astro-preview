@@ -19,7 +19,14 @@ const actif = (href: string) => {
   </nav>
   <div class="header-actions">
     <button class="theme-btn theme-etoile" id="theme-btn" type="button" data-theme-toggle aria-label="Passer en mode sombre" aria-pressed="false" title="Mode sombre / clair">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 1.8c.9 6.1 4.1 9.3 10.2 10.2-6.1.9-9.3 4.1-10.2 10.2C11.1 16.1 7.9 12.9 1.8 12 7.9 11.1 11.1 7.9 12 1.8Z" fill="currentColor"/><path class="theme-etoile-lune" d="M17.7 15.2a4.5 4.5 0 1 1-5.5-5.5 3.7 3.7 0 1 0 5.5 5.5Z" fill="var(--bg)"/></svg>
+      <svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true" focusable="false">
+        <path class="theme-etoile-forme" d="M24 1.5c1.9 13.2 9.3 20.6 22.5 22.5-13.2 1.9-20.6 9.3-22.5 22.5C22.1 33.3 14.7 25.9 1.5 24 14.7 22.1 22.1 14.7 24 1.5Z" />
+        <g class="theme-soleil">
+          <circle cx="24" cy="24" r="4.6" />
+          <path d="M24 14.8v3M24 30.2v3M14.8 24h3M30.2 24h3M17.5 17.5l2.1 2.1M28.4 28.4l2.1 2.1M30.5 17.5l-2.1 2.1M19.6 28.4l-2.1 2.1" />
+        </g>
+        <path class="theme-lune" d="M31.8 31.2A9.4 9.4 0 1 1 16.8 16.2a7.7 7.7 0 1 0 15 15Z" />
+      </svg>
     </button>
     <button class="menu-btn" id="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu-plein">Menu</button>
   </div>
