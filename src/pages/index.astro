@@ -56,7 +56,17 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
 }));
 ---
 <Layout titre="Accueil" description="Portfolio d'Ennaamex (Marie-Emilie Champion), Brand Content Manager et graphiste. Alternance à Paris, rentrée 2027. Univers de marque reconnaissables, du packaging au contenu social.">
-  <section class="ouverture croquis apparait" aria-label="Accueil Ennaamex">
+  <section class="ouverture croquis creatie-home apparait" aria-label="Accueil Ennaamex">
+    <p class="creatie-dispo"><span aria-hidden="true"></span> Alternance à Paris, rentrée 2027</p>
+    <h1 class="creatie-titre" aria-label="Des univers qu'on reconnaît">
+      <span>Des univers</span>
+      <span>qu'on</span>
+      <span class="creatie-titre-accent">reconnaît<em aria-hidden="true">✦</em></span>
+    </h1>
+    <p class="creatie-mot creatie-mot-print" aria-hidden="true">print</p>
+    <p class="creatie-mot creatie-mot-web" aria-hidden="true">web</p>
+    <p class="creatie-mot creatie-mot-photo" aria-hidden="true">photo</p>
+    <p class="creatie-mot creatie-mot-social" aria-hidden="true">contenu social</p>
     <aside class="qui-je-suis">
       <div class="profil-entete">
         <Image class="photo-cercle" src={portrait} alt="Portrait de Marie-Emilie Champion" width={280} format="webp" quality={86} loading="eager" draggable="false" />
@@ -65,12 +75,11 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
           <p class="role">Brand Content Manager et graphiste</p>
         </div>
       </div>
-      <p class="presentation">Je crée des univers de marque qui se reconnaissent avant même de lire le nom, du packaging au contenu social.</p>
-      <p class="presentation">Print, web, photographie et vidéos courtes pour les réseaux, avec un regard stratégique sur la création et la diffusion.<br />Annecy, bientôt Paris.</p>
-      <p class="disponibilite">Alternance à Paris, rentrée 2027<br /><span>Brand content, graphisme, print et web</span></p>
+      <p class="presentation">Du packaging au contenu social, je donne une forme reconnaissable aux marques, avant même de lire leur nom.</p>
+      <p class="presentation">Print, web, photographie et vidéos courtes pour les réseaux.<br />Annecy, bientôt Paris.</p>
       <div class="actions-accueil">
-        <a class="phrase" href="#projets-phares">Voir les projets phares <span class="fleche" aria-hidden="true">→</span></a>
-        <a class="lien-contact-accueil" href={`${base}/contact/`}>Contact</a>
+        <a class="phrase" href="#projets-phares">Voir les projets <span class="fleche" aria-hidden="true">↓</span></a>
+        <a class="lien-contact-accueil" href={`${base}/contact/`}>Contact ↗</a>
       </div>
     </aside>
     <div class="salamandre-centre" role="img" aria-label="Salamandre en pointillisme, symbole d'Ennaamex" style={`--salamandre:url('${salamandreOptimisee.src}')`}></div>
@@ -94,20 +103,26 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
         </span>
       ))}
     </nav>
+    <p class="creatie-bandeau" aria-hidden="true"><span>Print ✦ Web ✦ Identité visuelle ✦ Photographie ✦ Contenu social ✦ Print ✦ Web ✦ Identité visuelle ✦ Photographie ✦ Contenu social ✦</span></p>
     <section class="projets-phares" id="projets-phares" aria-label="Projets phares">
       <div class="phares-entete">
-        <h2>Projets phares</h2>
-        <a href={`${base}/projets/`}>Toutes les réalisations</a>
+        <p class="phares-surtitre">Sélection</p>
+        <h2>Des projets<br />qui racontent</h2>
+        <span class="creatie-yeux" aria-hidden="true"><i></i><i></i></span>
+        <a href={`${base}/projets/`}>Tout voir ↗</a>
       </div>
       <div class="phares-grille">
-        {phares.map(({ projet, preuve }) => (
+        {phares.map(({ projet, preuve }, index) => (
           <a class="phare-carte" href={`${base}/projets/${projet.data.slug}/`} data-phare={projet.data.slug} aria-label={`Ouvrir le projet phare ${projet.data.titre}`}>
+            <span class="phare-numero" aria-hidden="true">0{index + 1}</span>
             <span class="phare-image">
               <Image src={projet.data.couverture} alt={projet.data.titre} width={640} format="webp" quality={86} loading="eager" draggable="false" style={`object-position:${projet.data.couvertureCadrage ?? 'center'}`} />
             </span>
             <span class="phare-texte">
               <span class="phare-titre">{projet.data.titre}</span>
+              <span class="phare-meta">{categoriesLisible(projet)} · {projet.data.annee ?? 'Personnel'}</span>
               <span class="phare-preuve">{preuve}</span>
+              <span class="phare-ouvrir">Ouvrir le projet ↗</span>
             </span>
           </a>
         ))}
