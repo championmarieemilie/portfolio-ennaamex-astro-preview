@@ -1,11 +1,11 @@
 ---
 import { Image } from 'astro:assets';
-import { categoriesLisible, type Projet } from '../lib/projets';
+import { type Projet } from '../lib/projets';
 
 interface Props { projet: Projet; index?: number }
 const { projet, index = 0 } = Astro.props;
 const { titre, slug, contexte, annee, couverture, categories } = projet.data;
-const meta = [categoriesLisible(projet), contexte].filter(Boolean).join(' · ');
+const categoriesAffichees = categories.filter((c) => c !== 'preferes');
 const repere = annee ?? 'Personnel';
 const numero = String(index + 1).padStart(2, '0');
 ---
@@ -26,7 +26,10 @@ const numero = String(index + 1).padStart(2, '0');
   <span class="rea-bas">
     <span class="rea-textes">
       <span class="rea-titre">{titre}</span>
-      {meta && <span class="rea-meta">{meta}</span>}
+      <span class="rea-meta cat-liste">
+        {categoriesAffichees.map((categorie) => <span class:list={['cat-sticker', 'cat-petit', `cat-${categorie}`]}>{categorie === 'photographie' ? 'photo' : categorie}</span>)}
+        <span class="cat-sticker cat-petit cat-contexte">{contexte.toLowerCase()}</span>
+      </span>
     </span>
     <span class="rea-repere">{repere}</span>
   </span>

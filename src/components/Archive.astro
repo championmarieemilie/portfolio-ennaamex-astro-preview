@@ -26,6 +26,7 @@ const projetsModale = await Promise.all(projets.map(async (projet) => {
     description: projet.data.description,
     preuve: preuves[projet.data.slug] ?? '',
     categories: categoriesLisible(projet),
+    categoriesSlugs: projet.data.categories.filter((c) => c !== 'preferes'),
     contexte: projet.data.contexte,
     repere: projet.data.annee ?? 'Personnel',
     couverture: couverture.src,
@@ -37,8 +38,8 @@ const projetsModale = await Promise.all(projets.map(async (projet) => {
 <div data-archive={id}>
   <div class="rea-filtres" role="group" aria-label="Filtrer par catégorie">
     {categories.map((categorie) => (
-      <button type="button" data-cat={categorie} class={categorie === 'tous' ? 'actif' : undefined}>
-        {categorie === 'tous' ? 'Tous' : categorie === 'entreprise' ? 'Entreprise' : libellesCategories[categorie]}
+      <button type="button" data-cat={categorie} class:list={['cat-sticker', `cat-${categorie}`, { actif: categorie === 'tous' }]} aria-pressed={categorie === 'tous' ? 'true' : 'false'}>
+        {categorie === 'tous' ? 'tous' : categorie === 'entreprise' ? 'entreprise' : libellesCategories[categorie].toLowerCase()}
       </button>
     ))}
   </div>
@@ -96,7 +97,7 @@ const projetsModale = await Promise.all(projets.map(async (projet) => {
       if (grille) grille.style.display = visibles ? '' : 'none';
       vide?.toggleAttribute('hidden', visibles !== 0);
       if (titre) titre.textContent = titres[categorie] ?? 'Réalisations';
-      archive.querySelectorAll('[data-cat]').forEach((b) => b.classList.toggle('actif', b.dataset.cat === categorie));
+      archive.querySelectorAll('[data-cat]').forEach((b) => { const actif = b.dataset.cat === categorie; b.classList.toggle('actif', actif); b.setAttribute('aria-pressed', String(actif)); });
     };
     archive.querySelectorAll('[data-cat]').forEach((bouton) => bouton.addEventListener('click', () => { categorie = bouton.dataset.cat ?? 'tous'; appliquer(); }));
     const parametres = new URLSearchParams(location.search);
@@ -151,7 +152,8 @@ const projetsModale = await Promise.all(projets.map(async (projet) => {
       const preuve = archive.querySelector('[data-modale-preuve]');
       if (preuve) { preuve.textContent = projetActuel.preuve; preuve.hidden = !projetActuel.preuve; }
       texte('[data-modale-description]', projetActuel.description);
-      texte('[data-modale-categories]', projetActuel.categories);
+      const categoriesModale = archive.querySelector('[data-modale-categories]');
+      if (categoriesModale) categoriesModale.replaceChildren(...projetActuel.categoriesSlugs.map((slug) => { const sticker = document.createElement('span'); sticker.className = 'cat-sticker cat-' + slug; sticker.textContent = slug === 'photographie' ? 'photo' : slug; return sticker; }));
       texte('[data-modale-contexte]', projetActuel.contexte);
       texte('[data-modale-repere]', projetActuel.repere);
       const lien = archive.querySelector('[data-modale-lien]');

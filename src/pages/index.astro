@@ -23,9 +23,9 @@ const bandeauMots = ['Print', 'Web', 'Identité visuelle', 'Photographie', 'Cont
 const bandeauSequence = [...bandeauMots, ...bandeauMots, ...bandeauMots, ...bandeauMots];
 const compteurCategorie = (categorie: string) => projets.filter((projet) => projet.data.categories.includes(categorie as never)).length;
 const dossiers = [
-  { label: 'Web', compteur: compteurCategorie('web'), href: `${base}/projets/?categorie=web`, apercu: apercuCategorie('web') },
-  { label: 'Print', compteur: compteurCategorie('print'), href: `${base}/projets/?categorie=print`, apercu: apercuCategorie('print') },
-  { label: 'Identité visuelle', compteur: 6, href: `${base}/projets/?selection=identite`, apercu: apercuSlugs(['rega', 'ombruk-studio', 'mama-shelter']) },
+  { slug: 'web', label: 'web', compteur: compteurCategorie('web'), href: `${base}/projets/?categorie=web`, apercu: apercuCategorie('web') },
+  { slug: 'print', label: 'print', compteur: compteurCategorie('print'), href: `${base}/projets/?categorie=print`, apercu: apercuCategorie('print') },
+  { slug: 'identite', label: 'identité visuelle', compteur: 6, href: `${base}/projets/?selection=identite`, apercu: apercuSlugs(['rega', 'ombruk-studio', 'mama-shelter']) },
 ];
 const preuves: Record<string, string> = {
   'epine-lyra': 'Une artiste reconnaissable avant même de lire son nom.',
@@ -50,6 +50,7 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
     description: projet.data.description,
     preuve,
     categories: categoriesLisible(projet),
+    categoriesSlugs: projet.data.categories.filter((c) => c !== 'preferes'),
     contexte: projet.data.contexte,
     repere: projet.data.annee ?? 'Personnel',
     couverture: couverture.src,
@@ -83,15 +84,13 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
       </div>
     </aside>
     <div class="salamandre-centre" role="img" aria-label="Salamandre en pointillisme, symbole d'Ennaamex" style={`--salamandre:url('${salamandreOptimisee.src}')`}></div>
-    <nav class="dossiers-gauche piles-droite" aria-label="Catégories de projets">
+    <nav class="dossiers-gauche index-droite" aria-label="Catégories de projets">
       {dossiers.map((dossier) => (
-        <a class="pile-categorie" href={dossier.href} aria-label={`Voir ${dossier.label} : ${dossier.apercu.map((item) => item.titre).join(', ')}`}>
-          <span class="pile-visuels" aria-hidden="true">
-            {dossier.apercu.map((item, index) => (
-              <Image class="pile-couverture" src={item.image} alt="" width={260} format="webp" quality={84} loading="eager" draggable="false" style={`--i:${index};object-position:${item.cadrage ?? 'center'}`} />
-            ))}
-          </span>
-          <span class="pile-etiquette">{dossier.label} <span class="pile-compteur" aria-hidden="true">{dossier.compteur}</span></span>
+        <a class="index-ligne" href={dossier.href} aria-label={`Voir ${dossier.label} : ${dossier.apercu.map((item) => item.titre).join(', ')}`}>
+          {dossier.apercu[0] && <Image class="index-couverture" src={dossier.apercu[0].image} alt="" width={260} format="webp" quality={84} loading="eager" draggable="false" style={`object-position:${dossier.apercu[0].cadrage ?? 'center'}`} />}
+          <span class="index-titre">{dossier.label}</span>
+          <span class:list={['cat-sticker', 'cat-petit', `cat-${dossier.slug}`]} aria-hidden="true">{dossier.compteur}</span>
+          <span class="index-fleche" aria-hidden="true">↗</span>
         </a>
       ))}
     </nav>
@@ -113,7 +112,10 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
             </span>
             <span class="phare-texte">
               <span class="phare-titre">{projet.data.titre}</span>
-              <span class="phare-meta">{categoriesLisible(projet)} · {projet.data.annee ?? 'Personnel'}</span>
+              <span class="phare-meta cat-liste">
+                {projet.data.categories.filter((c) => c !== 'preferes').map((categorie) => <span class:list={['cat-sticker', 'cat-petit', `cat-${categorie}`]}>{categorie === 'photographie' ? 'photo' : categorie}</span>)}
+                <span class="cat-sticker cat-petit cat-contexte">{(projet.data.annee ?? 'Personnel').toLowerCase()}</span>
+              </span>
               <span class="phare-preuve">{preuve}</span>
               <span class="phare-ouvrir">Ouvrir le projet ↗</span>
             </span>
@@ -178,7 +180,8 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
       texte('[data-accueil-modale-titre]', projet.titre);
       texte('[data-accueil-modale-preuve]', projet.preuve);
       texte('[data-accueil-modale-description]', projet.description);
-      texte('[data-accueil-modale-categories]', projet.categories);
+      const categoriesModale = document.querySelector('[data-accueil-modale-categories]');
+      if (categoriesModale) categoriesModale.replaceChildren(...projet.categoriesSlugs.map((slug) => { const sticker = document.createElement('span'); sticker.className = 'cat-sticker cat-' + slug; sticker.textContent = slug === 'photographie' ? 'photo' : slug; return sticker; }));
       texte('[data-accueil-modale-contexte]', projet.contexte);
       texte('[data-accueil-modale-repere]', projet.repere);
       const lien = document.querySelector('[data-accueil-modale-lien]');

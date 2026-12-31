@@ -34,14 +34,14 @@ const base = import.meta.env.BASE_URL;
     <Rail actif={categorieRetour} />
     <div class="main-inner">
       <div class="wrap">
-        <a class="retour" href={`${base}/projets/?categorie=${categorieRetour}`}>← {libellesCategories[categorieRetour]}</a>
+        <a class:list={['retour', 'cat-sticker', `cat-${categorieRetour}`]} href={`${base}/projets/?categorie=${categorieRetour}`}>← {libellesCategories[categorieRetour].toLowerCase()}</a>
         <section class="projet-entete">
           <span class="tag apparait">Dossier projet</span>
           <h1 class="apparait" style="animation-delay:.1s">{titre}</h1>
           <p class="soustitre apparait" style="animation-delay:.2s">{etudeCas ? etudeCas.accroche : description}</p>
-          <p class="projet-meta">
-            <span class="contexte">{contexte}{annee ? ` · ${annee}` : ''}</span>
-            <span class="apercu">Prévisualisation</span>
+          <p class="projet-meta cat-liste">
+            {categories.filter((c) => c !== 'preferes').map((categorie) => <span class:list={['cat-sticker', `cat-${categorie}`]}>{categorie === 'photographie' ? 'photo' : categorie}</span>)}
+            <span class="cat-sticker cat-contexte">{contexte.toLowerCase()}{annee ? ` · ${annee}` : ''}</span>
           </p>
         </section>
         {etudeCas && (

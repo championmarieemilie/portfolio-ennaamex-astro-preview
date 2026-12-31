@@ -1277,3 +1277,113 @@ body.modale-ouverte{overflow:hidden}
  .creatie-home .pile-categorie:hover .pile-couverture:nth-child(2),.creatie-home .pile-categorie:focus-visible .pile-couverture:nth-child(2){transform:translate(-50%,-50%) rotate(6deg) translateX(17px) translateY(3px)}
  .creatie-home .pile-categorie:hover .pile-couverture:nth-child(3),.creatie-home .pile-categorie:focus-visible .pile-couverture:nth-child(3){transform:translate(-50%,-50%) rotate(-1.5deg)}
 }
+
+/* Stickers categories harmonises partout, comme la home.
+   Minuscules, fond pastel, bordure et texte de la couleur categorie,
+   inclinaison legere, etat actif plein et lisible. */
+.cat-sticker{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 15px;border:2px solid currentColor;border-radius:99px;background:var(--surface);color:var(--ink);font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:13px;font-weight:600;line-height:1;text-transform:lowercase;text-decoration:none;white-space:nowrap;box-shadow:none;transition:transform .32s cubic-bezier(.2,1.7,.35,1),background-color .25s ease,color .25s ease,border-color .25s ease}
+.cat-print{background:#F6D7DC;color:#8F3232;transform:rotate(-2deg)}
+.cat-web{background:#DCE5D8;color:#31513A;transform:rotate(1.6deg)}
+.cat-photographie,.cat-photo{background:#F3E3B8;color:#6B4E00;transform:rotate(1.4deg)}
+.cat-social{background:#DDE7F2;color:#27496D;transform:rotate(-1.6deg)}
+.cat-entreprise{background:#E7DFF2;color:#4B3566;transform:rotate(-1.2deg)}
+.cat-preferes{background:#FBD3DC;color:#A41232;transform:rotate(1.8deg)}
+.cat-identite{background:#F6D7DC;color:#8F3232;transform:rotate(-1.4deg)}
+.cat-tous{background:var(--surface);color:var(--ink);transform:rotate(-1deg)}
+.cat-contexte{background:transparent;color:var(--gray);border-color:var(--gray);transform:rotate(.8deg)}
+.cat-petit{padding:6px 10px;font-size:11px;border-width:1.7px}
+.cat-liste{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+a.cat-sticker:hover,a.cat-sticker:focus-visible,button.cat-sticker:hover,button.cat-sticker:focus-visible{transform:rotate(0deg) translateY(-3px) scale(1.07)}
+.cat-sticker:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.cat-sticker.actif{transform:rotate(0deg) scale(1.06);border-color:var(--ink);box-shadow:0 0 0 2px var(--bg),0 0 0 4px currentColor}
+.cat-print.actif{background:#8F3232;color:#FFFDFA}
+.cat-web.actif{background:#31513A;color:#FFFDFA}
+.cat-photographie.actif,.cat-photo.actif{background:#6B4E00;color:#FFFDFA}
+.cat-entreprise.actif{background:#4B3566;color:#FFFDFA}
+.cat-preferes.actif{background:#A41232;color:#FFFDFA}
+.cat-tous.actif{background:var(--ink);color:var(--bg)}
+:root[data-theme="dark"] .cat-print,:root[data-theme="dark"] .cat-identite{background:#4A2029;color:#F3AAB7}
+:root[data-theme="dark"] .cat-web{background:#24382A;color:#A9C7AE}
+:root[data-theme="dark"] .cat-photographie,:root[data-theme="dark"] .cat-photo{background:#453713;color:#E8C979}
+:root[data-theme="dark"] .cat-social{background:#24344A;color:#A9C3DF}
+:root[data-theme="dark"] .cat-entreprise{background:#352A49;color:#C4B2E4}
+:root[data-theme="dark"] .cat-preferes{background:#4E1624;color:#F29AAF}
+:root[data-theme="dark"] .cat-sticker.actif{color:#FFFDFA}
+
+/* Home : bordure coloree aussi sur les stickers autour de la salamandre. */
+.creatie-mot{border-color:currentColor}
+.creatie-home .pile-etiquette{border-color:currentColor}
+
+/* Realisations, rail, menu, cartes, modales et pages projet. */
+.rea-filtres{gap:10px}
+.rea-filtres button.cat-sticker{min-height:40px;cursor:pointer}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pills a.cat-sticker{min-height:40px}
+.menu-plein .menu-categories{gap:12px}
+.menu-plein .menu-categories a.cat-sticker{font-size:14px;padding:10px 16px;border-radius:99px;box-shadow:none}
+.menu-plein .menu-categories a.cat-sticker:hover,.menu-plein .menu-categories a.cat-sticker:focus-visible{box-shadow:none}
+.rea-meta.cat-liste{margin-top:2px}
+.phare-meta.cat-liste{margin-top:2px}
+.projet-modale-infos dd{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.retour.cat-sticker{margin-bottom:18px}
+.projet-meta.cat-liste{margin-top:16px}
+@media(max-width:900px){
+ .cat-sticker{padding:8px 13px;font-size:12px}
+ .cat-petit{padding:5px 9px;font-size:10.5px}
+ .rea-filtres{gap:8px}
+ .rea-filtres button.cat-sticker{min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){
+ .cat-sticker{transition:none}
+ a.cat-sticker:hover,a.cat-sticker:focus-visible,button.cat-sticker:hover,button.cat-sticker:focus-visible{transform:none}
+}
+
+/* Correction : index typographique a droite, theme cercle.
+   Plus de dossier, plus de pile. Trois lignes cliquables, compteur
+   sticker, petite couverture qui apparait au survol. */
+.creatie-home .index-droite{gap:8px;width:min(330px,100%)}
+.creatie-home .index-ligne{position:relative;display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:2px solid var(--ink);color:var(--ink);text-decoration:none;transition:color .3s ease,transform .35s cubic-bezier(.2,1.45,.35,1)}
+.creatie-home .index-ligne:first-child{border-top:2px solid var(--ink)}
+.creatie-home .index-titre{font-family:"Clash Display","Sora",sans-serif;font-size:clamp(25px,2.35vw,36px);font-weight:600;line-height:1;letter-spacing:-.025em;text-transform:lowercase;white-space:nowrap}
+.creatie-home .index-fleche{margin-left:auto;font-size:22px;line-height:1;transition:transform .35s cubic-bezier(.2,1.7,.35,1)}
+.creatie-home .index-couverture{position:absolute;z-index:5;right:calc(100% + 18px);top:50%;width:92px;height:116px;object-fit:contain;background:var(--surface);border:2px solid var(--ink);border-radius:3px;opacity:0;visibility:hidden;transform:translateY(-50%) rotate(-7deg) scale(.82);transform-origin:right center;transition:opacity .3s ease,transform .4s cubic-bezier(.2,1.55,.35,1),visibility .3s ease;pointer-events:none}
+.creatie-home .index-ligne:hover,.creatie-home .index-ligne:focus-visible{color:var(--accent);transform:translateX(-7px)}
+.creatie-home .index-ligne:hover .index-couverture,.creatie-home .index-ligne:focus-visible .index-couverture{opacity:1;visibility:visible;transform:translateY(-50%) rotate(-4deg) scale(1)}
+.creatie-home .index-ligne:hover .index-fleche,.creatie-home .index-ligne:focus-visible .index-fleche{transform:translate(3px,-3px) rotate(8deg)}
+.creatie-home .index-ligne:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+@media(max-width:1180px) and (min-width:901px){
+ .creatie-home .index-droite{width:285px}
+ .creatie-home .index-titre{font-size:28px}
+}
+@media(max-width:900px){
+ .creatie-home .index-droite{order:3;width:min(560px,100%);gap:0;margin-top:2px}
+ .creatie-home .index-ligne{padding:11px 2px}
+ .creatie-home .index-titre{font-size:clamp(24px,7vw,34px)}
+ .creatie-home .index-couverture{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .creatie-home .index-ligne,.creatie-home .index-couverture,.creatie-home .index-fleche{transition:none}
+ .creatie-home .index-ligne:hover,.creatie-home .index-ligne:focus-visible{transform:none}
+}
+
+/* Theme clair sombre : cercle comme au debut, lune ou soleil au milieu. */
+.header .theme-cercle{width:40px;height:40px;min-width:40px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;background:var(--surface);color:var(--ink);box-shadow:none;padding:0;transition:background-color .3s ease,color .3s ease,transform .35s cubic-bezier(.2,1.7,.35,1)}
+.header .theme-cercle svg{width:21px;height:21px;display:block;overflow:visible;transition:transform .38s cubic-bezier(.2,1.7,.35,1)}
+.header .theme-cercle .theme-soleil circle{fill:none;stroke:currentColor;stroke-width:1.8}
+.header .theme-cercle .theme-soleil path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.header .theme-cercle .theme-lune{display:none;fill:currentColor;stroke:none}
+:root[data-theme="dark"] .header .theme-cercle{background:var(--ink);color:var(--bg)}
+:root[data-theme="dark"] .header .theme-cercle .theme-soleil{display:none}
+:root[data-theme="dark"] .header .theme-cercle .theme-lune{display:block}
+.header .theme-cercle:hover,.header .theme-cercle:focus-visible{background:var(--accent);color:#FFFDFA;transform:translateY(-2px) scale(1.08)}
+.header .theme-cercle:hover svg,.header .theme-cercle:focus-visible svg{transform:rotate(18deg) scale(1.08)}
+.header .theme-cercle:active{transform:scale(.93)}
+.header .theme-cercle:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:900px){
+ .header .theme-cercle{width:38px;height:38px;min-width:38px}
+}
+@media(prefers-reduced-motion:reduce){
+ .header .theme-cercle,.header .theme-cercle svg{transition:none}
+ .header .theme-cercle:hover,.header .theme-cercle:focus-visible{transform:none}
+ .header .theme-cercle:hover svg,.header .theme-cercle:focus-visible svg{transform:none}
+}

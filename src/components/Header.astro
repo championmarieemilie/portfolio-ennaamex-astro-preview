@@ -18,14 +18,13 @@ const actif = (href: string) => {
     <a href={`${base}/contact/`} class:list={{ actif: actif(`${base}/contact/`) }} aria-current={actif(`${base}/contact/`) ? 'page' : undefined}>Contact</a>
   </nav>
   <div class="header-actions">
-    <button class="theme-btn theme-etoile" id="theme-btn" type="button" data-theme-toggle aria-label="Passer en mode sombre" aria-pressed="false" title="Mode sombre / clair">
-      <svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true" focusable="false">
-        <path class="theme-etoile-forme" d="M24 1.5c1.9 13.2 9.3 20.6 22.5 22.5-13.2 1.9-20.6 9.3-22.5 22.5C22.1 33.3 14.7 25.9 1.5 24 14.7 22.1 22.1 14.7 24 1.5Z" />
+    <button class="theme-btn theme-cercle" id="theme-btn" type="button" data-theme-toggle aria-label="Passer en mode sombre" aria-pressed="false" title="Mode sombre / clair">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
         <g class="theme-soleil">
-          <circle cx="24" cy="24" r="4.6" />
-          <path d="M24 14.8v3M24 30.2v3M14.8 24h3M30.2 24h3M17.5 17.5l2.1 2.1M28.4 28.4l2.1 2.1M30.5 17.5l-2.1 2.1M19.6 28.4l-2.1 2.1" />
+          <circle cx="12" cy="12" r="3.4" />
+          <path d="M12 4.8v2.2M12 17v2.2M4.8 12H7M17 12h2.2M6.9 6.9l1.6 1.6M15.5 15.5l1.6 1.6M17.1 6.9l-1.6 1.6M8.5 15.5l-1.6 1.6" />
         </g>
-        <path class="theme-lune" d="M31.8 31.2A9.4 9.4 0 1 1 16.8 16.2a7.7 7.7 0 1 0 15 15Z" />
+        <path class="theme-lune" d="M19.2 15.6A7.6 7.6 0 1 1 8.4 4.8a6.1 6.1 0 1 0 10.8 10.8Z" />
       </svg>
     </button>
     <button class="menu-btn" id="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu-plein">Menu</button>
@@ -39,10 +38,10 @@ const actif = (href: string) => {
     <a href={`${base}/contact/`}>Contact</a>
   </nav>
   <nav class="menu-categories" aria-label="Catégories">
-    <a href={`${base}/projets/?categorie=print`}>Print</a>
-    <a href={`${base}/projets/?categorie=web`}>Web</a>
-    <a href={`${base}/projets/?categorie=photographie`}>Photographie</a>
-    <a href={`${base}/projets/?categorie=entreprise`}>Entreprise</a>
-    <a href={`${base}/projets/?categorie=preferes`}>Préférés</a>
+    <a class="cat-sticker cat-print" href={`${base}/projets/?categorie=print`}>print</a>
+    <a class="cat-sticker cat-web" href={`${base}/projets/?categorie=web`}>web</a>
+    <a class="cat-sticker cat-photographie" href={`${base}/projets/?categorie=photographie`}>photographie</a>
+    <a class="cat-sticker cat-entreprise" href={`${base}/projets/?categorie=entreprise`}>entreprise</a>
+    <a class="cat-sticker cat-preferes" href={`${base}/projets/?categorie=preferes`}>préférés</a>
   </nav>
 </div>

@@ -14,7 +14,7 @@ const categories = [
   <p class="intro">Brand Content ✦ Graphiste. Print, web, photographie et vidéos courtes pour les réseaux sociaux. Projets personnels, de cours et en entreprise.</p>
   <nav class="pills" aria-label="Catégories">
     {categories.map(([slug, titre]) => (
-      <a href={`${base}/projets/?categorie=${slug}`} data-slug={slug} class={actif === slug ? 'actif' : undefined}>{titre}</a>
+      <a href={`${base}/projets/?categorie=${slug}`} data-slug={slug} class:list={['cat-sticker', `cat-${slug}`, { actif: actif === slug }]}>{titre.toLowerCase()}</a>
     ))}
   </nav>
 </aside>
