@@ -1430,3 +1430,33 @@ a.cat-sticker:hover,a.cat-sticker:focus-visible,button.cat-sticker:hover,button.
  .creatie-home .onglet-classeur,.creatie-home .onglet-couverture,.creatie-home .onglet-fleche{transition:none}
  .creatie-home .onglet-classeur:hover,.creatie-home .onglet-classeur:focus-visible{transform:none}
 }
+
+/* Test : quatre gros boutons stickers a droite.
+   Photo, print, contenu social, web. Pas de visuel dans les boutons,
+   pas de nombre de projets, pas de petits stickers en doublon. */
+.creatie-home .gros-boutons-droite{gap:clamp(16px,2.6vh,26px);width:264px;align-items:stretch}
+.creatie-home .gros-bouton{justify-content:space-between;gap:16px;min-height:78px;padding:20px 26px;border-width:3px;font-size:24px;letter-spacing:-.01em;text-align:left}
+.creatie-home .gros-bouton span{font-size:21px;line-height:1;transition:transform .35s cubic-bezier(.2,1.7,.35,1)}
+.creatie-home .gros-bouton:nth-child(odd){margin-right:22px}
+.creatie-home .gros-bouton:nth-child(even){margin-left:22px}
+.creatie-home .gros-bouton:hover span,.creatie-home .gros-bouton:focus-visible span{transform:translate(3px,-3px) rotate(8deg)}
+@media(max-width:1180px) and (min-width:901px){
+ .creatie-home .gros-boutons-droite{width:226px}
+ .creatie-home .gros-bouton{min-height:68px;padding:17px 21px;font-size:20px}
+ .creatie-home .gros-bouton:nth-child(odd){margin-right:16px}
+ .creatie-home .gros-bouton:nth-child(even){margin-left:16px}
+}
+@media(max-width:900px){
+ .creatie-home .gros-boutons-droite{order:3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(620px,100%);gap:12px;margin-top:2px}
+ .creatie-home .gros-bouton{min-height:66px;padding:16px 20px;font-size:20px;white-space:normal}
+ .creatie-home .gros-bouton:nth-child(odd),.creatie-home .gros-bouton:nth-child(even){margin:0}
+}
+@media(max-width:560px){
+ .creatie-home .gros-boutons-droite{gap:9px}
+ .creatie-home .gros-bouton{min-height:58px;padding:13px 16px;font-size:17px;border-width:2.5px}
+ .creatie-home .gros-bouton span{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ .creatie-home .gros-bouton span{transition:none}
+ .creatie-home .gros-bouton:hover span,.creatie-home .gros-bouton:focus-visible span{transform:none}
+}

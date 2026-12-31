@@ -8,24 +8,14 @@ import portrait from '../assets/images/portrait.webp';
 const base = import.meta.env.BASE_URL;
 const projets = await tousLesProjets();
 const parSlug = (slug: string) => projets.find((projet) => projet.data.slug === slug);
-const apercuCategorie = (categorie: string) =>
-  projets
-    .filter((projet) => projet.data.categories.includes(categorie as never))
-    .slice(0, 3)
-    .map((projet) => ({ titre: projet.data.titre, image: projet.data.couverture, cadrage: projet.data.couvertureCadrage }));
-const apercuSlugs = (slugs: string[]) =>
-  slugs.flatMap((slug) => {
-    const projet = parSlug(slug);
-    return projet ? [{ titre: projet.data.titre, image: projet.data.couverture, cadrage: projet.data.couvertureCadrage }] : [];
-  });
 const salamandreOptimisee = await getImage({ src: salamandre, width: 1600, format: 'webp', quality: 88 });
 const bandeauMots = ['Print', 'Web', 'Identité visuelle', 'Photographie', 'Contenu social'];
 const bandeauSequence = [...bandeauMots, ...bandeauMots, ...bandeauMots, ...bandeauMots];
-const compteurCategorie = (categorie: string) => projets.filter((projet) => projet.data.categories.includes(categorie as never)).length;
-const dossiers = [
-  { slug: 'web', label: 'web', compteur: compteurCategorie('web'), href: `${base}/projets/?categorie=web`, apercu: apercuCategorie('web') },
-  { slug: 'print', label: 'print', compteur: compteurCategorie('print'), href: `${base}/projets/?categorie=print`, apercu: apercuCategorie('print') },
-  { slug: 'identite', label: 'identité visuelle', compteur: 6, href: `${base}/projets/?selection=identite`, apercu: apercuSlugs(['rega', 'ombruk-studio', 'mama-shelter']) },
+const grosBoutons = [
+  { slug: 'photographie', label: 'photo', href: `${base}/projets/?categorie=photographie`, aria: 'Voir les projets Photographie' },
+  { slug: 'print', label: 'print', href: `${base}/projets/?categorie=print`, aria: 'Voir les projets Print' },
+  { slug: 'social', label: 'contenu social', href: `${base}/projets/?selection=social`, aria: 'Voir la sélection Contenu social' },
+  { slug: 'web', label: 'web', href: `${base}/projets/?categorie=web`, aria: 'Voir les projets Web' },
 ];
 const preuves: Record<string, string> = {
   'epine-lyra': 'Une artiste reconnaissable avant même de lire son nom.',
@@ -62,10 +52,6 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
 <Layout titre="Accueil" description="Portfolio d'Ennaamex (Marie-Emilie Champion), Brand Content Manager et graphiste. Alternance à Paris, rentrée 2027. Univers de marque reconnaissables, du packaging au contenu social.">
   <section class="ouverture croquis creatie-home apparait" aria-label="Accueil Ennaamex">
    <div class="creatie-hero sans-phrase">
-    <a class="creatie-mot creatie-mot-print" href={`${base}/projets/?categorie=print`} aria-label="Voir les projets Print">print</a>
-    <a class="creatie-mot creatie-mot-web" href={`${base}/projets/?categorie=web`} aria-label="Voir les projets Web">web</a>
-    <a class="creatie-mot creatie-mot-photo" href={`${base}/projets/?categorie=photographie`} aria-label="Voir les projets Photographie">photo</a>
-    <a class="creatie-mot creatie-mot-social" href={`${base}/projets/?selection=social`} aria-label="Voir la sélection Contenu social">contenu social</a>
     <aside class="qui-je-suis">
       <div class="profil-entete">
         <Image class="photo-cercle" src={portrait} alt="Portrait de Marie-Emilie Champion" width={280} format="webp" quality={86} loading="eager" draggable="false" />
@@ -84,16 +70,9 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
       </div>
     </aside>
     <div class="salamandre-centre" role="img" aria-label="Salamandre en pointillisme, symbole d'Ennaamex" style={`--salamandre:url('${salamandreOptimisee.src}')`}></div>
-    <nav class="dossiers-gauche onglets-droite" aria-label="Catégories de projets">
-      {dossiers.map((dossier) => (
-        <a class:list={['onglet-classeur', `onglet-${dossier.slug}`]} href={dossier.href} aria-label={`Voir ${dossier.label} : ${dossier.apercu.map((item) => item.titre).join(', ')}`}>
-          {dossier.apercu[0] && <Image class="onglet-couverture" src={dossier.apercu[0].image} alt="" width={260} format="webp" quality={84} loading="eager" draggable="false" style={`object-position:${dossier.apercu[0].cadrage ?? 'center'}`} />}
-          <span class="onglet-texte">
-            <span class="onglet-titre">{dossier.label}</span>
-            <span class:list={['cat-sticker', 'cat-petit', `cat-${dossier.slug}`]} aria-hidden="true">{dossier.compteur}</span>
-          </span>
-          <span class="onglet-fleche" aria-hidden="true">↗</span>
-        </a>
+    <nav class="dossiers-gauche gros-boutons-droite" aria-label="Catégories de projets">
+      {grosBoutons.map((bouton) => (
+        <a class:list={['cat-sticker', 'gros-bouton', `cat-${bouton.slug}`]} href={bouton.href} aria-label={bouton.aria}>{bouton.label}<span aria-hidden="true">↗</span></a>
       ))}
     </nav>
     <div class="creatie-bandeau" aria-hidden="true"><div class="creatie-bandeau-piste">{[0, 1].map(() => (<span class="creatie-bandeau-sequence">{bandeauSequence.map((mot) => (<span class="creatie-bandeau-item"><span class="creatie-bandeau-mot">{mot}</span><svg class="creatie-bandeau-etoile" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" /></svg></span>))}</span>))}</div></div>
