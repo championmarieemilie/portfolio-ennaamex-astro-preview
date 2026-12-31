@@ -426,26 +426,29 @@ html[data-theme="dark"] .mockup-manquant{background:#3a2d08;color:#f2d38a}
 
 /* Réalisations inspirées de Creatie, traduites dans l'identité Ennaamex :
    cartes sticker compactes, 3 par ligne, légère inclinaison alternée,
-   coins ronds, ombre franche décalée, un seul accent bordeaux.
+   coins ronds, sans ombre, un seul accent bordeaux.
+   Filtres restaurés dans leur présentation d'origine du site de base.
    Couvertures entières dans leur ratio d'origine, aucun rognage. */
 .page-rea{width:min(1120px,100%);margin:0 auto;padding:140px 48px 0}
 .rea-h1{font-family:"Clash Display","Sora",sans-serif;font-size:44px;font-weight:600;letter-spacing:-.035em;text-transform:uppercase;margin:0 0 24px}
-.rea-filtres{display:flex;flex-wrap:wrap;gap:2px 20px;margin:0 0 6px}
-.rea-filtres button{font-family:"Geist Mono",ui-monospace,monospace;font-size:13px;font-weight:500;letter-spacing:.04em;color:var(--gray);background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:7px 2px;cursor:pointer;transition:color .25s ease,border-color .25s ease}
-.rea-filtres button:hover{color:var(--ink)}
-.rea-filtres button.actif{color:var(--accent2);border-bottom-color:var(--accent2)}
-.rea-contextes,.rea-annees{margin-bottom:2px}
-.rea-annees{margin-bottom:40px}
+.rea-filtres{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.rea-filtres button{font-family:"Geist Mono",ui-monospace,monospace;font-size:13px;font-weight:500;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer;transition:background .3s ease,color .3s ease,border-color .3s ease,transform .3s ease}
+.rea-filtres button:hover{border-color:var(--ink);transform:translateY(-1px)}
+.rea-filtres button.actif{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.rea-contextes{margin-bottom:12px}
+.rea-contextes button,.rea-annees button{border-color:transparent;color:var(--gray);padding:6px 12px}
+.rea-contextes button.actif,.rea-annees button.actif{background:transparent;border-color:var(--accent);color:var(--accent)}
+.rea-annees{margin-bottom:44px}
 .rea-grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 26px;align-items:start}
-.rea-carte{display:block;min-width:0;padding:10px 10px 14px;background:var(--surface);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:18px;box-shadow:5px 6px 0 color-mix(in srgb,var(--accent2) 16%,transparent);transition:transform .35s cubic-bezier(.2,.8,.25,1),box-shadow .35s ease,border-color .35s ease}
+.rea-carte{display:block;min-width:0;padding:10px 10px 14px;background:var(--surface);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:18px;box-shadow:none;transition:transform .35s cubic-bezier(.2,.8,.25,1),border-color .35s ease}
 .rea-carte:nth-child(3n+1){transform:rotate(-.55deg)}
 .rea-carte:nth-child(3n+2){transform:rotate(.35deg) translateY(8px)}
 .rea-carte:nth-child(3n){transform:rotate(-.25deg)}
-.rea-carte:hover,.rea-carte:focus-visible{transform:rotate(0) translateY(-4px);border-color:color-mix(in srgb,var(--accent2) 45%,transparent);box-shadow:7px 9px 0 color-mix(in srgb,var(--accent) 22%,transparent)}
+.rea-carte:hover,.rea-carte:focus-visible{transform:rotate(0) translateY(-4px);border-color:color-mix(in srgb,var(--accent2) 45%,transparent);box-shadow:none}
 .rea-image{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:5/4;overflow:hidden;border-radius:12px;background:color-mix(in srgb,var(--accent2) 6%,var(--bg))}
 .rea-image img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .45s cubic-bezier(.2,.8,.25,1)}
 .rea-carte:hover .rea-image img,.rea-carte:focus-visible .rea-image img{transform:scale(1.018)}
-.rea-numero{position:absolute;top:9px;left:9px;padding:3px 7px;border-radius:99px;background:var(--bg);color:var(--accent2);font-family:"Geist Mono",ui-monospace,monospace;font-size:10px;font-weight:600;letter-spacing:.06em;box-shadow:2px 2px 0 color-mix(in srgb,var(--accent2) 22%,transparent);transform:rotate(-3deg)}
+.rea-numero{position:absolute;top:9px;left:9px;padding:3px 7px;border-radius:99px;background:var(--bg);color:var(--accent2);font-family:"Geist Mono",ui-monospace,monospace;font-size:10px;font-weight:600;letter-spacing:.06em;box-shadow:none;transform:rotate(-3deg)}
 .rea-bas{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px 4px 0}
 .rea-textes{min-width:0}
 .rea-titre{display:block;font-family:"Clash Display","Sora",sans-serif;font-size:18px;font-weight:600;line-height:1.12;letter-spacing:-.02em;margin:0 0 4px;transition:color .3s ease}
@@ -465,7 +468,7 @@ html[data-theme="dark"] .mockup-manquant{background:#3a2d08;color:#f2d38a}
  .page-rea{padding:110px 18px 0}.rea-h1{font-size:31px;margin-bottom:18px}
  .rea-annees{margin-bottom:32px}
  .rea-grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
- .rea-carte{padding:7px 7px 10px;border-radius:14px;box-shadow:4px 5px 0 color-mix(in srgb,var(--accent2) 16%,transparent)}
+ .rea-carte{padding:7px 7px 10px;border-radius:14px;box-shadow:none}
  .rea-image{border-radius:9px}
  .rea-numero{top:6px;left:6px;font-size:9px;padding:2px 6px}
  .rea-bas{gap:7px;padding:9px 2px 0}
