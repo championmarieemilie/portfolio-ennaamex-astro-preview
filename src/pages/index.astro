@@ -57,7 +57,8 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
 ---
 <Layout titre="Accueil" description="Portfolio d'Ennaamex (Marie-Emilie Champion), Brand Content Manager et graphiste. Alternance à Paris, rentrée 2027. Univers de marque reconnaissables, du packaging au contenu social.">
   <section class="ouverture croquis creatie-home apparait" aria-label="Accueil Ennaamex">
-    <p class="creatie-dispo"><span aria-hidden="true"></span> Alternance à Paris, rentrée 2027</p>
+   <div class="creatie-hero">
+    <a class="creatie-dispo" href={`${base}/contact/`} aria-label="Alternance à Paris, rentrée 2027, me contacter"><span aria-hidden="true"></span> Alternance à Paris, rentrée 2027</a>
     <h1 class="creatie-titre" aria-label="Des univers qu'on reconnaît">
       <span>Des univers</span>
       <span>qu'on</span>
@@ -103,7 +104,8 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
         </span>
       ))}
     </nav>
-    <p class="creatie-bandeau" aria-hidden="true"><span>Print ✦ Web ✦ Identité visuelle ✦ Photographie ✦ Contenu social ✦ Print ✦ Web ✦ Identité visuelle ✦ Photographie ✦ Contenu social ✦</span></p>
+    <div class="creatie-bandeau" aria-hidden="true"><div class="creatie-bandeau-piste"><span>Print ✦ Web ✦ Identité visuelle ✦ Photographie ✦ Contenu social ✦ Print ✦ Web ✦ Identité visuelle ✦ Photographie ✦ Contenu social ✦ Print ✦ Web ✦ Identité visuelle ✦ Photographie ✦ Contenu social ✦ Print ✦ Web ✦ Identité visuelle ✦ Photographie ✦ Contenu social ✦ </span><span>Print ✦ Web ✦ Identité visuelle ✦ Photographie ✦ Contenu social ✦ Print ✦ Web ✦ Identité visuelle ✦ Photographie ✦ Contenu social ✦ Print ✦ Web ✦ Identité visuelle ✦ Photographie ✦ Contenu social ✦ Print ✦ Web ✦ Identité visuelle ✦ Photographie ✦ Contenu social ✦ </span></div></div>
+   </div>
     <section class="projets-phares" id="projets-phares" aria-label="Projets phares">
       <div class="phares-entete">
         <p class="phares-surtitre">Sélection</p>
