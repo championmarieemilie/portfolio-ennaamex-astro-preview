@@ -1831,3 +1831,20 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
   .creatie-home .etiquettes-fil .gros-bouton:nth-of-type(3){transform:rotate(.8deg) translateY(-1px)}
   .creatie-home .etiquettes-fil .gros-bouton:nth-of-type(4){transform:rotate(-1.1deg) translateY(1px)}
 }
+
+
+/* Les etiquettes pendent de leur fil et oscillent doucement autour du point d’attache. */
+@keyframes balancement-etiquette{
+  0%,100%{rotate:-1.5deg}
+  50%{rotate:1.5deg}
+}
+.creatie-hero.sans-phrase .etiquettes-fil .gros-bouton{
+  transform-origin:50% calc(0px - var(--fil-hauteur,18px));
+  animation:balancement-etiquette 3.8s ease-in-out infinite;
+}
+.creatie-hero.sans-phrase .etiquettes-fil .gros-bouton:nth-of-type(2){animation-delay:-.9s}
+.creatie-hero.sans-phrase .etiquettes-fil .gros-bouton:nth-of-type(3){animation-delay:-1.8s}
+.creatie-hero.sans-phrase .etiquettes-fil .gros-bouton:nth-of-type(4){animation-delay:-2.7s}
+@media(prefers-reduced-motion:reduce){
+  .creatie-hero.sans-phrase .etiquettes-fil .gros-bouton{animation:none}
+}
