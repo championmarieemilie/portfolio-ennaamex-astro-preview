@@ -71,7 +71,7 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
       </div>
     </aside>
     <div class="salamandre-centre" role="img" aria-label="Salamandre en pointillisme, symbole d'Ennaamex" style={`--salamandre:url('${salamandreOptimisee.src}')`}></div>
-    <nav class="gros-boutons-droite etiquettes-fil" data-version="etiquettes-milieu-2312" style="position:relative;top:auto;right:auto;bottom:auto;left:auto;align-self:center;transform:none" aria-label="Catégories de projets">
+    <nav class="gros-boutons-droite etiquettes-fil" data-version="salamandre-fixe-0101" style="position:relative;top:auto;right:auto;bottom:auto;left:auto;align-self:center;transform:none" aria-label="Catégories de projets">
       {grosBoutons.map((bouton) => (
         <a class:list={['cat-sticker', 'gros-bouton', `cat-${bouton.slug}`]} href={bouton.href} aria-label={bouton.aria}><svg class="fil-couture" viewBox="0 0 160 460" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="fil-couture-ombre" d={bouton.fil} /><path class="fil-couture-point" d={bouton.fil} /><circle class="fil-couture-noeud" cx={bouton.noeud[0]} cy={bouton.noeud[1]} r="3.2" /></svg>{bouton.label}<span aria-hidden="true">↗</span></a>
       ))}
@@ -125,21 +125,6 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
     </section>
   </div>
   <script define:vars={{ pharesModale }}>
-    const salamandre = document.querySelector('.salamandre-centre');
-    if (salamandre && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const bouger = (event) => {
-        const cadre = salamandre.getBoundingClientRect();
-        salamandre.style.setProperty('--mx', `${event.clientX - cadre.left}px`);
-        salamandre.style.setProperty('--my', `${event.clientY - cadre.top}px`);
-        salamandre.classList.add('salamandre-active');
-      };
-      salamandre.addEventListener('pointermove', bouger);
-      salamandre.addEventListener('pointerdown', bouger);
-      salamandre.addEventListener('pointerleave', () => salamandre.classList.remove('salamandre-active'));
-      salamandre.addEventListener('pointerup', () => salamandre.classList.remove('salamandre-active'));
-      salamandre.addEventListener('pointercancel', () => salamandre.classList.remove('salamandre-active'));
-    }
-
     const modale = document.querySelector('[data-accueil-modale]');
     const fermerBouton = document.querySelector('[data-accueil-modale-fermer]');
     let declencheur = null;
