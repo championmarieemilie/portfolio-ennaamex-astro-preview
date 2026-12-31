@@ -986,3 +986,13 @@ body.modale-ouverte{overflow:hidden}
 @media(max-width:900px) and (max-height:760px){
  .creatie-home .salamandre-centre{height:21svh;min-height:150px}
 }
+
+/* Dossiers nettement remontés et espace du titre lisible.
+   Le bloc dossiers faisait environ 371px de haut à 900px d'écran :
+   centré à 50% + 44px, son bas descendait vers 680px, trop près
+   visuellement de la bande rouge. Centre ramené à 50% - 44px,
+   soit 88px plus haut, légèrement au dessus du centre du hero. */
+.creatie-titre{word-spacing:.14em}
+@media(min-width:901px){
+ .creatie-home .dossiers-gauche{top:calc(50% - 44px)}
+}
