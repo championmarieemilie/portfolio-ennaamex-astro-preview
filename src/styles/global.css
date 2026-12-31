@@ -849,13 +849,13 @@ body.modale-ouverte{overflow:hidden}
 }
 
 /* Corrections accueil 31 décembre au soir : bandeau boucle bord à bord
-   en bas du premier écran, pop alternance, curseur logo, dossiers remontés. */
+   en bas du premier écran, pop alternance, curseur étoile, dossiers remontés. */
 @media(hover:hover) and (pointer:fine){
- body{cursor:var(--curseur-logo)}
- a,button,[role="button"],label,.dossier-apple,.phare-carte,.creatie-dispo{cursor:var(--curseur-logo)!important}
+ body{cursor:var(--curseur-etoile)}
+ a,button,[role="button"],label,.dossier-apple,.phare-carte,.creatie-dispo{cursor:var(--curseur-etoile)!important}
  input,textarea,select,[contenteditable="true"]{cursor:text!important}
  p,h1,h2,h3,li,dt,dd,figcaption{cursor:text}
- .galerie-ouvrir,.projet-modale-visuel{cursor:var(--curseur-logo)!important}
+ .galerie-ouvrir,.projet-modale-visuel{cursor:var(--curseur-etoile)!important}
 }
 .ouverture.croquis.creatie-home{display:block;width:100vw;margin-left:calc(50% - 50vw);padding:0;overflow:visible}
 .creatie-hero{position:relative;display:grid;height:100svh;min-height:0;overflow:hidden}
