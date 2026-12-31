@@ -64,24 +64,6 @@ const dossiers = [
     <a class="phrase" href={`${base}/projets/`}>Sublimer vos idées à travers des univers uniques <span class="fleche" aria-hidden="true">→</span></a>
   </section>
   <script>
-    if (matchMedia('(hover: none)').matches) {
-      const dossiers = [...document.querySelectorAll('[data-dossier]')];
-      dossiers.forEach((dossier) => {
-        dossier.querySelector('a')?.addEventListener('click', (event) => {
-          if (!dossier.classList.contains('apercu-ouvert')) {
-            event.preventDefault();
-            dossiers.forEach((autre) => autre.classList.remove('apercu-ouvert'));
-            dossier.classList.add('apercu-ouvert');
-          }
-        });
-      });
-      document.addEventListener('click', (event) => {
-        if (!(event.target as HTMLElement).closest('[data-dossier]')) {
-          dossiers.forEach((dossier) => dossier.classList.remove('apercu-ouvert'));
-        }
-      });
-    }
-
     const salamandre = document.querySelector<HTMLElement>('.salamandre-centre');
     if (salamandre && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const bouger = (event: PointerEvent) => {

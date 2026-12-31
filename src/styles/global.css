@@ -650,3 +650,9 @@ body.modale-ouverte{overflow:hidden}
  .projet-modale-galerie{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
 }
 @media(prefers-reduced-motion:reduce){.projet-modale-fond,.projet-modale{transition:none}.projet-modale{transform:none}}
+
+/* Téléphone : aucun aperçu dossier au tap, navigation directe.
+   Le survol souris et le focus clavier restent actifs sur bureau. */
+@media(hover:none) and (pointer:coarse){
+ .apercu-projets{display:none!important}
+}
