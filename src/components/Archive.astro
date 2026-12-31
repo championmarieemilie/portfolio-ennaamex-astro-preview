@@ -1,69 +1,202 @@
 ---
+import { getImage } from 'astro:assets';
 import ProjectCard from './ProjectCard.astro';
-import { libellesCategories, type Projet } from '../lib/projets';
+import { categoriesLisible, libellesCategories, type Projet } from '../lib/projets';
 
 interface Props { projets: Projet[]; id: string }
 const { projets, id } = Astro.props;
-const categories = ['tous', 'print', 'web', 'video', 'photographie', 'playground', 'preferes'];
-const contextes = ['Tous', 'Personnel', 'Cours', 'Entreprise'];
-const annees = ['Toutes', '3e année', '2e année', '1re année', 'Personnel'];
+const categories = ['tous', 'print', 'web', 'photographie', 'entreprise', 'preferes'];
+const base = import.meta.env.BASE_URL;
+const projetsModale = await Promise.all(projets.map(async (projet) => {
+  const couverture = await getImage({ src: projet.data.couverture, width: 1400, format: 'webp', quality: 88 });
+  const visuels = await Promise.all(projet.data.visuels.map(async (visuel) => {
+    const image = await getImage({ src: visuel.image, width: 1000, format: 'webp', quality: 86 });
+    const plein = await getImage({ src: visuel.pleinEcran, width: 1800, format: 'webp', quality: 88 });
+    return { image: image.src, plein: plein.src, legende: visuel.legende };
+  }));
+  return {
+    slug: projet.data.slug,
+    titre: projet.data.titre,
+    description: projet.data.description,
+    categories: categoriesLisible(projet),
+    contexte: projet.data.contexte,
+    repere: projet.data.annee ?? 'Personnel',
+    couverture: couverture.src,
+    lien: `${base}/projets/${projet.data.slug}/`,
+    visuels,
+  };
+}));
 ---
 <div data-archive={id}>
   <div class="rea-filtres" role="group" aria-label="Filtrer par catégorie">
     {categories.map((categorie) => (
       <button type="button" data-cat={categorie} class={categorie === 'tous' ? 'actif' : undefined}>
-        {categorie === 'tous' ? 'Tous' : libellesCategories[categorie]}
+        {categorie === 'tous' ? 'Tous' : categorie === 'entreprise' ? 'Entreprise' : libellesCategories[categorie]}
       </button>
-    ))}
-  </div>
-  <div class="rea-filtres rea-contextes" role="group" aria-label="Filtrer par contexte">
-    {contextes.map((contexte) => (
-      <button type="button" data-ctx={contexte} class={contexte === 'Tous' ? 'actif' : undefined}>{contexte}</button>
-    ))}
-  </div>
-  <div class="rea-filtres rea-annees" role="group" aria-label="Filtrer par année ou personnel">
-    {annees.map((annee) => (
-      <button type="button" data-annee={annee} class={annee === 'Toutes' ? 'actif' : undefined}>{annee}</button>
     ))}
   </div>
   <div class="rea-grille">
     {projets.map((projet, index) => <ProjectCard projet={projet} index={index} />)}
   </div>
   <p class="rea-vide" data-vide hidden>Contenu à venir.</p>
+  <div class="projet-modale-fond" data-modale hidden>
+    <section class="projet-modale" role="dialog" aria-modal="true" aria-labelledby="projet-modale-titre">
+      <button class="projet-modale-fermer" type="button" data-modale-fermer aria-label="Fermer la fenêtre du projet">×</button>
+      <div class="projet-modale-image"><img data-modale-couverture draggable="false" alt="" /></div>
+      <div class="projet-modale-contenu">
+        <p class="projet-modale-meta" data-modale-meta></p>
+        <h2 id="projet-modale-titre" data-modale-titre></h2>
+        <p class="projet-modale-description" data-modale-description></p>
+        <dl class="projet-modale-infos">
+          <div><dt>Type de projet</dt><dd data-modale-categories></dd></div>
+          <div><dt>Contexte</dt><dd data-modale-contexte></dd></div>
+          <div><dt>Année</dt><dd data-modale-repere></dd></div>
+        </dl>
+        <div class="projet-modale-galerie" data-modale-galerie></div>
+        <a class="projet-modale-lien" data-modale-lien href="#">Ouvrir la page du projet</a>
+      </div>
+    </section>
+  </div>
+  <div class="visionneuse" data-modale-visionneuse hidden role="dialog" aria-modal="true" aria-label="Visionneuse image en grand">
+    <button class="visionneuse-fermer" type="button" data-modale-vision-fermer aria-label="Fermer la visionneuse">×</button>
+    <button class="visionneuse-nav visionneuse-prec" type="button" data-modale-vision-prec aria-label="Image précédente">‹</button>
+    <figure class="visionneuse-figure">
+      <img class="visionneuse-image" data-modale-vision-image draggable="false" alt="" />
+      <figcaption class="visionneuse-legende" data-modale-vision-legende></figcaption>
+    </figure>
+    <button class="visionneuse-nav visionneuse-suiv" type="button" data-modale-vision-suiv aria-label="Image suivante">›</button>
+  </div>
 </div>
-<script>
+<script define:vars={{ projetsModale }}>
   document.querySelectorAll('[data-archive]').forEach((archive) => {
     let categorie = 'tous';
-    let contexte = 'Tous';
-    let annee = 'Toutes';
-    const cartes = [...archive.querySelectorAll<HTMLElement>('[data-projet]')];
+    const cartes = [...archive.querySelectorAll('[data-projet]')];
     const vide = archive.querySelector('[data-vide]');
-    const grille = archive.querySelector<HTMLElement>('.rea-grille');
+    const grille = archive.querySelector('.rea-grille');
     const titre = document.querySelector('.rea-h1');
-    const titres: Record<string,string> = { tous: 'Réalisations', print: 'Print', web: 'Web', video: 'Vidéo', photographie: 'Photographie', playground: 'Playground', preferes: 'Préférés' };
+    const titres = { tous: 'Réalisations', print: 'Print', web: 'Web', photographie: 'Photographie', entreprise: 'Entreprise', preferes: 'Préférés' };
     const appliquer = () => {
       let visibles = 0;
       cartes.forEach((carte) => {
         const el = carte;
-        const okCategorie = categorie === 'tous' || el.dataset.categories?.split(' ').includes(categorie);
-        const okContexte = contexte === 'Tous' || el.dataset.contexte === contexte;
-        const okAnnee = annee === 'Toutes' || el.dataset.annee === annee;
-        const visible = Boolean(okCategorie && okContexte && okAnnee);
+        const visible = categorie === 'tous' || (categorie === 'entreprise' ? el.dataset.contexte === 'Entreprise' : el.dataset.categories?.split(' ').includes(categorie));
         el.style.display = visible ? '' : 'none';
         if (visible) visibles++;
       });
       if (grille) grille.style.display = visibles ? '' : 'none';
       vide?.toggleAttribute('hidden', visibles !== 0);
       if (titre) titre.textContent = titres[categorie] ?? 'Réalisations';
-      archive.querySelectorAll<HTMLElement>('[data-cat]').forEach((b) => b.classList.toggle('actif', b.dataset.cat === categorie));
-      archive.querySelectorAll<HTMLElement>('[data-ctx]').forEach((b) => b.classList.toggle('actif', b.dataset.ctx === contexte));
-      archive.querySelectorAll<HTMLElement>('[data-annee]').forEach((b) => b.classList.toggle('actif', b.dataset.annee === annee));
+      archive.querySelectorAll('[data-cat]').forEach((b) => b.classList.toggle('actif', b.dataset.cat === categorie));
     };
-    archive.querySelectorAll<HTMLElement>('[data-cat]').forEach((bouton) => bouton.addEventListener('click', () => { categorie = bouton.dataset.cat ?? 'tous'; appliquer(); }));
-    archive.querySelectorAll<HTMLElement>('[data-ctx]').forEach((bouton) => bouton.addEventListener('click', () => { contexte = bouton.dataset.ctx ?? 'Tous'; appliquer(); }));
-    archive.querySelectorAll<HTMLElement>('[data-annee]').forEach((bouton) => bouton.addEventListener('click', () => { annee = bouton.dataset.annee ?? 'Toutes'; appliquer(); }));
+    archive.querySelectorAll('[data-cat]').forEach((bouton) => bouton.addEventListener('click', () => { categorie = bouton.dataset.cat ?? 'tous'; appliquer(); }));
     const parametre = new URLSearchParams(location.search).get('categorie');
     if (parametre && titres[parametre]) categorie = parametre;
     appliquer();
+
+    // Fenêtre projet par dessus la grille, demande d'Ennaamex le 31 décembre 2026.
+    // Les URL directes des pages projet restent fonctionnelles.
+    const modale = archive.querySelector('[data-modale]');
+    const modaleFermer = archive.querySelector('[data-modale-fermer]');
+    const vision = archive.querySelector('[data-modale-visionneuse]');
+    const visionImage = archive.querySelector('[data-modale-vision-image]');
+    const visionLegende = archive.querySelector('[data-modale-vision-legende]');
+    let projetActuel = null;
+    let visionIndex = 0;
+    let declencheurModale = null;
+    let declencheurVision = null;
+    const texte = (selecteur, valeur) => { const el = archive.querySelector(selecteur); if (el) el.textContent = valeur; };
+    const ouvrirVision = (index, bouton) => {
+      if (!projetActuel || !vision || !visionImage || !visionLegende) return;
+      visionIndex = index;
+      declencheurVision = bouton;
+      const visuel = projetActuel.visuels[visionIndex];
+      visionImage.src = visuel.plein;
+      visionImage.alt = projetActuel.titre + ' : ' + visuel.legende;
+      visionLegende.textContent = projetActuel.titre + ' : ' + visuel.legende + (projetActuel.visuels.length > 1 ? '  ·  ' + (visionIndex + 1) + ' / ' + projetActuel.visuels.length : '');
+      vision.hidden = false;
+      requestAnimationFrame(() => vision.classList.add('visible'));
+      archive.querySelector('[data-modale-vision-fermer]')?.focus();
+    };
+    const fermerVision = () => {
+      if (!vision || vision.hidden) return;
+      vision.classList.remove('visible');
+      vision.hidden = true;
+      declencheurVision?.focus();
+    };
+    const naviguerVision = (sens) => {
+      if (!projetActuel) return;
+      ouvrirVision((visionIndex + sens + projetActuel.visuels.length) % projetActuel.visuels.length, declencheurVision);
+    };
+    const ouvrirModale = (slug, carte) => {
+      projetActuel = projetsModale.find((projet) => projet.slug === slug);
+      if (!projetActuel || !modale) return;
+      declencheurModale = carte;
+      const couverture = archive.querySelector('[data-modale-couverture]');
+      if (couverture) { couverture.src = projetActuel.couverture; couverture.alt = projetActuel.titre; }
+      texte('[data-modale-meta]', [projetActuel.categories, projetActuel.contexte, projetActuel.repere].filter(Boolean).join(' · '));
+      texte('[data-modale-titre]', projetActuel.titre);
+      texte('[data-modale-description]', projetActuel.description);
+      texte('[data-modale-categories]', projetActuel.categories);
+      texte('[data-modale-contexte]', projetActuel.contexte);
+      texte('[data-modale-repere]', projetActuel.repere);
+      const lien = archive.querySelector('[data-modale-lien]');
+      if (lien) lien.href = projetActuel.lien;
+      const galerie = archive.querySelector('[data-modale-galerie]');
+      if (galerie) {
+        galerie.replaceChildren(...projetActuel.visuels.map((visuel, index) => {
+          const figure = document.createElement('figure');
+          const bouton = document.createElement('button');
+          bouton.type = 'button';
+          bouton.className = 'projet-modale-visuel';
+          bouton.setAttribute('aria-label', 'Agrandir l’image : ' + visuel.legende);
+          const img = document.createElement('img');
+          img.src = visuel.image;
+          img.alt = projetActuel.titre + ' : ' + visuel.legende;
+          img.loading = 'lazy';
+          img.draggable = false;
+          const legende = document.createElement('figcaption');
+          legende.textContent = visuel.legende;
+          bouton.append(img);
+          bouton.addEventListener('click', () => ouvrirVision(index, bouton));
+          figure.append(bouton, legende);
+          return figure;
+        }));
+      }
+      modale.hidden = false;
+      document.body.classList.add('visionneuse-ouverte');
+      modale.querySelector('.projet-modale')?.scrollTo({ top: 0 });
+      requestAnimationFrame(() => modale.classList.add('visible'));
+      modaleFermer?.focus();
+    };
+    const fermerModale = () => {
+      if (!modale || modale.hidden) return;
+      fermerVision();
+      modale.classList.remove('visible');
+      modale.hidden = true;
+      document.body.classList.remove('visionneuse-ouverte');
+      declencheurModale?.focus();
+    };
+    cartes.forEach((carte) => carte.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      const slug = carte.dataset.slug;
+      if (!slug) return;
+      e.preventDefault();
+      ouvrirModale(slug, carte);
+    }));
+    modaleFermer?.addEventListener('click', fermerModale);
+    modale?.addEventListener('click', (e) => { if (e.target === modale) fermerModale(); });
+    archive.querySelector('[data-modale-vision-fermer]')?.addEventListener('click', fermerVision);
+    archive.querySelector('[data-modale-vision-prec]')?.addEventListener('click', () => naviguerVision(-1));
+    archive.querySelector('[data-modale-vision-suiv]')?.addEventListener('click', () => naviguerVision(1));
+    vision?.addEventListener('click', (e) => { if (e.target === vision || e.target.classList.contains('visionneuse-figure')) fermerVision(); });
+    addEventListener('keydown', (e) => {
+      if (vision && !vision.hidden) {
+        if (e.key === 'Escape') { e.preventDefault(); fermerVision(); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); naviguerVision(-1); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); naviguerVision(1); }
+        return;
+      }
+      if (modale && !modale.hidden && e.key === 'Escape') { e.preventDefault(); fermerModale(); }
+    });
   });
 </script>

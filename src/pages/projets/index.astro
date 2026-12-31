@@ -6,7 +6,7 @@ import { projetsParPreferences, tousLesProjets } from '../../lib/projets';
 const projets = projetsParPreferences(await tousLesProjets());
 ---
 
-<Layout titre="Réalisations" description="Réalisations d’Ennaamex : print, web, photographie et playground, projets de cours, personnels et en entreprise.">
+<Layout titre="Réalisations" description="Réalisations d’Ennaamex : print, web, photographie et entreprise, projets de cours, personnels et en entreprise.">
   <section class="page-rea">
     <h1 class="rea-h1 apparait">Réalisations</h1>
     <Archive projets={projets} id="projets" />

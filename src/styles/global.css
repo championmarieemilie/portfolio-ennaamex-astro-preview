@@ -431,7 +431,7 @@ html[data-theme="dark"] .mockup-manquant{background:#3a2d08;color:#f2d38a}
    Couvertures entières dans leur ratio d'origine, aucun rognage. */
 .page-rea{width:min(1120px,100%);margin:0 auto;padding:140px 48px 0}
 .rea-h1{font-family:"Clash Display","Sora",sans-serif;font-size:44px;font-weight:600;letter-spacing:-.035em;text-transform:uppercase;margin:0 0 24px}
-.rea-filtres{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.rea-filtres{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 44px}
 .rea-filtres button{font-family:"Geist Mono",ui-monospace,monospace;font-size:13px;font-weight:500;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer;transition:background .3s ease,color .3s ease,border-color .3s ease,transform .3s ease}
 .rea-filtres button:hover{border-color:var(--ink);transform:translateY(-1px)}
 .rea-filtres button.actif{background:var(--ink);border-color:var(--ink);color:var(--bg)}
@@ -615,3 +615,41 @@ body,p,.intro,.soustitre,.texte p,.carte p,.contexte-carte p,.qui-je-suis .role,
  .salamandre-centre{transition:filter .35s ease}
  .salamandre-centre:hover{animation:none;transform:none}
 }
+
+/* Fenêtre projet par dessus la grille, demande d'Ennaamex le 31 décembre 2026.
+   Plus grande qu'une carte, fond assombri, sans ombre, défilement interne. */
+.projet-modale-fond{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:28px;background:rgba(18,18,18,.68);opacity:0;transition:opacity .3s ease}
+.projet-modale-fond[hidden]{display:none}
+.projet-modale-fond.visible{opacity:1}
+.projet-modale{position:relative;width:min(980px,100%);max-height:calc(100svh - 56px);overflow-y:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:none;transform:translateY(14px) scale(.985);transition:transform .35s cubic-bezier(.2,.8,.25,1)}
+.projet-modale-fond.visible .projet-modale{transform:none}
+.projet-modale-fermer{position:sticky;top:14px;float:right;z-index:3;width:46px;height:46px;margin:14px 14px -60px 0;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--ink);font-size:28px;line-height:1;cursor:pointer;box-shadow:none}
+.projet-modale-fermer:hover{border-color:var(--accent2);color:var(--accent2)}
+.projet-modale-image{display:grid;place-items:center;background:var(--surface);border-bottom:1px solid var(--line)}
+.projet-modale-image img{display:block;width:100%;max-height:58svh;object-fit:contain}
+.projet-modale-contenu{padding:30px 38px 38px}
+.projet-modale-meta{font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--gray);margin:0 0 10px}
+.projet-modale-contenu h2{font-size:40px;line-height:1.05;margin:0 0 16px}
+.projet-modale-description{font-size:17px;line-height:1.65;max-width:720px;margin:0}
+.projet-modale-infos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:28px 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.projet-modale-infos dt{font-family:"Geist Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--gray);margin-bottom:6px}
+.projet-modale-infos dd{font-size:16px;font-weight:600;margin:0}
+.projet-modale-galerie{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px;align-items:start}
+.projet-modale-galerie figure{margin:0;min-width:0}
+.projet-modale-visuel{display:grid;place-items:center;width:100%;aspect-ratio:4/3;padding:0;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:14px;cursor:zoom-in;box-shadow:none}
+.projet-modale-visuel img{display:block;width:100%;height:100%;object-fit:contain}
+.projet-modale-galerie figcaption{font-size:13px;color:var(--gray);margin-top:8px}
+.projet-modale-lien{display:inline-flex;align-items:center;min-height:44px;margin-top:30px;padding:10px 18px;border:1.5px solid var(--accent2);border-radius:99px;color:var(--accent2);font-family:"Geist Mono",ui-monospace,monospace;font-size:14px;font-weight:600}
+.projet-modale-lien:hover{background:var(--accent2);color:var(--bg)}
+[data-modale-visionneuse]{z-index:130}
+@media(max-width:700px){
+ .projet-modale-fond{padding:0}
+ .projet-modale{width:100%;max-height:100svh;height:100svh;border:0;border-radius:0}
+ .projet-modale-image img{max-height:46svh}
+ .projet-modale-contenu{padding:24px 20px 34px}
+ .projet-modale-contenu h2{font-size:31px}
+ .projet-modale-description{font-size:16px}
+ .projet-modale-infos{grid-template-columns:1fr;gap:14px}
+ .projet-modale-galerie{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+}
+@media(prefers-reduced-motion:reduce){.projet-modale-fond,.projet-modale{transition:none}.projet-modale{transform:none}}
