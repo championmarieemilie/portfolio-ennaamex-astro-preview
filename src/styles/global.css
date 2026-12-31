@@ -599,22 +599,14 @@ body,p,.intro,.soustitre,.texte p,.carte p,.contexte-carte p,.qui-je-suis .role,
 .etude-visuels-titre{border-top:1px solid var(--line);margin-top:44px;padding-top:30px}
 @media(max-width:640px){.etude-section h2,.etude-visuels-titre{font-size:25px}.etude-texte{font-size:16px}}
 
-/* Salamandre : effet local intense autour du curseur, demande d'Ennaamex
+/* Salamandre : effet local statique autour du curseur, demande d'Ennaamex
    le 31 décembre 2026. Le reste de l'image reste fixe et centré.
-   Une copie pointillée est masquée en cercle sous la souris, agrandie
-   et ondulée, puis disparaît en fondu quand la souris part. */
+   Une copie pointillée est masquée en cercle sous la souris et agrandie
+   sans ondulation ni mouvement, puis disparaît en fondu quand la souris part. */
 .salamandre-centre{position:relative;--mx:50%;--my:50%}
-.salamandre-centre::after{content:"";position:absolute;inset:0;background-image:var(--salamandre);background-size:contain;background-position:center;background-repeat:no-repeat;opacity:0;pointer-events:none;transform-origin:var(--mx) var(--my);-webkit-mask-image:radial-gradient(circle 150px at var(--mx) var(--my),#000 0 52%,rgba(0,0,0,.72) 68%,transparent 100%);mask-image:radial-gradient(circle 150px at var(--mx) var(--my),#000 0 52%,rgba(0,0,0,.72) 68%,transparent 100%);transition:opacity .35s ease}
-@media(hover:hover) and (pointer:fine){
- .salamandre-centre.salamandre-active::after{opacity:1;animation:salamandre-locale .9s ease-in-out infinite alternate}
-}
-@media(hover:none){
- .salamandre-centre.salamandre-active::after{opacity:1;animation:salamandre-locale .9s ease-in-out infinite alternate}
-}
-@keyframes salamandre-locale{
- from{transform:scale(1.1) rotate(-1.6deg) translate3d(-5px,3px,0)}
- to{transform:scale(1.18) rotate(1.6deg) translate3d(5px,-5px,0)}
-}
+.salamandre-centre::after{content:"";position:absolute;inset:0;background-image:var(--salamandre);background-size:contain;background-position:center;background-repeat:no-repeat;opacity:0;pointer-events:none;transform:scale(1.14);transform-origin:var(--mx) var(--my);-webkit-mask-image:radial-gradient(circle 150px at var(--mx) var(--my),#000 0 52%,rgba(0,0,0,.72) 68%,transparent 100%);mask-image:radial-gradient(circle 150px at var(--mx) var(--my),#000 0 52%,rgba(0,0,0,.72) 68%,transparent 100%);transition:opacity .35s ease}
+:root[data-theme="dark"] .salamandre-centre::after{filter:invert(1) brightness(1.05)}
+.salamandre-centre.salamandre-active::after{opacity:1}
 @media(prefers-reduced-motion:reduce){
  .salamandre-centre::after{display:none}
 }
