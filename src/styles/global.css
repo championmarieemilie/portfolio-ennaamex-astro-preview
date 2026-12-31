@@ -1870,3 +1870,38 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
     transform:translateX(-50%) rotate(2deg);pointer-events:none;
   }
 }
+
+/* Correction 31 decembre 23h09, capture Ennaamex.
+   Cause reelle : les anciennes regles absolues laissaient top:50%
+   sur le bloc devenu relatif, donc il descendait d une demi hauteur
+   d ecran et passait sous la bande rouge. Ici top et right sont
+   annules, le bloc est franchement en haut a droite, compact, et
+   chaque fil couture part exactement sous le menu, a 90 px. */
+@media(min-width:901px){
+  .ouverture.croquis.creatie-home .creatie-hero.sans-phrase{
+    --etiquettes-haut:clamp(158px,calc(88px + 12svh),204px);
+  }
+  .ouverture.croquis.creatie-home .creatie-hero.sans-phrase > .etiquettes-fil{
+    position:relative;top:auto;right:auto;left:auto;bottom:auto;
+    grid-column:3;grid-row:1;align-self:start;justify-self:end;
+    display:flex;flex-direction:column;width:212px;gap:12px;
+    margin:calc(var(--etiquettes-haut) - 92px) 0 0;padding:0;transform:none;
+  }
+  .ouverture.croquis.creatie-home .etiquettes-fil .gros-bouton{
+    position:relative;top:auto;right:auto;left:auto;bottom:auto;
+    box-sizing:border-box;width:100%;min-height:48px;margin:0;
+    padding:12px 18px;font-size:16px;line-height:1;
+  }
+  .ouverture.croquis.creatie-home .etiquettes-fil .fil-couture{
+    position:absolute;z-index:-1;left:50%;bottom:calc(100% - 3px);
+    width:170px;height:var(--fil-hauteur);margin-left:-85px;
+    overflow:visible;pointer-events:none;
+  }
+  .ouverture.croquis.creatie-home .etiquettes-fil .gros-bouton:nth-of-type(1){--fil-hauteur:calc(var(--etiquettes-haut) - 87px)}
+  .ouverture.croquis.creatie-home .etiquettes-fil .gros-bouton:nth-of-type(2){--fil-hauteur:calc(var(--etiquettes-haut) - 27px)}
+  .ouverture.croquis.creatie-home .etiquettes-fil .gros-bouton:nth-of-type(3){--fil-hauteur:calc(var(--etiquettes-haut) + 33px)}
+  .ouverture.croquis.creatie-home .etiquettes-fil .gros-bouton:nth-of-type(4){--fil-hauteur:calc(var(--etiquettes-haut) + 93px)}
+}
+@media(max-width:900px){
+  .creatie-hero.sans-phrase .etiquettes-fil{top:auto;right:auto;left:auto;bottom:auto;transform:none}
+}
