@@ -1,42 +1,87 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import { tousLesProjets } from '../lib/projets';
+import { categoriesLisible, tousLesProjets } from '../lib/projets';
 import salamandre from '../assets/images/salamandre.webp';
 import portrait from '../assets/images/portrait.webp';
 
 const base = import.meta.env.BASE_URL;
 const projets = await tousLesProjets();
+const parSlug = (slug: string) => projets.find((projet) => projet.data.slug === slug);
 const apercuCategorie = (categorie: string) =>
   projets
     .filter((projet) => projet.data.categories.includes(categorie as never))
     .slice(0, 3)
     .map((projet) => ({ titre: projet.data.titre, image: projet.data.couverture, cadrage: projet.data.couvertureCadrage }));
-const parSlug = (slug: string) => projets.find((projet) => projet.data.slug === slug);
-const epine = parSlug('epine-lyra');
-const saintGervais = parSlug('saint-gervais-mont-blanc');
+const apercuSlugs = (slugs: string[]) =>
+  slugs.flatMap((slug) => {
+    const projet = parSlug(slug);
+    return projet ? [{ titre: projet.data.titre, image: projet.data.couverture, cadrage: projet.data.couvertureCadrage }] : [];
+  });
 const salamandreOptimisee = await getImage({ src: salamandre, width: 1200, format: 'webp', quality: 88 });
 const dossiers = [
   { label: 'Web', href: `${base}/projets/?categorie=web`, apercu: apercuCategorie('web') },
   { label: 'Print', href: `${base}/projets/?categorie=print`, apercu: apercuCategorie('print') },
-  {
-    label: 'Identité visuelle',
-    href: `${base}/a-propos/`,
-    apercu: [
-      { titre: 'Salamandre pointillée', image: salamandre, cadrage: 'center' },
-      ...(epine ? [{ titre: epine.data.titre, image: epine.data.couverture, cadrage: epine.data.couvertureCadrage }] : []),
-      ...(saintGervais ? [{ titre: saintGervais.data.titre, image: saintGervais.data.couverture, cadrage: saintGervais.data.couvertureCadrage }] : []),
-    ],
-  },
+  { label: 'Identité visuelle', href: `${base}/projets/?selection=identite`, apercu: apercuSlugs(['rega', 'ombruk-studio', 'mama-shelter']) },
 ];
+const preuves: Record<string, string> = {
+  'epine-lyra': 'Une artiste reconnaissable avant même de lire son nom.',
+  'saint-gervais-mont-blanc': 'Sortir du packaging clinique, faire exister la montagne dès le rayon.',
+  'ombruk-studio': 'Donner une ligne éditoriale claire à des meubles anciens restaurés à la main.',
+  rega: 'Créer une exposition qui se regarde comme un univers.',
+};
+const phares = ['epine-lyra', 'saint-gervais-mont-blanc', 'ombruk-studio', 'rega']
+  .flatMap((slug) => {
+    const projet = parSlug(slug);
+    return projet ? [{ projet, preuve: preuves[slug] }] : [];
+  });
+const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => {
+  const couverture = await getImage({ src: projet.data.couverture, width: 1400, format: 'webp', quality: 88 });
+  const visuels = await Promise.all(projet.data.visuels.map(async (visuel) => {
+    const image = await getImage({ src: visuel.image, width: 900, format: 'webp', quality: 86 });
+    return { image: image.src, legende: visuel.legende };
+  }));
+  return {
+    slug: projet.data.slug,
+    titre: projet.data.titre,
+    description: projet.data.description,
+    preuve,
+    categories: categoriesLisible(projet),
+    contexte: projet.data.contexte,
+    repere: projet.data.annee ?? 'Personnel',
+    couverture: couverture.src,
+    lien: `${base}/projets/${projet.data.slug}/`,
+    visuels,
+  };
+}));
 ---
-<Layout titre="Accueil" description="Portfolio d'Ennaamex (Marie-Emilie Champion), Brand Content Manager et graphiste. Univers print, web et photographie, vidéos courtes pensées pour les réseaux sociaux. Projets personnels, de cours et en entreprise.">
+<Layout titre="Accueil" description="Portfolio d'Ennaamex (Marie-Emilie Champion), Brand Content Manager et graphiste. Alternance à Paris, rentrée 2027. Univers de marque reconnaissables, du packaging au contenu social.">
   <section class="ouverture croquis apparait" aria-label="Accueil Ennaamex">
+    <aside class="qui-je-suis">
+      <div class="profil-entete">
+        <Image class="photo-cercle" src={portrait} alt="Portrait de Marie-Emilie Champion" width={280} format="webp" quality={86} loading="eager" draggable="false" />
+        <div>
+          <p class="nom">Marie-Emilie Champion</p>
+          <p class="role">Brand Content Manager et graphiste</p>
+        </div>
+      </div>
+      <p class="presentation">Je crée des univers de marque qui se reconnaissent avant même de lire le nom, du packaging au contenu social.</p>
+      <p class="presentation">Print, web, photographie et vidéos courtes pour les réseaux, avec un regard stratégique sur la création et la diffusion.<br />Annecy, bientôt Paris.</p>
+      <p class="disponibilite">Alternance à Paris, rentrée 2027<br /><span>Brand content, graphisme, print et web</span></p>
+      <div class="actions-accueil">
+        <a class="phrase" href="#projets-phares">Voir les projets phares <span class="fleche" aria-hidden="true">→</span></a>
+        <a class="lien-contact-accueil" href={`${base}/contact/`}>Contact</a>
+      </div>
+    </aside>
+    <div class="salamandre-centre" role="img" aria-label="Salamandre en pointillisme, symbole d'Ennaamex" style={`--salamandre:url('${salamandreOptimisee.src}')`}></div>
     <nav class="dossiers-gauche" aria-label="Dossiers projets">
       {dossiers.map((dossier) => (
         <span class="dossier-wrap" data-dossier>
           <a class="dossier-apple" href={dossier.href} aria-label={`Ouvrir ${dossier.label} : ${dossier.apercu.map((item) => item.titre).join(', ')}`} aria-haspopup="true">
-            <span class="folder-icon" aria-hidden="true"><span class="folder-tab"></span><span class="folder-body"></span></span>
+            <span class="folder-icon" aria-hidden="true">
+              {dossier.apercu[0] && <Image class="dossier-couverture" src={dossier.apercu[0].image} alt="" width={180} format="webp" quality={84} loading="eager" draggable="false" style={`object-position:${dossier.apercu[0].cadrage ?? 'center'}`} />}
+              <span class="folder-tab"></span><span class="folder-body"></span>
+            </span>
             <span class="folder-label">{dossier.label}</span>
           </a>
           <span class="apercu-projets" aria-hidden="true">
@@ -49,24 +94,49 @@ const dossiers = [
         </span>
       ))}
     </nav>
-    <div class="salamandre-centre" role="img" aria-label="Salamandre en pointillisme, symbole d'Ennaamex" style={`--salamandre:url('${salamandreOptimisee.src}')`}></div>
-    <aside class="qui-je-suis">
-      <div class="profil-entete">
-        <Image class="photo-cercle" src={portrait} alt="Portrait de Marie-Emilie Champion" width={280} format="webp" quality={86} loading="eager" draggable="false" />
-        <div>
-          <p class="nom">Marie-Emilie Champion</p>
-          <p class="role">Brand Content Manager et graphiste</p>
-        </div>
+    <section class="projets-phares" id="projets-phares" aria-label="Projets phares">
+      <div class="phares-entete">
+        <h2>Projets phares</h2>
+        <a href={`${base}/projets/`}>Toutes les réalisations</a>
       </div>
-      <p class="presentation">Je suis Brand Content Manager et graphiste. Je crée des univers print, web et photographie, ainsi que des vidéos courtes pensées pour les réseaux sociaux. Mon terrain, ce sont les contenus qui vivent sur les plateformes, à travers des projets personnels, de cours et en entreprise.</p>
-      <p class="presentation">J’apporte aussi un regard stratégique sur la création et la diffusion de contenus.<br />Annecy, bientôt Paris.</p>
-    </aside>
-    <a class="phrase" href={`${base}/projets/`}>Sublimer vos idées à travers des univers uniques <span class="fleche" aria-hidden="true">→</span></a>
+      <div class="phares-grille">
+        {phares.map(({ projet, preuve }) => (
+          <a class="phare-carte" href={`${base}/projets/${projet.data.slug}/`} data-phare={projet.data.slug} aria-label={`Ouvrir le projet phare ${projet.data.titre}`}>
+            <span class="phare-image">
+              <Image src={projet.data.couverture} alt={projet.data.titre} width={640} format="webp" quality={86} loading="eager" draggable="false" style={`object-position:${projet.data.couvertureCadrage ?? 'center'}`} />
+            </span>
+            <span class="phare-texte">
+              <span class="phare-titre">{projet.data.titre}</span>
+              <span class="phare-preuve">{preuve}</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
   </section>
-  <script>
-    const salamandre = document.querySelector<HTMLElement>('.salamandre-centre');
+  <div class="projet-modale-fond" data-accueil-modale hidden>
+    <section class="projet-modale" role="dialog" aria-modal="true" aria-labelledby="accueil-modale-titre">
+      <button class="projet-modale-fermer" type="button" data-accueil-modale-fermer aria-label="Fermer la fenêtre du projet">×</button>
+      <div class="projet-modale-image"><img data-accueil-modale-couverture draggable="false" alt="" /></div>
+      <div class="projet-modale-contenu">
+        <p class="projet-modale-meta" data-accueil-modale-meta></p>
+        <h2 id="accueil-modale-titre" data-accueil-modale-titre></h2>
+        <p class="projet-modale-preuve" data-accueil-modale-preuve></p>
+        <p class="projet-modale-description" data-accueil-modale-description></p>
+        <dl class="projet-modale-infos">
+          <div><dt>Type de projet</dt><dd data-accueil-modale-categories></dd></div>
+          <div><dt>Contexte</dt><dd data-accueil-modale-contexte></dd></div>
+          <div><dt>Année</dt><dd data-accueil-modale-repere></dd></div>
+        </dl>
+        <div class="projet-modale-galerie" data-accueil-modale-galerie></div>
+        <a class="projet-modale-lien" data-accueil-modale-lien href="#">Ouvrir la page du projet</a>
+      </div>
+    </section>
+  </div>
+  <script define:vars={{ pharesModale }}>
+    const salamandre = document.querySelector('.salamandre-centre');
     if (salamandre && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const bouger = (event: PointerEvent) => {
+      const bouger = (event) => {
         const cadre = salamandre.getBoundingClientRect();
         salamandre.style.setProperty('--mx', `${event.clientX - cadre.left}px`);
         salamandre.style.setProperty('--my', `${event.clientY - cadre.top}px`);
@@ -78,5 +148,66 @@ const dossiers = [
       salamandre.addEventListener('pointerup', () => salamandre.classList.remove('salamandre-active'));
       salamandre.addEventListener('pointercancel', () => salamandre.classList.remove('salamandre-active'));
     }
+
+    const modale = document.querySelector('[data-accueil-modale]');
+    const fermerBouton = document.querySelector('[data-accueil-modale-fermer]');
+    let declencheur = null;
+    const texte = (selecteur, valeur) => { const el = document.querySelector(selecteur); if (el) el.textContent = valeur; };
+    const fermer = () => {
+      if (!modale || modale.hidden) return;
+      modale.classList.remove('visible');
+      modale.hidden = true;
+      document.body.classList.remove('visionneuse-ouverte', 'modale-ouverte');
+      declencheur?.focus();
+    };
+    const ouvrir = (slug, carte) => {
+      const projet = pharesModale.find((item) => item.slug === slug);
+      if (!projet || !modale) return;
+      declencheur = carte;
+      const couverture = document.querySelector('[data-accueil-modale-couverture]');
+      if (couverture) { couverture.src = projet.couverture; couverture.alt = projet.titre; }
+      texte('[data-accueil-modale-meta]', [projet.categories, projet.contexte, projet.repere].filter(Boolean).join(' · '));
+      texte('[data-accueil-modale-titre]', projet.titre);
+      texte('[data-accueil-modale-preuve]', projet.preuve);
+      texte('[data-accueil-modale-description]', projet.description);
+      texte('[data-accueil-modale-categories]', projet.categories);
+      texte('[data-accueil-modale-contexte]', projet.contexte);
+      texte('[data-accueil-modale-repere]', projet.repere);
+      const lien = document.querySelector('[data-accueil-modale-lien]');
+      if (lien) lien.href = projet.lien;
+      const galerie = document.querySelector('[data-accueil-modale-galerie]');
+      if (galerie) {
+        galerie.replaceChildren(...projet.visuels.map((visuel) => {
+          const figure = document.createElement('figure');
+          const cadre = document.createElement('span');
+          cadre.className = 'projet-modale-visuel projet-modale-visuel-statique';
+          const img = document.createElement('img');
+          img.src = visuel.image;
+          img.alt = projet.titre + ' : ' + visuel.legende;
+          img.loading = 'lazy';
+          img.draggable = false;
+          const legende = document.createElement('figcaption');
+          legende.textContent = visuel.legende;
+          cadre.append(img);
+          figure.append(cadre, legende);
+          return figure;
+        }));
+      }
+      modale.hidden = false;
+      document.body.classList.add('visionneuse-ouverte', 'modale-ouverte');
+      modale.querySelector('.projet-modale')?.scrollTo({ top: 0 });
+      requestAnimationFrame(() => modale.classList.add('visible'));
+      fermerBouton?.focus();
+    };
+    document.querySelectorAll('[data-phare]').forEach((carte) => carte.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      ouvrir(carte.dataset.phare, carte);
+    }));
+    fermerBouton?.addEventListener('click', fermer);
+    modale?.addEventListener('click', (event) => { if (event.target === modale) fermer(); });
+    addEventListener('keydown', (event) => {
+      if (modale && !modale.hidden && event.key === 'Escape') { event.preventDefault(); fermer(); }
+    });
   </script>
 </Layout>
