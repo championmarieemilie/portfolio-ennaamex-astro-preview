@@ -4,7 +4,7 @@ import { type Projet } from '../lib/projets';
 
 interface Props { projet: Projet; index?: number }
 const { projet, index = 0 } = Astro.props;
-const { titre, slug, contexte, annee, couverture, categories } = projet.data;
+const { titre, slug, contexte, annee, couverture, couvertureCadrage, categories } = projet.data;
 const categoriesAffichees = categories.filter((c) => c !== 'preferes');
 const repere = annee ?? 'Personnel';
 const numero = String(index + 1).padStart(2, '0');
@@ -20,7 +20,7 @@ const numero = String(index + 1).padStart(2, '0');
   data-annee={annee ?? (contexte === 'Personnel' ? 'Personnel' : '')}
 >
   <span class="rea-image">
-    <Image src={couverture} alt={titre} width={900} format="webp" quality={86} loading="lazy" draggable="false" />
+    <Image src={couverture} alt={titre} width={900} format="webp" quality={86} loading="lazy" draggable="false" style={`object-position:${couvertureCadrage ?? 'center'}`} />
     <span class="rea-numero" aria-hidden="true">{numero}</span>
   </span>
   <span class="rea-bas">

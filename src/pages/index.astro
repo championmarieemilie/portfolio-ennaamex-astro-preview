@@ -14,7 +14,7 @@ const bandeauSequence = [...bandeauMots, ...bandeauMots, ...bandeauMots, ...band
 const grosBoutons = [
   { slug: 'photographie', label: 'photo', href: `${base}/projets/?categorie=photographie`, aria: 'Voir les projets Photographie' },
   { slug: 'print', label: 'print', href: `${base}/projets/?categorie=print`, aria: 'Voir les projets Print' },
-  { slug: 'social', label: 'contenu social', href: `${base}/projets/?selection=social`, aria: 'Voir la sélection Contenu social' },
+  { slug: 'social', label: 'contenu social', href: `${base}/projets/?categorie=social`, aria: 'Voir les projets Contenu social' },
   { slug: 'web', label: 'web', href: `${base}/projets/?categorie=web`, aria: 'Voir les projets Web' },
 ];
 const preuves: Record<string, string> = {
@@ -44,6 +44,7 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
     contexte: projet.data.contexte,
     repere: projet.data.annee ?? 'Personnel',
     couverture: couverture.src,
+    couvertureCadrage: projet.data.couvertureCadrage ?? 'center',
     lien: `${base}/projets/${projet.data.slug}/`,
     visuels,
   };
@@ -79,7 +80,6 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
    </div>
     <section class="projets-phares" id="projets-phares" aria-label="Projets phares">
       <div class="phares-entete">
-        <p class="phares-surtitre">Sélection</p>
         <h2>Des projets<br />qui racontent</h2>
         <a href={`${base}/projets/`}>Tout voir ↗</a>
       </div>
@@ -156,7 +156,7 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
       if (!projet || !modale) return;
       declencheur = carte;
       const couverture = document.querySelector('[data-accueil-modale-couverture]');
-      if (couverture) { couverture.src = projet.couverture; couverture.alt = projet.titre; }
+      if (couverture) { couverture.src = projet.couverture; couverture.alt = projet.titre; couverture.style.objectPosition = projet.couvertureCadrage; }
       texte('[data-accueil-modale-meta]', [projet.categories, projet.contexte, projet.repere].filter(Boolean).join(' · '));
       texte('[data-accueil-modale-titre]', projet.titre);
       texte('[data-accueil-modale-preuve]', projet.preuve);
@@ -213,16 +213,15 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
     let pupilleX = 0;
     let pupilleY = 0;
     let yeuxActifs = false;
+    if (yeux) document.body.appendChild(yeux);
     const majYeux = () => {
       if (!yeux || !bandeau || !pointeurFin.matches) return;
-      const sousBandeau = dernierY > bandeau.getBoundingClientRect().bottom;
-      const cible = document.elementFromPoint(dernierX, dernierY);
-      const zoneTexte = cible instanceof Element && Boolean(cible.closest('p,h1,h2,h3,li,dt,dd,figcaption,input,textarea,select,[contenteditable="true"]')) && !cible.closest('a,button');
+      const basBandeauDocument = bandeau.getBoundingClientRect().bottom + window.scrollY;
+      const sousBandeau = window.scrollY + dernierY > basBandeauDocument;
       yeuxActifs = sousBandeau;
       yeux.classList.toggle('visible', yeuxActifs);
-      yeux.classList.toggle('zone-texte', zoneTexte);
       document.body.classList.toggle('curseur-yeux-actif', yeuxActifs);
-      yeux.style.transform = `translate(${dernierX}px, ${dernierY}px) translate(-50%, ${zoneTexte ? '-135%' : '-50%'}) scale(${yeuxActifs ? 1 : 0.72})`;
+      yeux.style.transform = `translate3d(${dernierX}px, ${dernierY}px, 0) translate(-50%, -50%) scale(${yeuxActifs ? 1 : 0.72})`;
     };
     const animerPupilles = () => {
       pupilleX += (cibleX - pupilleX) * 0.18;
@@ -246,6 +245,7 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
         majYeux();
       }, { passive: true });
       addEventListener('scroll', majYeux, { passive: true });
+      addEventListener('resize', majYeux, { passive: true });
       document.addEventListener('pointerleave', () => {
         yeuxActifs = false;
         yeux.classList.remove('visible');
