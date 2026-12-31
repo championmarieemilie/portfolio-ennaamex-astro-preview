@@ -1610,3 +1610,42 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
 @media(max-width:700px){
  .projet-modale-image img{height:min(46svh,430px)}
 }
+
+/* Remise au propre du premier ecran, 31 decembre 20h29.
+   Cause : le parent gardait une hauteur fixe de 100svh pendant que
+   le hero faisait aussi 100svh et que les projets vivaient dans le
+   meme parent. Les anciennes regles empilees faisaient dependre la
+   place reelle de l ordre de cascade. Ici le parent suit son contenu,
+   le hero vaut exactement un ecran, et chaque bloc a sa case. */
+.ouverture.croquis.creatie-home{display:block;width:100%;height:auto;min-height:0;margin:0;padding:0;overflow:visible;opacity:1;transform:none;animation:none}
+.creatie-hero.sans-phrase{position:relative;height:100svh;min-height:0;overflow:hidden}
+.creatie-home .projets-phares{position:relative}
+@media(min-width:901px){
+ .creatie-hero.sans-phrase{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;column-gap:clamp(22px,3vw,48px);row-gap:0;padding:92px clamp(34px,4.5vw,64px) 0}
+ .creatie-hero.sans-phrase .qui-je-suis{grid-column:1;grid-row:1;align-self:center;justify-self:start;width:min(400px,100%);margin:0;padding:0;transform:none}
+ .creatie-hero.sans-phrase .salamandre-centre{grid-column:2;grid-row:1;align-self:stretch;justify-self:center;width:100%;height:auto;min-height:0;margin:0;background-size:contain;background-position:center center}
+ .creatie-hero.sans-phrase .salamandre-centre::after{background-size:contain;background-position:center center}
+ .creatie-hero.sans-phrase .gros-boutons-droite{position:static;grid-column:3;grid-row:1;align-self:center;justify-self:end;display:flex;flex-direction:column;width:212px;gap:16px;margin:0;padding:0;transform:none}
+ .creatie-hero.sans-phrase .creatie-bandeau{grid-column:1/-1;grid-row:2;align-self:end}
+}
+@media(max-width:1180px) and (min-width:901px){
+ .creatie-hero.sans-phrase{padding-inline:34px}
+}
+@media(max-width:900px){
+ .creatie-hero.sans-phrase{display:flex;flex-direction:column;align-items:stretch;row-gap:10px;padding:84px 22px 0}
+ .creatie-hero.sans-phrase .qui-je-suis{order:1;flex:none;width:min(560px,100%);margin:0}
+ .creatie-hero.sans-phrase .salamandre-centre{order:2;flex:1 1 auto;width:100%;height:auto;min-height:110px;margin:0;background-size:contain;background-position:center center}
+ .creatie-hero.sans-phrase .salamandre-centre::after{background-size:contain;background-position:center center}
+ .creatie-hero.sans-phrase .gros-boutons-droite{position:static;order:3;flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(520px,100%);gap:10px;margin:0;padding:0;transform:none}
+ .creatie-hero.sans-phrase .creatie-bandeau{order:4;flex:none;margin-top:auto}
+ .creatie-home .projets-phares{width:calc(100% - 44px);margin:48px auto 0}
+}
+@media(max-width:560px){
+ .creatie-hero.sans-phrase{padding:80px 18px 0;row-gap:8px}
+ .creatie-hero.sans-phrase .photo-cercle{width:64px;height:64px;flex-basis:64px}
+ .creatie-hero.sans-phrase .presentation{margin-top:9px;font-size:14px;line-height:1.42}
+ .creatie-hero.sans-phrase .presentation+.presentation{margin-top:6px}
+ .creatie-hero.sans-phrase .creatie-dispo{margin-top:12px}
+ .creatie-hero.sans-phrase .actions-accueil{margin-top:11px}
+ .creatie-home .projets-phares{width:calc(100% - 36px)}
+}
