@@ -532,16 +532,20 @@ body,p,.intro,.soustitre,.texte p,.carte p,.contexte-carte p,.qui-je-suis .role,
 
 /* Accueil inversé à la demande d'Ennaamex le 31 décembre 2026 :
    présentation à gauche, salamandre au centre, dossiers à droite.
-   Proportions, tailles et espacements inchangés, colonnes simplement
-   échangées. L'aperçu des dossiers s'ouvre vers la gauche pour rester
-   dans l'écran. Mobile inchangé : salamandre, présentation, dossiers. */
+   Colonnes latérales égales pour centrer réellement la salamandre
+   dans la composition, écarts resserrés pour garder sa taille.
+   L'aperçu des dossiers s'ouvre vers la gauche pour rester dans
+   l'écran. Mobile inchangé : salamandre, présentation, dossiers. */
 @media(min-width:901px){
- .ouverture.croquis{grid-template-columns:300px minmax(0,1fr) 200px}
+ .ouverture.croquis{grid-template-columns:300px minmax(0,1fr) 300px;column-gap:36px}
  .qui-je-suis{grid-column:1;grid-row:1;justify-self:start}
  .salamandre-centre{grid-column:2;grid-row:1}
  .dossiers-gauche{grid-column:3;grid-row:1;justify-self:end;align-items:flex-end}
  .apercu-projets{left:auto;right:calc(100% + 18px);transform:translateY(-50%) translateX(8px)}
 }
+@media(max-width:1280px) and (min-width:1101px){
+ .ouverture.croquis{column-gap:24px}
+}
 @media(max-width:1100px) and (min-width:901px){
- .ouverture.croquis{grid-template-columns:260px minmax(0,1fr) 170px}
+ .ouverture.croquis{grid-template-columns:260px minmax(0,1fr) 260px;column-gap:24px}
 }
