@@ -2525,3 +2525,13 @@ body.menu-ouvert .header{
   .footer-varen-colonne{gap:12px}
   .footer-varen-bas{margin-top:42px}
 }
+
+/* Footer mail droite, 1er janvier 2027.
+   Le mail vit uniquement dans Contact, colonne de droite. */
+.footer-varen-contact-colonne{grid-column:4}
+@media(max-width:1020px){
+  .footer-varen-contact-colonne{grid-column:3}
+}
+@media(max-width:640px){
+  .footer-varen-contact-colonne{grid-column:auto}
+}
