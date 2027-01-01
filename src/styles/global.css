@@ -2566,3 +2566,13 @@ body.menu-ouvert .header{
 @media(max-width:640px){
   .footer-varen-contact-colonne .footer-varen-alternance{font-size:12px}
 }
+
+/* Curseur footer, 1er janvier 2027.
+   Les yeux restent dans la zone projets, entre bandeau rouge et footer.
+   Des que la souris entre dans le footer, le curseur redevient etoile. */
+.footer-site,
+.footer-site *,
+body.curseur-yeux-actif .footer-site,
+body.curseur-yeux-actif .footer-site *{
+  cursor:var(--curseur-etoile)!important;
+}

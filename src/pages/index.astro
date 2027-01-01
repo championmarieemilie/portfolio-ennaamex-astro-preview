@@ -423,6 +423,7 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
     }
     const yeux = document.querySelector('[data-curseur-yeux]');
     const bandeau = document.querySelector('.creatie-bandeau');
+    const footer = document.querySelector('#footer-site');
     const pointeurFin = matchMedia('(hover: hover) and (pointer: fine)');
     const mouvementReduit = matchMedia('(prefers-reduced-motion: reduce)');
     let dernierX = -100;
@@ -436,8 +437,10 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
     const majYeux = () => {
       if (!yeux || !bandeau || !pointeurFin.matches) return;
       const basBandeauDocument = bandeau.getBoundingClientRect().bottom + window.scrollY;
-      const sousBandeau = window.scrollY + dernierY > basBandeauDocument;
-      yeuxActifs = sousBandeau;
+      const hautFooterDocument = footer ? footer.getBoundingClientRect().top + window.scrollY : Number.POSITIVE_INFINITY;
+      const pointeurDocumentY = window.scrollY + dernierY;
+      const zoneProjets = pointeurDocumentY > basBandeauDocument && pointeurDocumentY < hautFooterDocument;
+      yeuxActifs = zoneProjets;
       yeux.classList.toggle('visible', yeuxActifs);
       document.body.classList.toggle('curseur-yeux-actif', yeuxActifs);
       yeux.style.transform = `translate3d(${dernierX}px, ${dernierY}px, 0) translate(-50%, -50%) scale(${yeuxActifs ? 1 : 0.72})`;
