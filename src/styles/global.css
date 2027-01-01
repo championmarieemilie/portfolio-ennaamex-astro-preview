@@ -2223,33 +2223,40 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
 }
 
 /* Rail chrome transparent au scroll, 1er janvier 2027.
-   Seule la barre chrome disparait rapidement entre 4 et
-   40 px de scroll. Fils, anneaux, pancartes et pinces restent
-   visibles. Au retour en haut, la barre reapparait raccordee
-   aux fils. Navigation lisible sur fond transparent. */
+   Seule la barre chrome disparait tres rapidement entre 2 et
+   16 px de scroll. Le fond blanc casse du header reste visible
+   pour garder la navigation lisible. Fils, anneaux, pancartes
+   et pinces restent visibles. Au retour en haut, la barre
+   reapparait raccordee aux fils. */
 :root{--rail-scroll-opacity:1}
+.header{
+  background:var(--bg);
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  box-shadow:none;
+}
 .header::after{
   opacity:var(--rail-scroll-opacity);
-  transition:opacity .12s linear;
+  transition:opacity .06s linear;
 }
 .header.header-scroll{
-  background:transparent;
+  background:var(--bg);
   -webkit-backdrop-filter:none;
   backdrop-filter:none;
   box-shadow:none;
 }
 .header.header-scroll .nav-bureau a,
 .header.header-scroll .menu-btn{
-  text-shadow:0 1px 10px var(--bg),0 0 3px var(--bg);
+  text-shadow:none;
 }
 .header.header-scroll .logo img{
-  filter:drop-shadow(0 1px 5px var(--bg));
+  filter:none;
 }
 :root[data-theme="dark"] .header.header-scroll .logo img{
-  filter:invert(1) hue-rotate(180deg) drop-shadow(0 1px 5px var(--bg));
+  filter:invert(1) hue-rotate(180deg);
 }
 .header.header-scroll .theme-cercle{
-  background:color-mix(in srgb,var(--bg) 42%,transparent);
+  background:transparent;
 }
 body.menu-ouvert .header{
   background:var(--header-bg);
