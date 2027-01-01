@@ -3022,3 +3022,24 @@ body.curseur-footer-etoile .footer-site *{
     transform:rotate(2.5deg)!important;
   }
 }
+
+/* footer-nom-espace-0101
+   Marie-Emilie Champion plus lisible dans le footer bordeaux :
+   tracking moins negatif, espaces entre mots renforces, taille
+   contenue dans la colonne identite. */
+.footer-site .footer-varen-personne{
+  max-width:100%!important;
+  font-size:clamp(19px,1.5vw,23px)!important;
+  font-weight:600!important;
+  line-height:1.25!important;
+  letter-spacing:.012em!important;
+  word-spacing:.14em!important;
+  text-wrap:balance;
+}
+@media(max-width:640px){
+  .footer-site .footer-varen-personne{
+    font-size:21px!important;
+    letter-spacing:.01em!important;
+    word-spacing:.12em!important;
+  }
+}
