@@ -71,8 +71,8 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
       </div>
     </aside>
     <div class="salamandre-centre" role="img" aria-label="Salamandre en pointillisme, symbole d'Ennaamex" style={`--salamandre:url('${salamandreOptimisee.src}')`}></div>
-    <nav class="gros-boutons-droite etiquettes-fil" data-version="salamandre-base-header-fils-0101" aria-label="Catégories de projets">
-      <svg class="fils-fixes" aria-hidden="true" focusable="false">{grosBoutons.map(() => (<><path class="fil-fixe" /><path class="fil-fixe" /></>))}</svg>
+    <nav class="gros-boutons-droite etiquettes-fil" data-version="rail-chrome-anneaux-0101" aria-label="Catégories de projets">
+      <svg class="fils-fixes" aria-hidden="true" focusable="false">{grosBoutons.map(() => (<><path class="fil-fixe" /><path class="fil-fixe" /><circle class="anneau-fixe" r="6" /><circle class="anneau-fixe" r="6" /></>))}</svg>
       {grosBoutons.map((bouton) => (
         <a class:list={['cat-sticker', 'gros-bouton', 'pancarte', `cat-${bouton.slug}`]} href={bouton.href} aria-label={bouton.aria}><i class="pince pince-gauche" aria-hidden="true"></i><i class="pince pince-droite" aria-hidden="true"></i><span class="pancarte-label">{bouton.label}</span><span class="pancarte-fleche" aria-hidden="true">↗</span></a>
       ))}
@@ -193,6 +193,7 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
     const navPancartes = document.querySelector('.etiquettes-fil');
     const pancartes = [...document.querySelectorAll('.etiquettes-fil .pancarte')];
     const filsFixes = [...document.querySelectorAll('.etiquettes-fil .fil-fixe')];
+    const anneauxFixes = [...document.querySelectorAll('.etiquettes-fil .anneau-fixe')];
     const svgFilsFixes = document.querySelector('.etiquettes-fil .fils-fixes');
     const mouvementReduitPancartes = matchMedia('(prefers-reduced-motion: reduce)');
     if (navPancartes && pancartes.length) {
@@ -213,8 +214,13 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
           const bureau = innerWidth > 900;
           const gaucheX = e.el.offsetLeft + 41.5;
           const droiteX = e.el.offsetLeft + e.el.offsetWidth - 41.5;
-          const y = bureau ? 100 - navPancartes.offsetTop : e.el.offsetTop - 19;
+          const y = bureau ? 99.5 - navPancartes.offsetTop : e.el.offsetTop - 19;
           e.ancrages = [{ x: gaucheX, y }, { x: droiteX, y }];
+          e.ancrages.forEach((ancre, cote) => {
+            const anneau = anneauxFixes[e.index * 2 + cote];
+            anneau?.setAttribute('cx', ancre.x.toFixed(2));
+            anneau?.setAttribute('cy', ancre.y.toFixed(2));
+          });
         }
       };
       const dessinerFils = () => {
@@ -370,6 +376,19 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
           e.el.addEventListener('dragstart', (event) => event.preventDefault());
         }
       }
+    }
+    // Salamandre : petit effet local sous le curseur, points fins.
+    const salamandre = document.querySelector('.salamandre-centre');
+    const mouvementReduitSalamandre = matchMedia('(prefers-reduced-motion: reduce)');
+    const pointeurFinSalamandre = matchMedia('(hover: hover) and (pointer: fine)');
+    if (salamandre && pointeurFinSalamandre.matches && !mouvementReduitSalamandre.matches) {
+      salamandre.addEventListener('pointermove', (event) => {
+        const cadre = salamandre.getBoundingClientRect();
+        salamandre.style.setProperty('--mx', `${event.clientX - cadre.left}px`);
+        salamandre.style.setProperty('--my', `${event.clientY - cadre.top}px`);
+        salamandre.classList.add('salamandre-active');
+      }, { passive: true });
+      salamandre.addEventListener('pointerleave', () => salamandre.classList.remove('salamandre-active'));
     }
     const yeux = document.querySelector('[data-curseur-yeux]');
     const bandeau = document.querySelector('.creatie-bandeau');
