@@ -2,14 +2,45 @@
 const base = import.meta.env.BASE_URL;
 ---
 <div class="footer-site" id="footer-site">
-  <footer class="footer-simple">
-    <span><strong>aa</strong> Ennaamex</span>
-    <nav>
-      <a href={`${base}/projets/`}>Réalisations</a>
-      <a href={`${base}/a-propos/`}>À propos</a>
-      <a href={`${base}/contact/`}>Contact</a>
-      <a href={`${base}/mentions-legales/`}>Mentions légales</a>
-      <button class="footer-cookies" id="footer-cookies" type="button" data-cookies-ouvrir>Cookies</button>
-    </nav>
+  <footer class="footer-varen" aria-label="Pied de page">
+    <div class="footer-varen-haut">
+      <div class="footer-varen-identite">
+        <a class="footer-varen-nom" href={`${base}/`} aria-label="Ennaamex, retour à l’accueil">ENNAAMEX</a>
+        <p>Marie-Emilie Champion, Brand Content ✦ Graphiste. Du packaging au contenu social, je donne une forme reconnaissable aux marques.</p>
+        <a class="footer-varen-contact" href={`${base}/contact/`}>Me contacter <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <nav class="footer-varen-colonne" aria-label="Explorer">
+        <h2>Explorer</h2>
+        <a href={`${base}/`}>Accueil</a>
+        <a href={`${base}/projets/`}>Réalisations</a>
+        <a href={`${base}/a-propos/`}>À propos</a>
+        <a href={`${base}/contact/`}>Contact</a>
+      </nav>
+
+      <nav class="footer-varen-colonne" aria-label="Catégories">
+        <h2>Catégories</h2>
+        <a href={`${base}/projets/?categorie=photographie`}><span class="footer-point footer-point-photo" aria-hidden="true"></span>photo</a>
+        <a href={`${base}/projets/?categorie=print`}><span class="footer-point footer-point-print" aria-hidden="true"></span>print</a>
+        <a href={`${base}/projets/?categorie=social`}><span class="footer-point footer-point-social" aria-hidden="true"></span>contenu social</a>
+        <a href={`${base}/projets/?categorie=web`}><span class="footer-point footer-point-web" aria-hidden="true"></span>web</a>
+      </nav>
+
+      <div class="footer-varen-colonne">
+        <h2>Contact</h2>
+        <a href={`${base}/contact/`}>Écrire un message <span aria-hidden="true">↗</span></a>
+        <p>Annecy, mobilité Paris</p>
+        <a href={`${base}/contact/`}>Alternance à Paris, rentrée 2027</a>
+      </div>
+    </div>
+
+    <div class="footer-varen-bas">
+      <span>© 2027 Ennaamex. Tous droits réservés.</span>
+      <nav aria-label="Informations légales">
+        <a href={`${base}/mentions-legales/`}>Mentions légales</a>
+        <button class="footer-cookies" id="footer-cookies" type="button" data-cookies-ouvrir>Cookies</button>
+      </nav>
+      <span>Brand Content ✦ Graphiste</span>
+    </div>
   </footer>
 </div>
