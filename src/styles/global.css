@@ -1941,3 +1941,57 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
 :root[data-theme="dark"] .creatie-hero.sans-phrase .etiquettes-fil .pancarte.cat-print{background:#FBCAEF;color:#6E2448;border-color:#B85C93}
 :root[data-theme="dark"] .creatie-hero.sans-phrase .etiquettes-fil .pancarte.cat-social{background:#FF8329;color:#5C2600;border-color:#B34E00}
 :root[data-theme="dark"] .creatie-hero.sans-phrase .etiquettes-fil .pancarte.cat-web{background:#B8EBD0;color:#174D33;border-color:#4E9A72}
+
+/* Pancartes selon schema annote, 1er janvier 2027.
+   Bureau : les quatre pancartes ne sont plus empilees a droite.
+   Elles se repartissent horizontalement dans la zone droite et
+   descendent en escalier depuis le menu, photo la plus haute a
+   gauche, web la plus basse a droite. Chaque fil garde son depart
+   sous le menu, a 92 px du haut, et ses deux pinces. */
+@media(min-width:901px){
+  .ouverture.croquis.creatie-home .creatie-hero.sans-phrase > .etiquettes-fil{
+    position:absolute;z-index:3;top:0;right:var(--hero-side-gap,64px);
+    bottom:auto;left:auto;grid-column:auto;grid-row:auto;
+    display:block;width:min(560px,40vw);height:calc(100svh - 48px);
+    margin:0;padding:0;transform:none;
+  }
+  .ouverture.croquis.creatie-home .etiquettes-fil .pancarte{
+    position:absolute;width:clamp(158px,13.2vw,190px);
+    height:60px;min-height:60px;margin:0;gap:8px;
+    padding:19px clamp(12px,1.2vw,18px) 15px;
+    font-size:clamp(13px,1.05vw,15.5px);white-space:nowrap;
+  }
+  .ouverture.croquis.creatie-home .etiquettes-fil .pancarte:nth-of-type(1){
+    left:0;top:calc(50svh - 165px);z-index:1;
+    --fil-hauteur:calc(50svh - 257px);transform:rotate(-1.2deg);
+  }
+  .ouverture.croquis.creatie-home .etiquettes-fil .pancarte:nth-of-type(2){
+    left:calc((100% - clamp(158px,13.2vw,190px)) / 3);
+    top:calc(50svh - 75px);z-index:2;
+    --fil-hauteur:calc(50svh - 167px);transform:rotate(.8deg);
+  }
+  .ouverture.croquis.creatie-home .etiquettes-fil .pancarte:nth-of-type(3){
+    left:calc((100% - clamp(158px,13.2vw,190px)) * 2 / 3);
+    top:calc(50svh + 15px);z-index:3;
+    --fil-hauteur:calc(50svh - 77px);transform:rotate(-.7deg);
+  }
+  .ouverture.croquis.creatie-home .etiquettes-fil .pancarte:nth-of-type(4){
+    left:calc(100% - clamp(158px,13.2vw,190px));
+    top:calc(50svh + 105px);z-index:4;
+    --fil-hauteur:calc(50svh + 13px);transform:rotate(1.1deg);
+  }
+  .ouverture.croquis.creatie-home .etiquettes-fil .pancarte:hover,
+  .ouverture.croquis.creatie-home .etiquettes-fil .pancarte:focus-visible{
+    transform:rotate(0deg) translateY(-2px);
+  }
+}
+@media(max-width:900px){
+  .ouverture.croquis.creatie-home .creatie-hero.sans-phrase > .etiquettes-fil{
+    position:relative;top:auto;right:auto;bottom:auto;left:auto;
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    width:100%;height:auto;transform:none;
+  }
+  .ouverture.croquis.creatie-home .etiquettes-fil .pancarte{
+    position:relative;left:auto;top:auto;width:100%;height:auto;
+  }
+}
