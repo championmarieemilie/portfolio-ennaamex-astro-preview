@@ -2089,3 +2089,45 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
  .salamandre-centre::after{display:none!important}
  .creatie-hero.sans-phrase .etiquettes-fil .pancarte{cursor:pointer}
 }
+
+
+/* Salamandre de base et header integre aux fils, 1er janvier 2027.
+   Effet restaure depuis la premiere version vivante du 31 decembre,
+   commit d24424ba : ondulation legere au survol, aucune copie
+   agrandie, aucun masque local, points fins d'origine. */
+.salamandre-centre{
+  transform-origin:center;
+  transition:filter .35s ease,transform .65s cubic-bezier(.2,.8,.25,1);
+}
+.salamandre-centre::before,.salamandre-centre::after{
+  content:none!important;display:none!important;background:none!important;
+  -webkit-mask-image:none!important;mask-image:none!important;
+  transform:none!important;animation:none!important;transition:none!important;
+}
+@media(hover:hover) and (pointer:fine){
+  .salamandre-centre:hover{animation:salamandre-ondulation 2.8s ease-in-out infinite}
+}
+@keyframes salamandre-ondulation{
+  0%,100%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}
+  25%{transform:translate3d(4px,-5px,0) rotate(.7deg) scale(1.012)}
+  50%{transform:translate3d(0,-8px,0) rotate(0deg) scale(1.018)}
+  75%{transform:translate3d(-4px,-5px,0) rotate(-.7deg) scale(1.012)}
+}
+@media(prefers-reduced-motion:reduce){
+  .salamandre-centre{transition:filter .35s ease}
+  .salamandre-centre:hover{animation:none;transform:none}
+}
+/* Barre du header plus epaisse. Sur bureau, le header mesure 104 px
+   et sa bordure basse de 8 px occupe 96 a 104 px. Les ancrages fixes
+   des fils restent a 100 px, donc dans l'epaisseur de la barre,
+   sans trou entre la barre et le depart des fils. */
+.header{
+  border-bottom:8px solid var(--ink);
+  box-shadow:none;
+}
+@media(min-width:901px){
+  .header{height:104px}
+}
+@media(max-width:900px){
+  .header{border-bottom-width:5px}
+}
