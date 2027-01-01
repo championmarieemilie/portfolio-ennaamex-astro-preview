@@ -1,6 +1,6 @@
 ---
 import '../styles/fonts.css';
-import '../styles/global.css?v=menu-court-0101';
+import '../styles/global.css?v=rail-scroll-transparent-0101';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
@@ -35,7 +35,13 @@ const base = import.meta.env.BASE_URL;
     <script>
       const headerEl = document.querySelector('.header');
       let headerTick = false;
-      const majHeader = () => { headerEl?.classList.toggle('header-scroll', window.scrollY > 8); headerTick = false; };
+      const majHeader = () => {
+        const y = window.scrollY;
+        headerEl?.classList.toggle('header-scroll', y > 8);
+        const opaciteRail = Math.max(0, Math.min(1, 1 - (y - 24) / 156));
+        document.documentElement.style.setProperty('--rail-scroll-opacity', opaciteRail.toFixed(3));
+        headerTick = false;
+      };
       addEventListener('scroll', () => { if (!headerTick) { headerTick = true; requestAnimationFrame(majHeader); } }, { passive: true });
       majHeader();
 

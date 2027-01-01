@@ -2221,3 +2221,41 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
   .menu-plein{inset:56px 0 0 0}
   .creatie-hero.sans-phrase{padding-top:64px}
 }
+
+/* Rail chrome transparent au scroll, 1er janvier 2027.
+   Seule la barre chrome disparait progressivement entre 24 et
+   180 px de scroll. Fils, anneaux, pancartes et pinces restent
+   visibles. Au retour en haut, la barre reapparait raccordee
+   aux fils. Navigation lisible sur fond transparent. */
+:root{--rail-scroll-opacity:1}
+.header::after{
+  opacity:var(--rail-scroll-opacity);
+  transition:opacity .12s linear;
+}
+.header.header-scroll{
+  background:transparent;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  box-shadow:none;
+}
+.header.header-scroll .nav-bureau a,
+.header.header-scroll .menu-btn{
+  text-shadow:0 1px 10px var(--bg),0 0 3px var(--bg);
+}
+.header.header-scroll .logo img{
+  filter:drop-shadow(0 1px 5px var(--bg));
+}
+:root[data-theme="dark"] .header.header-scroll .logo img{
+  filter:invert(1) hue-rotate(180deg) drop-shadow(0 1px 5px var(--bg));
+}
+.header.header-scroll .theme-cercle{
+  background:color-mix(in srgb,var(--bg) 42%,transparent);
+}
+body.menu-ouvert .header{
+  background:var(--header-bg);
+  -webkit-backdrop-filter:blur(12px) saturate(1.1);
+  backdrop-filter:blur(12px) saturate(1.1);
+}
+@media(prefers-reduced-motion:reduce){
+  .header::after{transition:none}
+}
