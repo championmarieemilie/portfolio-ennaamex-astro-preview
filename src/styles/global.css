@@ -2133,9 +2133,9 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
 }
 
 
-/* Salamandre : retour du petit effet local, 1er janvier 2027.
-   Rayon discret, faible agrandissement et points fins. Aucun rond
-   tournant, aucune ondulation. Pancartes et barre header inchangées. */
+/* Salamandre : effet local encore reduit, 1er janvier 2027.
+   Rayon petit, agrandissement quasi nul et points proches de
+   l'origine. Aucun rond tournant, aucune ondulation. */
 .salamandre-centre{
   position:relative;
   --mx:50%;--my:50%;
@@ -2154,22 +2154,22 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
   background-image:var(--salamandre)!important;
   background-size:contain;background-position:center;background-repeat:no-repeat;
   opacity:0;pointer-events:none;
-  transform:scale(1.045)!important;
+  transform:scale(1.018)!important;
   transform-origin:var(--mx) var(--my);
-  -webkit-mask-image:radial-gradient(circle 58px at var(--mx) var(--my),#000 0 42%,rgba(0,0,0,.58) 72%,transparent 100%)!important;
-  mask-image:radial-gradient(circle 58px at var(--mx) var(--my),#000 0 42%,rgba(0,0,0,.58) 72%,transparent 100%)!important;
+  -webkit-mask-image:radial-gradient(circle 42px at var(--mx) var(--my),#000 0 34%,rgba(0,0,0,.45) 68%,transparent 100%)!important;
+  mask-image:radial-gradient(circle 42px at var(--mx) var(--my),#000 0 34%,rgba(0,0,0,.45) 68%,transparent 100%)!important;
   transition:opacity .28s ease!important;animation:none!important;
 }
 :root[data-theme="dark"] .salamandre-centre::after{filter:invert(1) brightness(1.05)}
-.salamandre-centre.salamandre-active::after{opacity:.88}
+.salamandre-centre.salamandre-active::after{opacity:.72}
 @media(prefers-reduced-motion:reduce){
   .salamandre-centre::after{display:none!important}
 }
 
 
-/* Rail metal fin chrome et anneaux d'accrochage, 1er janvier 2027.
-   Remplace la barre epaisse du header. Les ancrages fixes des fils
-   sont centres sur le rail, sans trou. Pancartes inchangees. */
+/* Rail metal chrome legerement epaissi et anneaux glissants,
+   1er janvier 2027. Les ancrages des fils sont centres sur le rail,
+   sans trou, et glissent horizontalement avec chaque pancarte. */
 .header{
   border-bottom:0;
   box-shadow:none;
@@ -2178,7 +2178,7 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
   content:"";
   position:absolute;
   left:0;right:0;bottom:0;
-  height:5px;
+  height:6px;
   pointer-events:none;
   background:linear-gradient(180deg,#f7f7f7 0%,#cfd3d6 28%,#7d858c 52%,#eef1f2 72%,#596168 100%);
   box-shadow:0 1px 2px rgba(29,29,27,.28),inset 0 1px 0 rgba(255,255,255,.9);
@@ -2191,6 +2191,6 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
   filter:drop-shadow(0 1px 1px rgba(29,29,27,.28));
 }
 @media(max-width:900px){
-  .header::after{height:3px}
+  .header::after{height:4px}
   .creatie-hero.sans-phrase .etiquettes-fil .anneau-fixe{display:none}
 }

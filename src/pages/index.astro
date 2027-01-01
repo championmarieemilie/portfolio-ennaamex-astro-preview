@@ -71,7 +71,7 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
       </div>
     </aside>
     <div class="salamandre-centre" role="img" aria-label="Salamandre en pointillisme, symbole d'Ennaamex" style={`--salamandre:url('${salamandreOptimisee.src}')`}></div>
-    <nav class="gros-boutons-droite etiquettes-fil" data-version="rail-chrome-anneaux-0101" aria-label="Catégories de projets">
+    <nav class="gros-boutons-droite etiquettes-fil" data-version="rail-glissant-0101" aria-label="Catégories de projets">
       <svg class="fils-fixes" aria-hidden="true" focusable="false">{grosBoutons.map(() => (<><path class="fil-fixe" /><path class="fil-fixe" /><circle class="anneau-fixe" r="6" /><circle class="anneau-fixe" r="6" /></>))}</svg>
       {grosBoutons.map((bouton) => (
         <a class:list={['cat-sticker', 'gros-bouton', 'pancarte', `cat-${bouton.slug}`]} href={bouton.href} aria-label={bouton.aria}><i class="pince pince-gauche" aria-hidden="true"></i><i class="pince pince-droite" aria-hidden="true"></i><span class="pancarte-label">{bouton.label}</span><span class="pancarte-fleche" aria-hidden="true">↗</span></a>
@@ -188,8 +188,9 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
       if (modale && !modale.hidden && event.key === 'Escape') { event.preventDefault(); fermer(); }
     });
 
-    // Pancartes pendantes tirables : ancrages haut fixes sous le menu,
-    // seuls les bas des fils, les pinces et les pancartes bougent.
+    // Pancartes pendantes tirables et glissantes sur le rail chrome :
+    // le glissement horizontal deplace anneaux, ancrages et pancarte,
+    // le tirage vertical garde le balancement et le rebond.
     const navPancartes = document.querySelector('.etiquettes-fil');
     const pancartes = [...document.querySelectorAll('.etiquettes-fil .pancarte')];
     const filsFixes = [...document.querySelectorAll('.etiquettes-fil .fil-fixe')];
@@ -203,8 +204,10 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
       let demandeOrientationFaite = false;
       const etats = pancartes.map((el, index) => ({
         el, index, x: 0, y: 0, vx: 0, vy: 0, cibleX: 0, cibleY: 0,
+        railX: 0, railCible: 0, railDepart: 0, vRail: 0,
+        railMin: 0, railMax: 0,
         tiree: false, bougee: false, departX: 0, departY: 0,
-        pointeur: null, ancrages: [],
+        pointeur: null, ancrages: [], ancragesBase: [],
       }));
       const borner = (v, min, max) => Math.max(min, Math.min(max, v));
       const mesurerAncrages = () => {
@@ -214,8 +217,14 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
           const bureau = innerWidth > 900;
           const gaucheX = e.el.offsetLeft + 41.5;
           const droiteX = e.el.offsetLeft + e.el.offsetWidth - 41.5;
-          const y = bureau ? 99.5 - navPancartes.offsetTop : e.el.offsetTop - 19;
-          e.ancrages = [{ x: gaucheX, y }, { x: droiteX, y }];
+          const y = bureau ? 101 - navPancartes.offsetTop : e.el.offsetTop - 19;
+          e.ancragesBase = [{ x: gaucheX, y }, { x: droiteX, y }];
+          const baseEcranX = navCadre.left + e.el.offsetLeft;
+          e.railMin = 14 - baseEcranX;
+          e.railMax = innerWidth - 14 - (baseEcranX + e.el.offsetWidth);
+          e.railX = borner(e.railX, e.railMin, e.railMax);
+          e.railCible = borner(e.railCible, e.railMin, e.railMax);
+          e.ancrages = e.ancragesBase.map((ancre) => ({ x: ancre.x + e.railX, y: ancre.y }));
           e.ancrages.forEach((ancre, cote) => {
             const anneau = anneauxFixes[e.index * 2 + cote];
             anneau?.setAttribute('cx', ancre.x.toFixed(2));
@@ -226,6 +235,12 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
       const dessinerFils = () => {
         const navCadre = navPancartes.getBoundingClientRect();
         for (const e of etats) {
+          e.ancrages = e.ancragesBase.map((ancre) => ({ x: ancre.x + e.railX, y: ancre.y }));
+          e.ancrages.forEach((ancre, cote) => {
+            const anneau = anneauxFixes[e.index * 2 + cote];
+            anneau?.setAttribute('cx', ancre.x.toFixed(2));
+            anneau?.setAttribute('cy', ancre.y.toFixed(2));
+          });
           const pinces = e.el.querySelectorAll('.pince');
           pinces.forEach((pince, cote) => {
             const chemin = filsFixes[e.index * 2 + cote];
@@ -240,8 +255,8 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
         }
       };
       const appliquer = (e) => {
-        const angle = borner(e.x * 0.055 + e.vx * 0.28, -14, 14) + inclinaison;
-        e.el.style.setProperty('--drag-x', `${e.x.toFixed(2)}px`);
+        const angle = borner(e.x * 0.055 + e.vx * 0.28 + e.vRail * 0.12, -14, 14) + inclinaison;
+        e.el.style.setProperty('--drag-x', `${(e.railX + e.x).toFixed(2)}px`);
         e.el.style.setProperty('--drag-y', `${e.y.toFixed(2)}px`);
         e.el.style.setProperty('--drag-rot', `${angle.toFixed(2)}deg`);
       };
@@ -254,19 +269,27 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
         let actif = Math.abs(inclinaisonCible - inclinaison) > 0.01 || Math.abs(inclinaison) > 0.01;
         for (const e of etats) {
           if (e.tiree) {
-            const avantX = e.x; const avantY = e.y;
+            const avantX = e.x; const avantY = e.y; const avantRail = e.railX;
+            e.railX += (e.railCible - e.railX) * Math.min(1, 0.42 * dt);
             e.x += (e.cibleX - e.x) * Math.min(1, 0.32 * dt);
             e.y += (e.cibleY - e.y) * Math.min(1, 0.32 * dt);
             e.vx = (e.x - avantX) / dt; e.vy = (e.y - avantY) / dt;
+            e.vRail = (e.railX - avantRail) / dt;
             actif = true;
-          } else if (Math.abs(e.x) > 0.05 || Math.abs(e.y) > 0.05 || Math.abs(e.vx) > 0.05 || Math.abs(e.vy) > 0.05) {
+          } else if (Math.abs(e.x) > 0.05 || Math.abs(e.y) > 0.05 || Math.abs(e.vx) > 0.05 || Math.abs(e.vy) > 0.05 || Math.abs(e.railCible - e.railX) > 0.05) {
+            const avantRail = e.railX;
+            e.railX += (e.railCible - e.railX) * Math.min(1, 0.30 * dt);
+            e.vRail = (e.railX - avantRail) / dt;
             e.vx += (-0.055 * e.x - 0.10 * e.vx) * dt;
             e.vy += (-0.075 * e.y - 0.13 * e.vy) * dt;
             e.x += e.vx * dt; e.y += e.vy * dt;
             actif = true;
           } else if (e.el.classList.contains('pancarte-physique') && Math.abs(inclinaison) <= 0.01) {
-            e.x = 0; e.y = 0; e.vx = 0; e.vy = 0;
-            e.el.classList.remove('pancarte-physique');
+            e.x = 0; e.y = 0; e.vx = 0; e.vy = 0; e.vRail = 0;
+            if (Math.abs(e.railX) <= 0.05) {
+              e.railX = 0; e.railCible = 0;
+              e.el.classList.remove('pancarte-physique');
+            }
           }
           if (e.el.classList.contains('pancarte-physique') || actif) {
             e.el.classList.add('pancarte-physique');
@@ -313,7 +336,9 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
       let derniereLargeur = innerWidth;
       let derniereHauteur = innerHeight;
       const surFenetre = () => {
-        mesurerAncrages(); dessinerFils();
+        mesurerAncrages();
+        for (const e of etats) if (e.el.classList.contains('pancarte-physique')) appliquer(e);
+        dessinerFils();
         if (mouvementReduitPancartes.matches) return;
         const deltaX = window.screenX - dernierScreenX;
         const deltaLargeur = innerWidth - derniereLargeur;
@@ -340,8 +365,10 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
           e.el.addEventListener('pointerdown', (event) => {
             if (event.button !== undefined && event.button !== 0) return;
             demanderOrientation();
+            mesurerAncrages();
             e.tiree = true; e.bougee = false; e.pointeur = event.pointerId;
             e.departX = event.clientX; e.departY = event.clientY;
+            e.railDepart = e.railX; e.railCible = e.railX;
             e.cibleX = e.x; e.cibleY = e.y;
             e.el.setPointerCapture?.(event.pointerId);
             e.el.classList.add('pancarte-physique', 'pancarte-tiree');
@@ -354,7 +381,9 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
             if (Math.hypot(dx, dy) > 6) e.bougee = true;
             if (!e.bougee) return;
             event.preventDefault();
-            e.cibleX = borner(dx * 0.55, -95, 95);
+            e.railCible = borner(e.railDepart + dx, e.railMin, e.railMax);
+            const depassementRail = dx - (e.railCible - e.railDepart);
+            e.cibleX = borner(depassementRail * 0.22, -52, 52);
             e.cibleY = borner(dy * 0.55, -38, 115);
             lancerPancartes();
           });
