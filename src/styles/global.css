@@ -1929,3 +1929,15 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
 @media(prefers-reduced-motion:reduce){
   .creatie-hero.sans-phrase .etiquettes-fil .pancarte{animation:none}
 }
+
+/* Couleurs secondaires des pancartes, envoyees par Ennaamex le 1er janvier 2027.
+   Photo jaune, print rose, contenu social orange, web menthe.
+   Fond secondaire plein, texte fonce lisible, bordure assortie plus soutenue. */
+.creatie-hero.sans-phrase .etiquettes-fil .pancarte.cat-photographie{background:#FFD447;color:#5A4300;border-color:#A97B00}
+.creatie-hero.sans-phrase .etiquettes-fil .pancarte.cat-print{background:#FBCAEF;color:#6E2448;border-color:#B85C93}
+.creatie-hero.sans-phrase .etiquettes-fil .pancarte.cat-social{background:#FF8329;color:#5C2600;border-color:#B34E00}
+.creatie-hero.sans-phrase .etiquettes-fil .pancarte.cat-web{background:#B8EBD0;color:#174D33;border-color:#4E9A72}
+:root[data-theme="dark"] .creatie-hero.sans-phrase .etiquettes-fil .pancarte.cat-photographie{background:#FFD447;color:#5A4300;border-color:#A97B00}
+:root[data-theme="dark"] .creatie-hero.sans-phrase .etiquettes-fil .pancarte.cat-print{background:#FBCAEF;color:#6E2448;border-color:#B85C93}
+:root[data-theme="dark"] .creatie-hero.sans-phrase .etiquettes-fil .pancarte.cat-social{background:#FF8329;color:#5C2600;border-color:#B34E00}
+:root[data-theme="dark"] .creatie-hero.sans-phrase .etiquettes-fil .pancarte.cat-web{background:#B8EBD0;color:#174D33;border-color:#4E9A72}
