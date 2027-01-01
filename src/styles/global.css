@@ -2281,3 +2281,20 @@ body.menu-ouvert .header{
 @media(prefers-reduced-motion:reduce){
   .header::after{transition:none}
 }
+
+
+/* Lune theme plus epaisse, 1er janvier 2027.
+   Croissant plein lisible dans le bouton rond sombre,
+   contour gras et soleil a la meme epaisseur. Menu fond
+   opaque, rail chrome et pancartes inchanges. */
+.header .theme-cercle .theme-lune{
+  fill:currentColor;
+  stroke:currentColor;
+  stroke-width:1.5;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.header .theme-cercle .theme-soleil circle,
+.header .theme-cercle .theme-soleil path{
+  stroke-width:2.2;
+}
