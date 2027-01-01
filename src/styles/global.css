@@ -2906,3 +2906,119 @@ body.curseur-footer-etoile .footer-site *{
 @media(max-width:640px){
   .footer-site .footer-varen-contact-colonne .footer-alternance-home{font-size:12px!important}
 }
+
+/* footer-bordeaux-hover-alternance-0101
+   Footer bordeaux comme la bande defilante #8F3232, pleine largeur.
+   Textes et liens en blanc casse, pastilles categories conservees,
+   mail, LinkedIn et badge alternance contrastes. Barre chrome
+   bord a bord conservee au dessus. Hover alternance comme la home :
+   pop, inclinaison inverse, point agrandi et ombre. */
+.footer-site{
+  position:relative;
+  isolation:isolate;
+  color:#FFFDFA;
+}
+.footer-site::before{
+  content:"";
+  position:absolute;
+  inset:0 auto 0 calc(50% - 50vw);
+  width:100vw;
+  background:#8F3232;
+  z-index:-1;
+  pointer-events:none;
+}
+.footer-site .footer-varen{
+  color:#FFFDFA!important;
+}
+.footer-site .footer-varen-nom,
+.footer-site .footer-varen-personne,
+.footer-site .footer-varen-phrase,
+.footer-site .footer-varen-colonne,
+.footer-site .footer-varen-colonne a,
+.footer-site .footer-varen-colonne p,
+.footer-site .footer-varen-bas,
+.footer-site .footer-varen-bas a,
+.footer-site .footer-varen-bas .footer-cookies{
+  color:#FFFDFA!important;
+}
+.footer-site .footer-varen-identite .footer-varen-role{
+  color:rgba(255,253,250,.78)!important;
+}
+.footer-site .footer-varen-colonne h2{
+  color:rgba(255,253,250,.68)!important;
+}
+.footer-site .footer-varen-nom:hover,
+.footer-site .footer-varen-colonne a:hover,
+.footer-site .footer-varen-bas a:hover,
+.footer-site .footer-varen-bas .footer-cookies:hover{
+  color:#FFD447!important;
+}
+.footer-site .footer-point{
+  border-color:#FFFDFA!important;
+  box-shadow:0 0 0 1px rgba(18,18,18,.18);
+}
+.footer-site .footer-varen-mail{
+  color:#FFFDFA!important;
+  text-decoration-color:rgba(255,253,250,.72)!important;
+}
+.footer-site .footer-varen-mail:hover{
+  color:#FFD447!important;
+  text-decoration-color:#FFD447!important;
+}
+.footer-site .footer-varen-contact-colonne .footer-varen-linkedin{
+  border-color:#FFFDFA!important;
+  background:transparent!important;
+  color:#FFFDFA!important;
+}
+.footer-site .footer-varen-contact-colonne .footer-varen-linkedin:hover{
+  border-color:#FFFDFA!important;
+  background:#FFFDFA!important;
+  color:#8F3232!important;
+}
+.footer-site .footer-varen-bas{
+  border-top-color:rgba(255,253,250,.38)!important;
+}
+.footer-site .footer-varen-contact-colonne .footer-alternance-home{
+  border-color:#121212!important;
+  background:#FFFDFA!important;
+  color:#121212!important;
+  box-shadow:0 3px 0 rgba(18,18,18,.28)!important;
+  transition:transform .38s cubic-bezier(.2,1.6,.35,1),background-color .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease!important;
+  will-change:transform;
+}
+.footer-site .footer-varen-contact-colonne .footer-alternance-home span{
+  background:#D61B3D!important;
+  transition:transform .38s cubic-bezier(.2,1.8,.35,1),background-color .3s ease!important;
+}
+.footer-site .footer-varen-contact-colonne .footer-alternance-home:hover,
+.footer-site .footer-varen-contact-colonne .footer-alternance-home:focus-visible{
+  transform:rotate(-1.5deg) translateY(-4px) scale(1.09)!important;
+  border-color:#FFFDFA!important;
+  background:#D61B3D!important;
+  color:#FFFDFA!important;
+  box-shadow:0 12px 26px rgba(18,18,18,.34)!important;
+}
+.footer-site .footer-varen-contact-colonne .footer-alternance-home:hover span,
+.footer-site .footer-varen-contact-colonne .footer-alternance-home:focus-visible span{
+  transform:scale(1.65)!important;
+  background:#FFFDFA!important;
+}
+.footer-site .footer-varen-contact-colonne .footer-alternance-home:focus-visible{
+  outline:3px solid #FFD447!important;
+  outline-offset:4px!important;
+}
+@media(max-width:640px){
+  .footer-site .footer-varen-contact-colonne .footer-alternance-home{
+    max-width:100%!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .footer-site .footer-varen-contact-colonne .footer-alternance-home,
+  .footer-site .footer-varen-contact-colonne .footer-alternance-home span{
+    transition:none!important;
+  }
+  .footer-site .footer-varen-contact-colonne .footer-alternance-home:hover,
+  .footer-site .footer-varen-contact-colonne .footer-alternance-home:focus-visible{
+    transform:rotate(2.5deg)!important;
+  }
+}
