@@ -2194,3 +2194,30 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
   .header::after{height:4px}
   .creatie-hero.sans-phrase .etiquettes-fil .anneau-fixe{display:none}
 }
+
+/* Menu header raccourci, 1er janvier 2027.
+   Bureau 104 px vers 84 px, mobile 64 px vers 56 px.
+   Le rail chrome reste au bas du header et les ancrages des fils
+   remontent au centre du rail, sans trou. Pancartes, couleurs,
+   positions, interactions et salamandre inchangées. */
+@media(min-width:901px){
+  .header{height:84px}
+  .header .logo img{width:34px;height:48px}
+  .header .theme-cercle{width:38px;height:38px;min-width:38px}
+  .menu-plein{inset:84px 0 0 0}
+  .layout{margin-top:84px}
+  .rail{top:84px;height:calc(100vh - 84px)}
+}
+@media(max-width:900px){
+  .header{height:68px}
+  .menu-plein{inset:68px 0 0 0}
+  .creatie-hero.sans-phrase{padding-top:76px}
+}
+@media(max-width:640px){
+  .header{height:56px;padding-inline:16px}
+  .header .logo img{width:28px;height:39px}
+  .header .theme-cercle{width:34px;height:34px;min-width:34px}
+  .header .menu-btn{min-height:36px;padding:6px 0 6px 4px}
+  .menu-plein{inset:56px 0 0 0}
+  .creatie-hero.sans-phrase{padding-top:64px}
+}

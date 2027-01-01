@@ -71,7 +71,7 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
       </div>
     </aside>
     <div class="salamandre-centre" role="img" aria-label="Salamandre en pointillisme, symbole d'Ennaamex" style={`--salamandre:url('${salamandreOptimisee.src}')`}></div>
-    <nav class="gros-boutons-droite etiquettes-fil" data-version="rail-glissant-0101" aria-label="Catégories de projets">
+    <nav class="gros-boutons-droite etiquettes-fil" data-version="menu-court-0101" aria-label="Catégories de projets">
       <svg class="fils-fixes" aria-hidden="true" focusable="false">{grosBoutons.map(() => (<><path class="fil-fixe" /><path class="fil-fixe" /><circle class="anneau-fixe" r="6" /><circle class="anneau-fixe" r="6" /></>))}</svg>
       {grosBoutons.map((bouton) => (
         <a class:list={['cat-sticker', 'gros-bouton', 'pancarte', `cat-${bouton.slug}`]} href={bouton.href} aria-label={bouton.aria}><i class="pince pince-gauche" aria-hidden="true"></i><i class="pince pince-droite" aria-hidden="true"></i><span class="pancarte-label">{bouton.label}</span><span class="pancarte-fleche" aria-hidden="true">↗</span></a>
@@ -217,7 +217,7 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
           const bureau = innerWidth > 900;
           const gaucheX = e.el.offsetLeft + 41.5;
           const droiteX = e.el.offsetLeft + e.el.offsetWidth - 41.5;
-          const y = bureau ? 101 - navPancartes.offsetTop : e.el.offsetTop - 19;
+          const y = bureau ? 81 - navPancartes.offsetTop : e.el.offsetTop - 19;
           e.ancragesBase = [{ x: gaucheX, y }, { x: droiteX, y }];
           const baseEcranX = navCadre.left + e.el.offsetLeft;
           e.railMin = 14 - baseEcranX;
