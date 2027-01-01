@@ -2590,3 +2590,95 @@ body.curseur-footer-etoile .footer-site,
 body.curseur-footer-etoile .footer-site *{
   cursor:var(--curseur-etoile)!important;
 }
+
+/* Mobile respire, 1er janvier 2027.
+   Bureau inchange. Sur telephone, marges laterales et espacements
+   verticaux augmentent par petites touches. Le hero garde exactement
+   un ecran, la salamandre flexible absorbe l air ajoute et le bandeau
+   rouge reste colle au bas du premier ecran. */
+@media(max-width:640px){
+  .header{padding-inline:20px}
+  .menu-plein{gap:44px;padding-inline:24px}
+  .menu-plein nav{gap:24px}
+  .menu-plein .menu-categories{gap:12px;padding-inline:0}
+
+  .creatie-hero.sans-phrase{
+    --hero-inline:22px;
+    padding:72px var(--hero-inline) 0;
+    row-gap:10px;
+  }
+  .creatie-hero.sans-phrase .profil-entete{gap:14px}
+  .creatie-hero.sans-phrase .role{margin-top:4px}
+  .creatie-hero.sans-phrase .lieu{margin-top:3px}
+  .creatie-hero.sans-phrase .presentation{margin-top:14px;line-height:1.46}
+  .creatie-hero.sans-phrase .presentation+.presentation{margin-top:8px}
+  .creatie-hero.sans-phrase .creatie-dispo{margin-top:14px;padding:8px 12px}
+  .creatie-hero.sans-phrase .actions-accueil{gap:10px;margin-top:14px}
+  .creatie-hero.sans-phrase .actions-accueil .phrase{min-height:42px;padding:10px 15px}
+  .creatie-hero.sans-phrase .lien-contact-accueil{padding:10px 13px}
+  .creatie-hero.sans-phrase .salamandre-centre{
+    width:104%;min-height:132px;margin-block:2px;
+  }
+  .creatie-hero.sans-phrase .etiquettes-fil{
+    gap:18px 12px;margin-top:20px;margin-bottom:16px;
+  }
+  .creatie-hero.sans-phrase .etiquettes-fil .pancarte{
+    min-height:56px;padding:18px 15px 14px;
+  }
+
+  .creatie-home .projets-phares{width:calc(100% - 44px);margin:54px auto 0}
+  .creatie-home .phares-entete{gap:16px;margin-bottom:30px}
+  .creatie-home .phares-grille{gap:26px 14px}
+  .creatie-home .phare-carte{padding:9px 9px 14px}
+  .creatie-home .phare-texte{padding:15px 5px 0}
+  .creatie-home .phare-preuve{margin-top:10px;line-height:1.5}
+  .phare-ouvrir{margin-top:14px}
+
+  .page-rea{padding:104px 22px 0}
+  .rea-h1{margin-bottom:22px}
+  .rea-filtres{gap:9px;margin-bottom:38px}
+  .rea-grille{gap:30px 14px}
+  .rea-carte{padding:8px 8px 12px}
+  .rea-bas{gap:8px;padding:11px 3px 0}
+
+  .main-inner,.foldex-main{padding:30px 22px 0}
+  .texte p{margin-bottom:21px;line-height:1.58}
+  .contextes{gap:18px;margin:42px 0}
+  .contexte-carte{padding:24px 22px}
+  form{gap:21px;margin:44px 0}
+  label{gap:9px}
+  input,select,textarea{padding:14px 15px}
+  .etude-section,.etude-visuels-titre{margin-top:50px;padding-top:34px}
+  .etude-processus{gap:42px;margin-top:42px}
+  .projet-modale-contenu{padding:28px 22px 40px}
+  .projet-modale-infos{gap:16px;margin:30px 0;padding:22px 0}
+  .projet-modale-galerie{gap:22px 14px}
+
+  .footer-site{margin-top:84px;padding-inline:22px}
+  .footer-varen{padding-top:46px;padding-bottom:34px}
+  .footer-varen-haut{gap:42px}
+  .footer-varen-personne{margin-top:16px!important}
+  .footer-varen-identite .footer-varen-role{margin-top:12px;line-height:1.45}
+  .footer-varen-identite .footer-varen-phrase{margin-top:10px;line-height:1.52}
+  .footer-varen-colonne{gap:15px}
+  .footer-varen-colonne h2{margin-bottom:6px}
+  .footer-varen-bas{gap:18px;margin-top:52px;padding-top:26px}
+}
+@media(max-width:380px){
+  .header{padding-inline:18px}
+  .creatie-hero.sans-phrase{--hero-inline:20px;padding-top:70px}
+  .creatie-home .projets-phares{width:calc(100% - 40px)}
+  .page-rea{padding-inline:20px}
+  .main-inner,.foldex-main{padding-inline:20px}
+  .footer-site{padding-inline:20px}
+}
+@media(max-width:640px) and (max-height:700px){
+  .creatie-hero.sans-phrase{padding-top:66px;row-gap:7px}
+  .creatie-hero.sans-phrase .presentation{margin-top:11px;line-height:1.42}
+  .creatie-hero.sans-phrase .presentation+.presentation{margin-top:6px}
+  .creatie-hero.sans-phrase .creatie-dispo{margin-top:10px}
+  .creatie-hero.sans-phrase .actions-accueil{margin-top:10px}
+  .creatie-hero.sans-phrase .salamandre-centre{min-height:104px;margin-block:0}
+  .creatie-hero.sans-phrase .etiquettes-fil{gap:15px 10px;margin-top:16px;margin-bottom:12px}
+  .creatie-hero.sans-phrase .etiquettes-fil .pancarte{min-height:52px;padding-block:16px 12px}
+}
