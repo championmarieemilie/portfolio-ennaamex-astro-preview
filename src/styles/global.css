@@ -2436,3 +2436,92 @@ body.menu-ouvert .header{
   letter-spacing:-.025em;
 }
 .footer-varen-personne + p{margin-top:14px}
+
+/* Footer allege, mail et LinkedIn, 1er janvier 2027.
+   ENNAAMEX reste dans sa colonne, aucun chevauchement Explorer. */
+.footer-varen{padding:clamp(38px,5vw,60px) 0 28px}
+.footer-varen-haut{
+  grid-template-columns:minmax(0,340px) minmax(118px,.62fr) minmax(158px,.78fr) minmax(205px,.92fr);
+  gap:clamp(28px,4vw,58px);
+}
+.footer-varen-identite{min-width:0;overflow:hidden}
+.footer-varen-nom{
+  display:block;
+  max-width:100%;
+  font-size:clamp(38px,3.7vw,54px);
+  line-height:.95;
+  letter-spacing:-.035em;
+  white-space:nowrap;
+}
+.footer-varen-personne{
+  margin:14px 0 0!important;
+  font-size:clamp(20px,1.65vw,25px)!important;
+  line-height:1.15!important;
+}
+.footer-varen-identite .footer-varen-role{
+  max-width:320px;
+  margin:10px 0 0;
+  font-size:16px;
+  line-height:1.4;
+  color:var(--gray);
+}
+.footer-varen-identite .footer-varen-phrase{
+  max-width:320px;
+  margin:8px 0 0;
+  font-size:16px;
+  line-height:1.45;
+  text-wrap:balance;
+}
+.footer-varen-mail{
+  display:inline-block;
+  max-width:100%;
+  margin-top:20px;
+  font-family:"Clash Display","Sora",sans-serif;
+  font-size:clamp(16px,1.35vw,19px);
+  font-weight:650;
+  line-height:1.25;
+  letter-spacing:-.015em;
+  text-decoration:underline;
+  text-decoration-thickness:1.5px;
+  text-underline-offset:4px;
+  overflow-wrap:anywhere;
+}
+.footer-varen-mail:hover{color:var(--accent)}
+.footer-varen-colonne{
+  min-width:0;
+  gap:13px;
+  padding-top:4px;
+  font-size:16px;
+}
+.footer-varen-colonne h2{margin-bottom:4px;font-size:12px}
+.footer-varen-contact-colonne .footer-varen-linkedin{
+  align-self:flex-start;
+  padding:8px 13px;
+  border:1.5px solid var(--ink);
+  border-radius:999px;
+  font-family:"Clash Display","Sora",sans-serif;
+  font-size:18px;
+  font-weight:650;
+  line-height:1.15;
+}
+.footer-varen-contact-colonne .footer-varen-linkedin:hover{
+  color:var(--bg);
+  background:var(--ink);
+  transform:translateY(-2px);
+}
+.footer-varen-bas{margin-top:clamp(42px,5.5vw,64px)}
+@media(max-width:1020px){
+  .footer-varen-haut{grid-template-columns:minmax(0,1fr) minmax(140px,.7fr) minmax(190px,.9fr)}
+  .footer-varen-identite{grid-column:1 / -1;max-width:420px}
+  .footer-varen-nom{font-size:clamp(40px,6vw,54px)}
+}
+@media(max-width:640px){
+  .footer-varen{padding-top:36px}
+  .footer-varen-haut{grid-template-columns:1fr;gap:34px}
+  .footer-varen-identite{max-width:100%}
+  .footer-varen-nom{font-size:clamp(36px,11vw,48px)}
+  .footer-varen-personne{font-size:21px!important}
+  .footer-varen-mail{font-size:16px}
+  .footer-varen-colonne{gap:12px}
+  .footer-varen-bas{margin-top:42px}
+}
