@@ -1,12 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Rail from '../components/Rail.astro';
 ---
 <Layout titre="Mentions légales" description="Mentions légales et confidentialité du portfolio d'Ennaamex.">
-  <div class="layout">
-    <Rail />
-    <div class="main-inner">
-      <div class="wrap">
+  <section class="page-legale" data-version="mentions-sans-rail-0102">
+      <div class="wrap wrap-legale">
         <span class="tag">Légal</span>
         <h1>Mentions légales</h1>
         <div class="texte">
@@ -20,8 +17,7 @@ import Rail from '../components/Rail.astro';
           <p><em>À compléter : adresse e-mail de contact et, le cas échéant, numéro SIRET.</em></p>
         </div>
       </div>
-    </div>
-  </div>
+  </section>
   <script>
     document.getElementById('modifier-consentement')?.addEventListener('click', () => (window as any).afficherBandeauConsentement?.(true));
   </script>
