@@ -71,7 +71,7 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
       </div>
     </aside>
     <div class="salamandre-centre" role="img" aria-label="Salamandre en pointillisme, symbole d'Ennaamex" style={`--salamandre:url('${salamandreOptimisee.src}')`}></div>
-    <nav class="gros-boutons-droite etiquettes-fil" data-version="lune-epaisse-0101" aria-label="Catégories de projets">
+    <nav class="gros-boutons-droite etiquettes-fil" data-version="mobile-respire-plus-0101" aria-label="Catégories de projets">
       <svg class="fils-fixes" aria-hidden="true" focusable="false">{grosBoutons.map(() => (<><path class="fil-fixe" /><path class="fil-fixe" /><circle class="anneau-fixe" r="6" /><circle class="anneau-fixe" r="6" /></>))}</svg>
       {grosBoutons.map((bouton) => (
         <a class:list={['cat-sticker', 'gros-bouton', 'pancarte', `cat-${bouton.slug}`]} href={bouton.href} aria-label={bouton.aria}><i class="pince pince-gauche" aria-hidden="true"></i><i class="pince pince-droite" aria-hidden="true"></i><span class="pancarte-label">{bouton.label}</span><span class="pancarte-fleche" aria-hidden="true">↗</span></a>
