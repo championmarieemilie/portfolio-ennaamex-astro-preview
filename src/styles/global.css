@@ -2427,3 +2427,12 @@ body.menu-ouvert .header{
   .footer-varen-colonne a{transition:none}
   .footer-varen-colonne a:hover{transform:none}
 }
+.footer-varen-personne{
+  margin:18px 0 0!important;
+  font-family:"Clash Display","Sora",sans-serif;
+  font-size:clamp(24px,2.4vw,34px)!important;
+  font-weight:650;
+  line-height:1.1!important;
+  letter-spacing:-.025em;
+}
+.footer-varen-personne + p{margin-top:14px}
