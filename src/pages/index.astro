@@ -15,7 +15,7 @@ const grosBoutons = [
   { slug: 'photographie', label: 'photo', href: `${base}/projets/?categorie=photographie`, aria: 'Voir les projets Photographie', fil: 'M18 2 C26 58 12 104 30 158 C46 206 70 238 66 286 C63 324 88 338 82 378 C78 408 80 430 80 458', noeud: [18, 3] },
   { slug: 'print', label: 'print', href: `${base}/projets/?categorie=print`, aria: 'Voir les projets Print', fil: 'M58 2 C50 64 76 112 62 170 C49 224 86 262 74 314 C65 352 96 372 84 410 C79 428 80 442 80 458', noeud: [58, 3] },
   { slug: 'social', label: 'contenu social', href: `${base}/projets/?categorie=social`, aria: 'Voir les projets Contenu social', fil: 'M106 2 C118 70 88 118 104 178 C119 234 72 272 86 326 C95 360 66 382 78 418 C82 432 80 444 80 458', noeud: [106, 3] },
-  { slug: 'web', label: 'web & digital', href: `${base}/projets/?categorie=web`, aria: 'Voir les projets Web et digital', fil: 'M146 2 C136 76 154 132 132 196 C113 252 96 292 104 348 C109 386 70 398 76 430 C79 444 80 450 80 458', noeud: [146, 3] },
+  { slug: 'web', label: 'web', href: `${base}/projets/?categorie=web`, aria: 'Voir les projets Web et digital', fil: 'M146 2 C136 76 154 132 132 196 C113 252 96 292 104 348 C109 386 70 398 76 430 C79 444 80 450 80 458', noeud: [146, 3] },
 ];
 const preuves: Record<string, string> = {
   'epine-lyra': 'Une artiste reconnaissable avant même de lire son nom.',
@@ -71,9 +71,9 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
       </div>
     </aside>
     <div class="salamandre-centre" role="img" aria-label="Salamandre en pointillisme, symbole d'Ennaamex" style={`--salamandre:url('${salamandreOptimisee.src}')`}></div>
-    <nav class="gros-boutons-droite etiquettes-fil" data-version="salamandre-fixe-0101" style="position:relative;top:auto;right:auto;bottom:auto;left:auto;align-self:center;transform:none" aria-label="Catégories de projets">
+    <nav class="gros-boutons-droite etiquettes-fil" data-version="pancartes-pinces-0101" style="position:relative;top:auto;right:auto;bottom:auto;left:auto;align-self:center;transform:none" aria-label="Catégories de projets">
       {grosBoutons.map((bouton) => (
-        <a class:list={['cat-sticker', 'gros-bouton', `cat-${bouton.slug}`]} href={bouton.href} aria-label={bouton.aria}><svg class="fil-couture" viewBox="0 0 160 460" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="fil-couture-ombre" d={bouton.fil} /><path class="fil-couture-point" d={bouton.fil} /><circle class="fil-couture-noeud" cx={bouton.noeud[0]} cy={bouton.noeud[1]} r="3.2" /></svg>{bouton.label}<span aria-hidden="true">↗</span></a>
+        <a class:list={['cat-sticker', 'gros-bouton', 'pancarte', `cat-${bouton.slug}`]} href={bouton.href} aria-label={bouton.aria}><svg class="fils-pancarte" viewBox="0 0 212 460" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M42 460 C40 340 44 180 42 0" /><path d="M170 460 C172 340 168 180 170 0" /></svg><i class="pince pince-gauche" aria-hidden="true"></i><i class="pince pince-droite" aria-hidden="true"></i><span class="pancarte-label">{bouton.label}</span><span class="pancarte-fleche" aria-hidden="true">↗</span></a>
       ))}
     </nav>
     <div class="creatie-bandeau" aria-hidden="true"><div class="creatie-bandeau-piste">{[0, 1].map(() => (<span class="creatie-bandeau-sequence">{bandeauSequence.map((mot) => (<span class="creatie-bandeau-item"><span class="creatie-bandeau-mot">{mot}</span><svg class="creatie-bandeau-etoile" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" /></svg></span>))}</span>))}</div></div>

@@ -1861,3 +1861,71 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
 .header .theme-cercle,.header .theme-cercle svg{transition:background-color .3s ease,color .3s ease,border-color .3s ease}
 .header .theme-cercle:hover,.header .theme-cercle:focus-visible,.header .theme-cercle:active,
 .header .theme-cercle:hover svg,.header .theme-cercle:focus-visible svg,.header .theme-cercle:active svg{transform:none}
+
+
+/* Pancartes suspendues par pinces et fils, 1er janvier 2027.
+   Reference : affiche papier tenue par deux fils et pinces metal.
+   Papier blanc casse, bordure categorie, centre sur axe profil salamandre. */
+.creatie-hero.sans-phrase .etiquettes-fil .pancarte{
+  background:#FFFDFA;border:2px solid currentColor;border-radius:3px;
+  box-shadow:0 8px 18px rgba(35,18,22,.10);
+  font-family:"Sora",sans-serif;font-weight:650;text-transform:lowercase;
+}
+:root[data-theme="dark"] .creatie-hero.sans-phrase .etiquettes-fil .pancarte{background:#211d1e;box-shadow:0 8px 18px rgba(0,0,0,.28)}
+.creatie-hero.sans-phrase .etiquettes-fil .pancarte::before{content:none;display:none}
+.creatie-hero.sans-phrase .etiquettes-fil .pince{
+  position:absolute;z-index:3;top:-13px;width:15px;height:24px;border-radius:2px 2px 3px 3px;
+  background:linear-gradient(90deg,#8f969c 0,#eef1f3 28%,#aeb6bc 52%,#f7f8f8 72%,#7d858c 100%);
+  border:1px solid rgba(45,50,55,.55);box-shadow:0 2px 4px rgba(35,18,22,.18);pointer-events:none;
+}
+.creatie-hero.sans-phrase .etiquettes-fil .pince::before{
+  content:"";position:absolute;left:3px;right:3px;top:4px;height:6px;border:1.5px solid rgba(55,60,65,.72);border-bottom:0;border-radius:5px 5px 0 0;
+}
+.creatie-hero.sans-phrase .etiquettes-fil .pince::after{
+  content:"";position:absolute;left:1px;right:1px;bottom:4px;height:1.5px;background:rgba(55,60,65,.55);box-shadow:0 3px 0 rgba(55,60,65,.35);
+}
+.creatie-hero.sans-phrase .etiquettes-fil .pince-gauche{left:34px}
+.creatie-hero.sans-phrase .etiquettes-fil .pince-droite{right:34px}
+.creatie-hero.sans-phrase .etiquettes-fil .pancarte-label{font-size:inherit;line-height:1}
+.creatie-hero.sans-phrase .etiquettes-fil .pancarte-fleche{font-size:14px;line-height:1}
+@media(min-width:901px){
+  .ouverture.croquis.creatie-home .creatie-hero.sans-phrase > .etiquettes-fil{
+    width:224px;height:310px;gap:18px;align-self:center;justify-self:end;
+  }
+  .ouverture.croquis.creatie-home .etiquettes-fil .pancarte{
+    height:64px;min-height:64px;padding:20px 20px 16px;font-size:17px;
+  }
+  .ouverture.croquis.creatie-home .etiquettes-fil .pancarte:nth-of-type(1){--fil-hauteur:calc(50svh - 223px);transform:rotate(-1.2deg)}
+  .ouverture.croquis.creatie-home .etiquettes-fil .pancarte:nth-of-type(2){--fil-hauteur:calc(50svh - 141px);transform:rotate(.8deg)}
+  .ouverture.croquis.creatie-home .etiquettes-fil .pancarte:nth-of-type(3){--fil-hauteur:calc(50svh - 59px);transform:rotate(-.7deg)}
+  .ouverture.croquis.creatie-home .etiquettes-fil .pancarte:nth-of-type(4){--fil-hauteur:calc(50svh + 23px);transform:rotate(1.1deg)}
+  .ouverture.croquis.creatie-home .etiquettes-fil .pancarte:hover,
+  .ouverture.croquis.creatie-home .etiquettes-fil .pancarte:focus-visible{transform:rotate(0deg) translateY(-2px)}
+  .ouverture.croquis.creatie-home .etiquettes-fil .fils-pancarte{
+    position:absolute;z-index:-1;left:0;bottom:calc(100% - 8px);width:100%;height:var(--fil-hauteur);
+    overflow:visible;pointer-events:none;
+  }
+  .fils-pancarte path{fill:none;stroke:color-mix(in srgb,var(--ink) 58%,transparent);stroke-width:1.4;vector-effect:non-scaling-stroke}
+}
+@media(max-width:900px){
+  .creatie-hero.sans-phrase .etiquettes-fil{gap:14px 10px;margin-top:18px}
+  .creatie-hero.sans-phrase .etiquettes-fil .pancarte{min-height:54px;padding:17px 14px 13px;font-size:14px}
+  .creatie-hero.sans-phrase .etiquettes-fil .fils-pancarte{display:none}
+  .creatie-hero.sans-phrase .etiquettes-fil .pancarte::before,
+  .creatie-hero.sans-phrase .etiquettes-fil .pancarte::after{
+    content:"";display:block;position:absolute;top:-19px;width:1.4px;height:18px;
+    background:color-mix(in srgb,var(--ink) 55%,transparent);transform:none;pointer-events:none;
+  }
+  .creatie-hero.sans-phrase .etiquettes-fil .pancarte::before{left:41px}
+  .creatie-hero.sans-phrase .etiquettes-fil .pancarte::after{right:41px;left:auto}
+  .creatie-hero.sans-phrase .etiquettes-fil .pince{top:-12px;width:13px;height:21px}
+  .creatie-hero.sans-phrase .etiquettes-fil .pince-gauche{left:35px}
+  .creatie-hero.sans-phrase .etiquettes-fil .pince-droite{right:35px}
+  .creatie-hero.sans-phrase .etiquettes-fil .pancarte:nth-of-type(1){transform:rotate(-1deg)}
+  .creatie-hero.sans-phrase .etiquettes-fil .pancarte:nth-of-type(2){transform:rotate(.8deg)}
+  .creatie-hero.sans-phrase .etiquettes-fil .pancarte:nth-of-type(3){transform:rotate(.6deg)}
+  .creatie-hero.sans-phrase .etiquettes-fil .pancarte:nth-of-type(4){transform:rotate(-.8deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  .creatie-hero.sans-phrase .etiquettes-fil .pancarte{animation:none}
+}
