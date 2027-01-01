@@ -8,7 +8,7 @@ import portrait from '../assets/images/portrait.webp';
 const base = import.meta.env.BASE_URL;
 const projets = await tousLesProjets();
 const parSlug = (slug: string) => projets.find((projet) => projet.data.slug === slug);
-const salamandreOptimisee = await getImage({ src: salamandre, width: 1600, format: 'webp', quality: 88 });
+const salamandreOptimisee = await getImage({ src: salamandre, width: 1200, format: 'webp', quality: 88 });
 const bandeauMots = ['Print', 'Web', 'Identité visuelle', 'Photographie', 'Contenu social'];
 const bandeauSequence = [...bandeauMots, ...bandeauMots, ...bandeauMots, ...bandeauMots];
 const grosBoutons = [
@@ -190,14 +190,14 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
 
     const salamandre = document.querySelector('.salamandre-centre');
     if (salamandre && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const bougerSalamandre = (event) => {
+      const bouger = (event) => {
         const cadre = salamandre.getBoundingClientRect();
         salamandre.style.setProperty('--mx', `${event.clientX - cadre.left}px`);
         salamandre.style.setProperty('--my', `${event.clientY - cadre.top}px`);
         salamandre.classList.add('salamandre-active');
       };
-      salamandre.addEventListener('pointermove', bougerSalamandre, { passive: true });
-      salamandre.addEventListener('pointerdown', bougerSalamandre, { passive: true });
+      salamandre.addEventListener('pointermove', bouger);
+      salamandre.addEventListener('pointerdown', bouger);
       salamandre.addEventListener('pointerleave', () => salamandre.classList.remove('salamandre-active'));
       salamandre.addEventListener('pointerup', () => salamandre.classList.remove('salamandre-active'));
       salamandre.addEventListener('pointercancel', () => salamandre.classList.remove('salamandre-active'));

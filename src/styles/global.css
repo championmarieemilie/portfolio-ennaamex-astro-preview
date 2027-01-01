@@ -1997,10 +1997,8 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
 }
 
 
-/* Ajustements pancartes et salamandre, 1er janvier 2027.
-   Jaune raccourci, orange et web rallonges, rose decale a droite.
-   Effet salamandre local sous la souris, points agrandis, sans
-   rond tournant ni halo rotatif. */
+/* Ajustements pancartes, 1er janvier 2027.
+   Jaune raccourci, orange et web rallonges, rose decale a droite. */
 @media(min-width:901px){
   .ouverture.croquis.creatie-home .etiquettes-fil .pancarte:nth-of-type(1){
     top:calc(50svh - 205px);
@@ -2018,35 +2016,6 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
     --fil-hauteur:calc(50svh + 63px);
   }
 }
-.creatie-hero.sans-phrase .salamandre-centre{
-  position:relative;
-  --sal-x:50%;
-  --sal-y:50%;
-}
-.creatie-hero.sans-phrase .salamandre-centre::after{
-  content:""!important;
-  display:block!important;
-  position:absolute;
-  inset:0;
-  background-image:var(--salamandre)!important;
-  background-size:contain;
-  background-position:center center;
-  background-repeat:no-repeat;
-  opacity:0;
-  pointer-events:none;
-  transform:scale(1.07)!important;
-  transform-origin:var(--sal-x) var(--sal-y);
-  -webkit-mask-image:radial-gradient(circle 70px at var(--sal-x) var(--sal-y), #000 0 38%, rgba(0,0,0,.55) 58%, transparent 78%)!important;
-  mask-image:radial-gradient(circle 70px at var(--sal-x) var(--sal-y), #000 0 38%, rgba(0,0,0,.55) 58%, transparent 78%)!important;
-  transition:opacity .22s ease!important;
-  animation:none!important;
-}
-.creatie-hero.sans-phrase .salamandre-centre.salamandre-active::after{opacity:.92}
-:root[data-theme="dark"] .creatie-hero.sans-phrase .salamandre-centre::after{filter:invert(1) brightness(1.05)}
-@media(prefers-reduced-motion:reduce){
-  .creatie-hero.sans-phrase .salamandre-centre::after{display:none!important}
-}
-
 /* Pancartes tirables, 1er janvier 2027.
    Tirage souris et tactile, ficelles qui s'etirent, ressort et
    balancoire a la relache, inclinaison douce selon souris ou
@@ -2103,26 +2072,20 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
   .creatie-hero.sans-phrase .etiquettes-fil .pancarte::before,
   .creatie-hero.sans-phrase .etiquettes-fil .pancarte::after{content:none!important;display:none!important}
 }
-/* Parametres exacts retrouves dans le commit 260e621, avant retrait :
-   copie locale scale(1.14), masque radial 150px, fondu .35s, opacite 1.
-   Fond copie aligne sur fond base pour garder des points fins, sans halo. */
-.creatie-hero.sans-phrase .salamandre-centre{position:relative;--mx:50%;--my:50%}
-.creatie-hero.sans-phrase .salamandre-centre::after{
-  content:""!important;display:block!important;position:absolute;inset:0;
-  background-image:var(--salamandre)!important;background-size:contain;
-  background-position:center center;background-repeat:no-repeat;opacity:0;
-  pointer-events:none;transform:scale(1.14)!important;
-  transform-origin:var(--mx) var(--my);
-  -webkit-mask-image:radial-gradient(circle 150px at var(--mx) var(--my),#000 0 52%,rgba(0,0,0,.72) 68%,transparent 100%)!important;
-  mask-image:radial-gradient(circle 150px at var(--mx) var(--my),#000 0 52%,rgba(0,0,0,.72) 68%,transparent 100%)!important;
-  transition:opacity .35s ease!important;animation:none!important;
-}
-.creatie-hero.sans-phrase .salamandre-centre.salamandre-active::after{opacity:1}
-:root[data-theme="dark"] .creatie-hero.sans-phrase .salamandre-centre::after{filter:invert(1) brightness(1.05)}
-@media(min-width:901px){
-  .creatie-hero.sans-phrase .salamandre-centre::after{background-position:center center}
-}
+/* Salamandre : effet local statique autour du curseur, demande d'Ennaamex
+   le 31 décembre 2026. Le reste de l'image reste fixe et centré.
+   Une copie pointillée est masquée en cercle sous la souris et agrandie
+   sans ondulation ni mouvement, puis disparaît en fondu quand la souris part.
+   Restauration exacte du commit bb13de81 du 31 décembre 2026 à 19 h 01,
+   image servie en 1200 px comme dans cette version. Les declarations
+   ci-dessous reprennent celles de ce commit. Le halo tournant ajoute
+   plus tard reste supprime. */
+.salamandre-centre{position:relative;--mx:50%;--my:50%}
+.salamandre-centre::before{content:none!important;display:none!important;background:none!important;-webkit-mask-image:none!important;mask-image:none!important;transform:none!important;animation:none!important;transition:none!important}
+.salamandre-centre::after{content:""!important;display:block!important;position:absolute;inset:0;background-image:var(--salamandre)!important;background-size:contain;background-position:center;background-repeat:no-repeat;opacity:0;pointer-events:none;transform:scale(1.14)!important;transform-origin:var(--mx) var(--my);-webkit-mask-image:radial-gradient(circle 150px at var(--mx) var(--my),#000 0 52%,rgba(0,0,0,.72) 68%,transparent 100%)!important;mask-image:radial-gradient(circle 150px at var(--mx) var(--my),#000 0 52%,rgba(0,0,0,.72) 68%,transparent 100%)!important;transition:opacity .35s ease!important;animation:none!important}
+:root[data-theme="dark"] .salamandre-centre::after{filter:invert(1) brightness(1.05)}
+.salamandre-centre.salamandre-active::after{opacity:1}
 @media(prefers-reduced-motion:reduce){
-  .creatie-hero.sans-phrase .salamandre-centre::after{display:none!important}
-  .creatie-hero.sans-phrase .etiquettes-fil .pancarte{cursor:pointer}
+ .salamandre-centre::after{display:none!important}
+ .creatie-hero.sans-phrase .etiquettes-fil .pancarte{cursor:pointer}
 }
