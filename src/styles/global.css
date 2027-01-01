@@ -2535,3 +2535,34 @@ body.menu-ouvert .header{
 @media(max-width:640px){
   .footer-varen-contact-colonne{grid-column:auto}
 }
+
+/* Footer alternance differenciante, 1er janvier 2027.
+   Badge sticker framboise sobre, mail Contact et LinkedIn inchanges. */
+.footer-varen-contact-colonne .footer-varen-alternance{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  max-width:100%;
+  margin-top:2px;
+  padding:7px 11px;
+  border:1.5px solid #121212;
+  border-radius:999px;
+  background:#D61B3D;
+  color:#FFFDFA;
+  font-family:"Geist Mono",ui-monospace,monospace;
+  font-size:12.5px;
+  font-weight:600;
+  line-height:1.25;
+  letter-spacing:-.01em;
+  transform:rotate(-1deg);
+}
+.footer-varen-contact-colonne .footer-varen-alternance span{
+  width:7px;
+  height:7px;
+  flex:0 0 7px;
+  border-radius:50%;
+  background:#FFFDFA;
+}
+@media(max-width:640px){
+  .footer-varen-contact-colonne .footer-varen-alternance{font-size:12px}
+}
