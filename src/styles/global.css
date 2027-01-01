@@ -2576,3 +2576,17 @@ body.curseur-yeux-actif .footer-site,
 body.curseur-yeux-actif .footer-site *{
   cursor:var(--curseur-etoile)!important;
 }
+
+/* Footer yeux off v2, 1er janvier 2027.
+   Verrou CSS en plus du JS : survol ou focus footer, yeux invisibles,
+   curseur etoile. Les yeux sont deplaces en fin de body, donc freres du footer. */
+.footer-site:hover ~ .curseur-yeux,
+.footer-site:focus-within ~ .curseur-yeux,
+body.curseur-footer-etoile .curseur-yeux{
+  opacity:0!important;
+  visibility:hidden!important;
+}
+body.curseur-footer-etoile .footer-site,
+body.curseur-footer-etoile .footer-site *{
+  cursor:var(--curseur-etoile)!important;
+}

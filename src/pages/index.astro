@@ -423,7 +423,6 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
     }
     const yeux = document.querySelector('[data-curseur-yeux]');
     const bandeau = document.querySelector('.creatie-bandeau');
-    const footer = document.querySelector('#footer-site');
     const pointeurFin = matchMedia('(hover: hover) and (pointer: fine)');
     const mouvementReduit = matchMedia('(prefers-reduced-motion: reduce)');
     let dernierX = -100;
@@ -433,17 +432,56 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
     let pupilleX = 0;
     let pupilleY = 0;
     let yeuxActifs = false;
-    if (yeux) document.body.appendChild(yeux);
+    let footerSurvoleOuFocus = false;
+    if (yeux) {
+      yeux.dataset.version = 'footer-yeux-off-0101-v2';
+      document.body.appendChild(yeux);
+    }
+    const masquerYeux = () => {
+      yeuxActifs = false;
+      if (yeux) {
+        yeux.classList.remove('visible');
+        yeux.style.setProperty('opacity', '0', 'important');
+        yeux.style.setProperty('visibility', 'hidden', 'important');
+      }
+      document.body.classList.remove('curseur-yeux-actif');
+      document.body.classList.add('curseur-footer-etoile');
+    };
     const majYeux = () => {
       if (!yeux || !bandeau || !pointeurFin.matches) return;
-      const basBandeauDocument = bandeau.getBoundingClientRect().bottom + window.scrollY;
-      const hautFooterDocument = footer ? footer.getBoundingClientRect().top + window.scrollY : Number.POSITIVE_INFINITY;
-      const pointeurDocumentY = window.scrollY + dernierY;
-      const zoneProjets = pointeurDocumentY > basBandeauDocument && pointeurDocumentY < hautFooterDocument;
+      // Le footer est apres le script dans le DOM : le chercher a chaque fois,
+      // jamais une seule fois au chargement.
+      const footer = document.querySelector('#footer-site');
+      const rectBandeau = bandeau.getBoundingClientRect();
+      const rectFooter = footer ? footer.getBoundingClientRect() : null;
+      const dansFooter = Boolean(rectFooter && dernierY >= rectFooter.top && dernierY <= rectFooter.bottom && dernierX >= rectFooter.left && dernierX <= rectFooter.right);
+      const zoneProjets = !footerSurvoleOuFocus && !dansFooter && dernierY > rectBandeau.bottom && (!rectFooter || dernierY < rectFooter.top);
       yeuxActifs = zoneProjets;
-      yeux.classList.toggle('visible', yeuxActifs);
-      document.body.classList.toggle('curseur-yeux-actif', yeuxActifs);
+      if (!yeuxActifs) {
+        masquerYeux();
+      } else {
+        document.body.classList.remove('curseur-footer-etoile');
+        yeux.classList.add('visible');
+        yeux.style.removeProperty('opacity');
+        yeux.style.removeProperty('visibility');
+        document.body.classList.add('curseur-yeux-actif');
+      }
       yeux.style.transform = `translate3d(${dernierX}px, ${dernierY}px, 0) translate(-50%, -50%) scale(${yeuxActifs ? 1 : 0.72})`;
+    };
+    const brancherFooter = () => {
+      const footer = document.querySelector('#footer-site');
+      if (!footer || footer.dataset.yeuxOffBranche === '1') return;
+      footer.dataset.yeuxOffBranche = '1';
+      const entrer = () => { footerSurvoleOuFocus = true; masquerYeux(); };
+      const sortir = () => { footerSurvoleOuFocus = false; majYeux(); };
+      footer.addEventListener('pointerenter', entrer, { passive: true });
+      footer.addEventListener('pointerover', entrer, { passive: true });
+      footer.addEventListener('mouseover', entrer, { passive: true });
+      footer.addEventListener('focusin', entrer);
+      footer.addEventListener('pointerleave', sortir, { passive: true });
+      footer.addEventListener('focusout', (event) => {
+        if (!footer.contains(event.relatedTarget)) sortir();
+      });
     };
     const animerPupilles = () => {
       pupilleX += (cibleX - pupilleX) * 0.18;
@@ -453,12 +491,16 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
       requestAnimationFrame(animerPupilles);
     };
     if (yeux && bandeau && pointeurFin.matches) {
+      brancherFooter();
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', brancherFooter, { once: true });
+      requestAnimationFrame(brancherFooter);
       addEventListener('pointermove', (event) => {
         if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
         const dx = event.clientX - dernierX;
         const dy = event.clientY - dernierY;
         dernierX = event.clientX;
         dernierY = event.clientY;
+        footerSurvoleOuFocus = Boolean(event.target instanceof Element && event.target.closest('#footer-site'));
         if (!mouvementReduit.matches && (Math.abs(dx) > 1 || Math.abs(dy) > 1)) {
           const longueur = Math.hypot(dx, dy) || 1;
           cibleX = (dx / longueur) * 4.5;
@@ -466,13 +508,16 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
         }
         majYeux();
       }, { passive: true });
-      addEventListener('scroll', majYeux, { passive: true });
+      addEventListener('scroll', () => { brancherFooter(); majYeux(); }, { passive: true });
       addEventListener('resize', majYeux, { passive: true });
-      document.addEventListener('pointerleave', () => {
-        yeuxActifs = false;
-        yeux.classList.remove('visible');
-        document.body.classList.remove('curseur-yeux-actif');
+      document.addEventListener('pointerleave', masquerYeux);
+      document.addEventListener('focusin', (event) => {
+        if (event.target instanceof Element && event.target.closest('#footer-site')) {
+          footerSurvoleOuFocus = true;
+          masquerYeux();
+        }
       });
+      masquerYeux();
       animerPupilles();
     }
   </script>
