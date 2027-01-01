@@ -2223,8 +2223,8 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
 }
 
 /* Rail chrome transparent au scroll, 1er janvier 2027.
-   Seule la barre chrome disparait progressivement entre 24 et
-   180 px de scroll. Fils, anneaux, pancartes et pinces restent
+   Seule la barre chrome disparait rapidement entre 4 et
+   40 px de scroll. Fils, anneaux, pancartes et pinces restent
    visibles. Au retour en haut, la barre reapparait raccordee
    aux fils. Navigation lisible sur fond transparent. */
 :root{--rail-scroll-opacity:1}
