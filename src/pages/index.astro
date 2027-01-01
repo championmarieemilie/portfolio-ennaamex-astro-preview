@@ -290,6 +290,8 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
               e.railX = 0; e.railCible = 0;
               e.el.classList.remove('pancarte-physique');
             }
+          } else {
+            e.vRail = 0;
           }
           if (e.el.classList.contains('pancarte-physique') || actif) {
             e.el.classList.add('pancarte-physique');
