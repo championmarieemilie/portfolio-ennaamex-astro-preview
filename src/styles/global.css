@@ -1995,3 +1995,54 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
     position:relative;left:auto;top:auto;width:100%;height:auto;
   }
 }
+
+
+/* Ajustements pancartes et salamandre, 1er janvier 2027.
+   Jaune raccourci, orange et web rallonges, rose decale a droite.
+   Effet salamandre local sous la souris, points agrandis, sans
+   rond tournant ni halo rotatif. */
+@media(min-width:901px){
+  .ouverture.croquis.creatie-home .etiquettes-fil .pancarte:nth-of-type(1){
+    top:calc(50svh - 205px);
+    --fil-hauteur:calc(50svh - 297px);
+  }
+  .ouverture.croquis.creatie-home .etiquettes-fil .pancarte:nth-of-type(2){
+    left:calc((100% - clamp(158px,13.2vw,190px)) / 3 + 18px);
+  }
+  .ouverture.croquis.creatie-home .etiquettes-fil .pancarte:nth-of-type(3){
+    top:calc(50svh + 55px);
+    --fil-hauteur:calc(50svh - 37px);
+  }
+  .ouverture.croquis.creatie-home .etiquettes-fil .pancarte:nth-of-type(4){
+    top:calc(50svh + 155px);
+    --fil-hauteur:calc(50svh + 63px);
+  }
+}
+.creatie-hero.sans-phrase .salamandre-centre{
+  position:relative;
+  --sal-x:50%;
+  --sal-y:50%;
+}
+.creatie-hero.sans-phrase .salamandre-centre::after{
+  content:""!important;
+  display:block!important;
+  position:absolute;
+  inset:0;
+  background-image:var(--salamandre)!important;
+  background-size:contain;
+  background-position:center center;
+  background-repeat:no-repeat;
+  opacity:0;
+  pointer-events:none;
+  transform:scale(1.24)!important;
+  transform-origin:var(--sal-x) var(--sal-y);
+  -webkit-mask-image:radial-gradient(circle 155px at var(--sal-x) var(--sal-y), #000 0 52%, rgba(0,0,0,.72) 66%, transparent 82%)!important;
+  mask-image:radial-gradient(circle 155px at var(--sal-x) var(--sal-y), #000 0 52%, rgba(0,0,0,.72) 66%, transparent 82%)!important;
+  transition:opacity .22s ease!important;
+  animation:none!important;
+}
+.creatie-hero.sans-phrase .salamandre-centre.salamandre-active::after{opacity:1}
+:root[data-theme="dark"] .creatie-hero.sans-phrase .salamandre-centre::after{filter:invert(1) brightness(1.05)}
+@media(prefers-reduced-motion:reduce){
+  .creatie-hero.sans-phrase .salamandre-centre::after{display:none!important}
+}

@@ -71,7 +71,7 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
       </div>
     </aside>
     <div class="salamandre-centre" role="img" aria-label="Salamandre en pointillisme, symbole d'Ennaamex" style={`--salamandre:url('${salamandreOptimisee.src}')`}></div>
-    <nav class="gros-boutons-droite etiquettes-fil" data-version="pancartes-schema-0101" aria-label="Catégories de projets">
+    <nav class="gros-boutons-droite etiquettes-fil" data-version="pancartes-fils-salamandre-0101" aria-label="Catégories de projets">
       {grosBoutons.map((bouton) => (
         <a class:list={['cat-sticker', 'gros-bouton', 'pancarte', `cat-${bouton.slug}`]} href={bouton.href} aria-label={bouton.aria}><svg class="fils-pancarte" viewBox="0 0 212 460" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M42 460 C40 340 44 180 42 0" /><path d="M170 460 C172 340 168 180 170 0" /></svg><i class="pince pince-gauche" aria-hidden="true"></i><i class="pince pince-droite" aria-hidden="true"></i><span class="pancarte-label">{bouton.label}</span><span class="pancarte-fleche" aria-hidden="true">↗</span></a>
       ))}
@@ -186,6 +186,22 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
     addEventListener('keydown', (event) => {
       if (modale && !modale.hidden && event.key === 'Escape') { event.preventDefault(); fermer(); }
     });
+
+    const salamandre = document.querySelector('.salamandre-centre');
+    const pointeurSalamandre = matchMedia('(hover: hover) and (pointer: fine)');
+    const mouvementReduitSalamandre = matchMedia('(prefers-reduced-motion: reduce)');
+    if (salamandre && pointeurSalamandre.matches && !mouvementReduitSalamandre.matches) {
+      salamandre.addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+        const cadre = salamandre.getBoundingClientRect();
+        const x = ((event.clientX - cadre.left) / cadre.width) * 100;
+        const y = ((event.clientY - cadre.top) / cadre.height) * 100;
+        salamandre.style.setProperty('--sal-x', `${x}%`);
+        salamandre.style.setProperty('--sal-y', `${y}%`);
+        salamandre.classList.add('salamandre-active');
+      }, { passive: true });
+      salamandre.addEventListener('pointerleave', () => salamandre.classList.remove('salamandre-active'));
+    }
 
     const yeux = document.querySelector('[data-curseur-yeux]');
     const bandeau = document.querySelector('.creatie-bandeau');
