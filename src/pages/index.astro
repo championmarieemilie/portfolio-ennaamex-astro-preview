@@ -71,7 +71,7 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
       </div>
     </aside>
     <div class="salamandre-centre" role="img" aria-label="Salamandre en pointillisme, symbole d'Ennaamex" style={`--salamandre:url('${salamandreOptimisee.src}')`}></div>
-    <nav class="gros-boutons-droite etiquettes-fil" data-version="salamandre-discrete-0101" aria-label="Catégories de projets">
+    <nav class="gros-boutons-droite etiquettes-fil" data-version="pancartes-tirage-0101" aria-label="Catégories de projets">
       {grosBoutons.map((bouton) => (
         <a class:list={['cat-sticker', 'gros-bouton', 'pancarte', `cat-${bouton.slug}`]} href={bouton.href} aria-label={bouton.aria}><svg class="fils-pancarte" viewBox="0 0 212 460" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M42 460 C40 340 44 180 42 0" /><path d="M170 460 C172 340 168 180 170 0" /></svg><i class="pince pince-gauche" aria-hidden="true"></i><i class="pince pince-droite" aria-hidden="true"></i><span class="pancarte-label">{bouton.label}</span><span class="pancarte-fleche" aria-hidden="true">↗</span></a>
       ))}
@@ -201,6 +201,136 @@ const pharesModale = await Promise.all(phares.map(async ({ projet, preuve }) => 
         salamandre.classList.add('salamandre-active');
       }, { passive: true });
       salamandre.addEventListener('pointerleave', () => salamandre.classList.remove('salamandre-active'));
+    }
+
+
+    // Pancartes pendantes tirables : resistance, ficelles etirees,
+    // ressort amorti, balancoire, inclinaison souris ou appareil.
+    const pancartes = [...document.querySelectorAll('.etiquettes-fil .pancarte')];
+    const mouvementReduitPancartes = matchMedia('(prefers-reduced-motion: reduce)');
+    if (pancartes.length && !mouvementReduitPancartes.matches) {
+      let inclinaisonCible = 0;
+      let inclinaison = 0;
+      let orientationActive = false;
+      const etats = pancartes.map((el) => ({
+        el, x: 0, y: 0, vx: 0, vy: 0, cibleX: 0, cibleY: 0,
+        tiree: false, bougee: false, departX: 0, departY: 0,
+        dernierX: 0, dernierY: 0, dernierTemps: 0, pointeur: null,
+        hauteurFil: 320,
+      }));
+      const borner = (v, min, max) => Math.max(min, Math.min(max, v));
+      const appliquer = (e) => {
+        const angle = borner(e.x * 0.055 + e.vx * 0.28, -14, 14) + inclinaison;
+        e.el.style.setProperty('--drag-x', `${e.x.toFixed(2)}px`);
+        e.el.style.setProperty('--drag-y', `${e.y.toFixed(2)}px`);
+        e.el.style.setProperty('--drag-rot', `${angle.toFixed(2)}deg`);
+        const inclinaisonFil = Math.atan2(e.x, Math.max(60, e.hauteurFil + e.y)) * 180 / Math.PI;
+        e.el.style.setProperty('--fil-inclinaison', `${(-inclinaisonFil).toFixed(2)}deg`);
+      };
+      let rafPancartes = 0;
+      let dernierCadre = performance.now();
+      const animerPancartes = (temps) => {
+        const dt = borner((temps - dernierCadre) / 16.7, 0.4, 2.4);
+        dernierCadre = temps;
+        inclinaison += (inclinaisonCible - inclinaison) * Math.min(1, 0.045 * dt);
+        let actif = Math.abs(inclinaisonCible - inclinaison) > 0.01 || Math.abs(inclinaison) > 0.01;
+        for (const e of etats) {
+          if (e.tiree) {
+            const avantX = e.x; const avantY = e.y;
+            e.x += (e.cibleX - e.x) * Math.min(1, 0.32 * dt);
+            e.y += (e.cibleY - e.y) * Math.min(1, 0.32 * dt);
+            e.vx = (e.x - avantX) / dt; e.vy = (e.y - avantY) / dt;
+            actif = true;
+          } else if (Math.abs(e.x) > 0.05 || Math.abs(e.y) > 0.05 || Math.abs(e.vx) > 0.05 || Math.abs(e.vy) > 0.05) {
+            e.vx += (-0.055 * e.x - 0.10 * e.vx) * dt;
+            e.vy += (-0.075 * e.y - 0.13 * e.vy) * dt;
+            e.x += e.vx * dt; e.y += e.vy * dt;
+            actif = true;
+          } else if (e.el.classList.contains('pancarte-physique') && Math.abs(inclinaison) <= 0.01) {
+            e.x = 0; e.y = 0; e.vx = 0; e.vy = 0;
+            e.el.classList.remove('pancarte-physique');
+          }
+          if (e.el.classList.contains('pancarte-physique') || actif) {
+            e.el.classList.add('pancarte-physique');
+            appliquer(e);
+          }
+        }
+        rafPancartes = actif ? requestAnimationFrame(animerPancartes) : 0;
+      };
+      const lancerPancartes = () => {
+        if (!rafPancartes) { dernierCadre = performance.now(); rafPancartes = requestAnimationFrame(animerPancartes); }
+      };
+      const mesurerFil = (e) => {
+        const fils = e.el.querySelector('.fils-pancarte');
+        e.hauteurFil = fils && getComputedStyle(fils).display !== 'none' ? fils.getBoundingClientRect().height : 42;
+      };
+      const surOrientation = (event) => {
+        if (event.gamma == null) return;
+        orientationActive = true;
+        inclinaisonCible = borner(event.gamma, -25, 25) * 0.14;
+        lancerPancartes();
+      };
+      const demanderOrientation = async () => {
+        if (orientationActive || !('DeviceOrientationEvent' in window)) return;
+        try {
+          const demande = window.DeviceOrientationEvent.requestPermission;
+          if (typeof demande === 'function') {
+            if (await demande.call(window.DeviceOrientationEvent) !== 'granted') return;
+          }
+          addEventListener('deviceorientation', surOrientation, { passive: true });
+        } catch { /* orientation non autorisee, souris seule */ }
+      };
+      addEventListener('pointermove', (event) => {
+        if (orientationActive || event.pointerType !== 'mouse') return;
+        inclinaisonCible = borner((event.clientX / innerWidth - 0.5) * 2, -1, 1) * 3.2;
+        lancerPancartes();
+      }, { passive: true });
+      document.documentElement.addEventListener('pointerleave', () => {
+        if (!orientationActive) { inclinaisonCible = 0; lancerPancartes(); }
+      });
+      for (const e of etats) {
+        e.el.addEventListener('pointerdown', (event) => {
+          if (event.button !== undefined && event.button !== 0) return;
+          demanderOrientation();
+          mesurerFil(e);
+          e.tiree = true; e.bougee = false; e.pointeur = event.pointerId;
+          e.departX = event.clientX; e.departY = event.clientY;
+          e.dernierX = event.clientX; e.dernierY = event.clientY;
+          e.dernierTemps = performance.now();
+          e.cibleX = e.x; e.cibleY = e.y;
+          e.el.setPointerCapture?.(event.pointerId);
+          e.el.classList.add('pancarte-physique', 'pancarte-tiree');
+          lancerPancartes();
+        });
+        e.el.addEventListener('pointermove', (event) => {
+          if (!e.tiree || event.pointerId !== e.pointeur) return;
+          const dx = event.clientX - e.departX;
+          const dy = event.clientY - e.departY;
+          if (Math.hypot(dx, dy) > 6) e.bougee = true;
+          if (!e.bougee) return;
+          event.preventDefault();
+          e.cibleX = borner(dx * 0.55, -95, 95);
+          e.cibleY = borner(dy * 0.55, -38, 115);
+          e.dernierX = event.clientX; e.dernierY = event.clientY;
+          lancerPancartes();
+        });
+        const relacher = (event) => {
+          if (!e.tiree || event.pointerId !== e.pointeur) return;
+          e.tiree = false; e.pointeur = null;
+          e.el.classList.remove('pancarte-tiree');
+          if (e.bougee) {
+            e.el.dataset.tirage = '1';
+            setTimeout(() => delete e.el.dataset.tirage, 350);
+          }
+          lancerPancartes();
+        };
+        e.el.addEventListener('pointerup', relacher);
+        e.el.addEventListener('pointercancel', relacher);
+        e.el.addEventListener('click', (event) => {
+          if (e.el.dataset.tirage === '1') { event.preventDefault(); event.stopPropagation(); }
+        });
+        e.el.addEventListener('dragstart', (event) => event.preventDefault());
+      }
     }
 
     const yeux = document.querySelector('[data-curseur-yeux]');

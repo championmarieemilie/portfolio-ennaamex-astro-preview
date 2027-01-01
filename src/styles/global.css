@@ -2046,3 +2046,41 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
 @media(prefers-reduced-motion:reduce){
   .creatie-hero.sans-phrase .salamandre-centre::after{display:none!important}
 }
+
+/* Pancartes tirables, 1er janvier 2027.
+   Tirage souris et tactile, ficelles qui s'etirent, ressort et
+   balancoire a la relache, inclinaison douce selon souris ou
+   orientation appareil autorisee. Clic simple conserve. */
+.creatie-hero.sans-phrase .etiquettes-fil .pancarte{
+  --drag-x:0px;--drag-y:0px;--drag-rot:0deg;--fil-inclinaison:0deg;
+  touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent;
+}
+.creatie-hero.sans-phrase .etiquettes-fil .pancarte.pancarte-physique{
+  animation:none!important;
+  translate:var(--drag-x) var(--drag-y);
+  rotate:var(--drag-rot);
+  will-change:translate,rotate;
+}
+.creatie-hero.sans-phrase .etiquettes-fil .pancarte.pancarte-tiree{
+  cursor:grabbing;z-index:20!important;
+  box-shadow:0 16px 30px rgba(35,18,22,.20);
+}
+@media(min-width:901px){
+  .ouverture.croquis.creatie-home .etiquettes-fil .pancarte.pancarte-physique .fils-pancarte{
+    height:calc(var(--fil-hauteur) + var(--drag-y));
+    transform:skewX(var(--fil-inclinaison));
+    transform-origin:50% 100%;
+  }
+}
+@media(max-width:900px){
+  .creatie-hero.sans-phrase .etiquettes-fil .pancarte.pancarte-physique::before,
+  .creatie-hero.sans-phrase .etiquettes-fil .pancarte.pancarte-physique::after{
+    top:calc(-19px - var(--drag-y));
+    height:calc(18px + var(--drag-y));
+    transform:skewX(var(--fil-inclinaison));
+    transform-origin:50% 100%;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .creatie-hero.sans-phrase .etiquettes-fil .pancarte{cursor:pointer}
+}
