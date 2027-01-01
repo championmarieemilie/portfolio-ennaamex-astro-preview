@@ -380,10 +380,10 @@ html[data-theme="dark"] .mockup-manquant{background:#3a2d08;color:#f2d38a}
 @media(max-width:560px){.galerie-projet{grid-template-columns:1fr}}
 
 /* Header lisible au scroll : même fond que le background (21/12/2026) */
-:root{--header-bg:rgba(255,253,250,.92)}
-:root[data-theme="dark"]{--header-bg:rgba(18,6,10,.92)}
+:root{--header-bg:#FFFDFA}
+:root[data-theme="dark"]{--header-bg:#12060A}
 .header{background:transparent;transition:background-color .35s ease,box-shadow .35s ease,backdrop-filter .35s ease}
-.header.header-scroll,body.menu-ouvert .header{background:var(--header-bg);-webkit-backdrop-filter:blur(12px) saturate(1.1);backdrop-filter:blur(12px) saturate(1.1);box-shadow:0 1px 0 var(--line)}
+.header.header-scroll,body.menu-ouvert .header{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
 @media (prefers-reduced-motion:reduce){.header{transition:none}}
 
 /* Correction responsive urgente 21/12 : aucun chevauchement mobile/tablette */
@@ -1832,7 +1832,7 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
 
 /* Finition du portfolio : ancrages francs, navigation et actions cohérentes. */
 :root{--portfolio-radius:18px;--portfolio-space:clamp(18px,4vw,56px)}
-.header{background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 10%,transparent)}
+.header{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
 .header .nav-bureau a{font-size:clamp(13px,1.05vw,16px);letter-spacing:.055em}
 .header .nav-bureau a.actif{color:var(--accent2)}
 .header .theme-cercle,.header .menu-btn{transition:transform .28s ease,color .28s ease,background-color .28s ease}
@@ -2259,9 +2259,24 @@ body.curseur-yeux-actif input,body.curseur-yeux-actif textarea,body.curseur-yeux
   background:transparent;
 }
 body.menu-ouvert .header{
-  background:var(--header-bg);
-  -webkit-backdrop-filter:blur(12px) saturate(1.1);
-  backdrop-filter:blur(12px) saturate(1.1);
+  background:var(--bg);
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+
+/* Fond menu opaque permanent, 1er janvier 2027.
+   Aucune transparence du header, au repos, au scroll ou menu ouvert.
+   Seule la barre chrome ::after disparait vite au scroll.
+   Fils, anneaux, pinces et pancartes restent visibles. */
+.header,
+.header.header-scroll,
+body.menu-ouvert .header{
+  background-color:var(--bg)!important;
+  background-image:none!important;
+  opacity:1!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  box-shadow:none!important;
 }
 @media(prefers-reduced-motion:reduce){
   .header::after{transition:none}
